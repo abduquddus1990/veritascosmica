@@ -1,0 +1,27 @@
+{
+ "title": "Journey Into the Sun",
+ "voice": "en-US-AndrewMultilingualNeural", "rate": "-4%", "pitch": "-2Hz",
+ "pause": 0.8,
+ "sections": [
+  {"id": "hook", "scene": "sun far, slow push-in, corona rays",
+   "text": "Every second, the Sun turns about four million tonnes of its own mass into pure energy. It has been doing this for four and a half billion years. And right now, we're going inside."},
+  {"id": "scale", "scene": "Earth to scale beside the Sun, pull back, 109 Earths line up across the disk",
+   "text": "First, the scale. Line up one hundred and nine Earths side by side, and you'd just span the Sun's diameter. Over a million Earths could fit inside it. In fact, ninety-nine point eight percent of all the mass in our solar system is in this one star. Everything else, the planets, moons and asteroids, is just crumbs."},
+  {"id": "corona", "scene": "fly through corona, solar wind particles streaming outward",
+   "text": "As we approach, we pass through the corona, the Sun's outer atmosphere. Strangely, it is over a million degrees Celsius, hundreds of times hotter than the surface below, and scientists are still working out exactly why. From here, the solar wind streams out at around four hundred kilometres per second, all the way past Pluto."},
+  {"id": "photosphere", "scene": "horizon view of boiling granulation, sunspot group, label granule",
+   "text": "Now, the surface: the photosphere. It isn't solid. It's a boiling sea of plasma at about five and a half thousand degrees. Each of these bright cells is a granule, a column of hot gas rising from below, roughly the size of a country. Each one lives for only about ten minutes before it sinks and a new one takes its place. The dark patches are sunspots, where tangled magnetic fields hold back the heat, making them around two thousand degrees cooler."},
+  {"id": "convection", "scene": "dive below surface, cutaway opens, animated convection loops",
+   "text": "Below the surface, we enter the convection zone, the outer thirty percent of the Sun. Here the plasma behaves like a pot of boiling soup. Hot gas rises, cools at the top, and sinks again, carrying energy outward in giant loops."},
+  {"id": "tachocline", "scene": "thin glowing shell between zones, magnetic field lines twisting",
+   "text": "At the bottom of this zone lies a thin boundary called the tachocline. The layers above and below it spin at different speeds, and this shearing is thought to help power the Sun's magnetic field, the engine behind sunspots and solar flares."},
+  {"id": "radiative", "scene": "radiative zone, single photon random walk zig-zag, year counter ticking up",
+   "text": "Deeper still is the radiative zone. Here the gas is so dense that light cannot travel in a straight line. A photon is absorbed and re-emitted again and again, bouncing in random directions, like a cosmic pinball. Crossing this layer alone can take tens of thousands of years, by some estimates more than a hundred thousand. The sunlight on your face today began this journey before the first cities were built."},
+  {"id": "core", "scene": "core glow, hydrogen nuclei fuse into helium, flash, E = mc2",
+   "text": "And finally, the core. The temperature here is about fifteen million degrees Celsius, and matter is crushed to more than ten times the density of lead. Under these conditions, hydrogen nuclei slam together and fuse into helium. Each time, a tiny bit of mass disappears and becomes energy, exactly as Einstein's equation, E equals m c squared, predicts. Every second, around six hundred million tonnes of hydrogen are fused right here."},
+  {"id": "escape", "scene": "photon exits surface, races to Earth, timer 8:20",
+   "text": "When that energy finally reaches the surface, it escapes as light. And the last leg of the journey is shockingly fast: just eight minutes and twenty seconds to reach Earth."},
+  {"id": "outro", "scene": "pull back to Sun and Earth, logo, subscribe",
+   "text": "The Sun has enough fuel to keep shining like this for about five billion more years. So next time you step into the sunlight, remember: that warmth began deep in the core, long before history began. Subscribe to Veritas Cosmica. Next time, we fall into a black hole."}
+ ]
+}

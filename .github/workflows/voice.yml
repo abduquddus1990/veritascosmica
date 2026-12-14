@@ -1,0 +1,29 @@
+name: Voice (Edge TTS)
+# data/<name>.json push qilinsa: ovoz + subtitr + so'z vaqtlari output/long/<name>/ ga yoziladi va repoga qaytariladi
+on:
+  push:
+    paths: ["data/*.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install edge-tts requests
+      - name: Narrate
+        run: |
+          FILES=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'data/*.json' 2>/dev/null || ls data/*.json)
+          [ -z "$FILES" ] && FILES=$(ls data/*.json)
+          for f in $FILES; do python tools/narrate.py "$f"; rm -f output/long/*/narration.wav; done
+      - name: Commit results
+        run: |
+          git config user.name "veritas-bot"; git config user.email "actions@github.com"
+          git add output/long
+          git commit -m "voice: $(ls output/long | tr '\n' ' ')" || exit 0
+          git pull --rebase && git push
