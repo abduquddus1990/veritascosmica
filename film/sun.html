@@ -58,6 +58,12 @@ if(!TL){const sc=await (await fetch('script.json')).json();let t=.4;TL={sections
   const ws=s.text.split(' ');ws.forEach((w,i)=>o.words.push({w,s:t+i/ws.length*d,e:t+(i+1)/ws.length*d}));t+=d+.8;return o;})};}
 const SEC=Object.fromEntries(TL.sections.map(s=>[s.id,s]));const LAST=TL.sections.at(-1);
 const DUR=LAST.end+7.5; window.DUR=DUR;
+const SCR=await (await fetch('script.json')).json();
+const norm=w=>w.toLowerCase().replace(/[^a-z0-9]/g,'');
+TL.sections.forEach(sec=>{const sc=SCR.sections.find(x=>x.id===sec.id);if(!sc)return;const tok=sc.text.split(/\s+/);let p=0,rest='';
+ sec.words.forEach(w=>{const nw=norm(w.w);if(rest&&rest.startsWith(nw)){rest=rest.slice(nw.length);w.w='';return;}
+  for(let k=p;k<Math.min(p+3,tok.length);k++){const nt=norm(tok[k]);if(nt.startsWith(nw)&&nw){w.w=tok[k];rest=nt.slice(nw.length);p=k+1;return;}}});
+ sec.words=sec.words.filter(w=>w.w);});
 const words=TL.sections.flatMap(s=>s.words);
 // caption chunks
 const chunks=[];{let cur=[];for(const w of words){if(cur.length&&(cur.length>=8||w.s-cur.at(-1).e>.5||/[.?!]$/.test(cur.at(-1).w))){chunks.push(cur);cur=[];}cur.push(w);}if(cur.length)chunks.push(cur);}
@@ -143,7 +149,7 @@ const row=new THREE.InstancedMesh(new THREE.SphereGeometry(RS/109,16,12),new THR
 
 // ---------- overlay helpers ----------
 const ov=$('ov').getContext('2d');
-const P=v=>{const q=v.clone().project(C);return[(q.x+1)/2*W,(1-q.y)/2*H,q.z];};
+const P=v=>{C.updateMatrixWorld();G.updateMatrixWorld();const q=v.clone().project(C);return[(q.x+1)/2*W,(1-q.y)/2*H];};
 const LB={};function label(id,txt,sub,col,x,y,ax,ay,al){let d=LB[id];if(!d){d=document.createElement('div');d.className='a lb';d.style.setProperty('--c',col);d.innerHTML=txt+(sub?`<small>${sub}</small>`:'');$('labels').appendChild(d);LB[id]=d;}
  d.style.left=x+'px';d.style.top=y+'px';d.style.opacity=al;d.style.transform=`translateY(${(1-al)*14}px)`;if(al<=0)return;
  ov.save();ov.globalAlpha=al;ov.strokeStyle=col;ov.fillStyle=col;ov.lineWidth=3;ov.shadowColor=col;ov.shadowBlur=10;ov.beginPath();ov.moveTo(x+(ax>x+d.offsetWidth/2?d.offsetWidth:0),y+d.offsetHeight/2);ov.lineTo(ax,ay);ov.stroke();ov.beginPath();ov.arc(ax,ay,7,0,7);ov.fill();ov.restore();}
@@ -244,5 +250,6 @@ window.render=function(t){
  corona.position.set(0,0,0);const d=corona.position.clone().sub(C.position).normalize();corona.position.addScaledVector(d,RS*1.2);
  C.updateProjectionMatrix();R.render(S,C);caption(t);cta(t);
 };
+window.__P=a=>P(G.localToWorld(new THREE.Vector3(...a)));
 window.render(0);window.ready=true;
 </script></body></html>

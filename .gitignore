@@ -1,3 +1,6 @@
 film/st/
 *.mp4
+*.wav
+film/parts.txt
+film/log*.txt
 __pycache__/
