@@ -1,24 +1,123 @@
 {
- "format": "short", "resolution": "1080p", "publish_on": "2099-01-01",
- "format_type": "Scale Shock", "mood": "wonder", "rate": "+6%",
+ "format": "short",
+ "resolution": "1080p",
+ "publish_on": "2099-01-01",
+ "format_type": "Scale Shock",
+ "mood": "wonder",
+ "rate": "+6%",
  "hook_text": "Built from real photos",
  "sections": [
-  {"id": "hook", "text": "This is what it looks like to fly over Pluto, built from real photos.",
-   "emph": ["Pluto"],
-   "shots": [{"src": ["nasa_search:New Horizons Pluto flyover", "nasa_search:Pluto flyover animation", "nasa_search:Pluto New Horizons"], "kind": "video", "credit": "NASA/JHUAPL/SwRI"}]},
-  {"id": "main",
-   "text": "In 2015, NASA's New Horizons raced past Pluto at over 50,000 kilometres per hour. Those mountains are made of water ice, frozen as hard as rock, up to three and a half kilometres tall. And that pale heart is a glacier of frozen nitrogen, about a thousand kilometres wide.",
-   "emph": ["ice", "nitrogen"],
-   "callouts": [{"text": "50,000 km/h", "word": "kilometres", "sub": "New Horizons at Pluto, 2015", "dur": 2.2},
-                {"text": "1,000 km", "word": "thousand", "sub": "a glacier of frozen nitrogen", "dur": 2.2}],
+  {
+   "id": "hook",
+   "text": "This is what it looks like to fly over Pluto, built from real photos.",
+   "emph": [
+    "Pluto"
+   ],
    "shots": [
-    {"src": ["nasa_search:Pluto enhanced color New Horizons", "nasa_search:Pluto"], "kind": "image", "move": "push", "credit": "NASA/JHUAPL/SwRI"},
-    {"src": ["nasa_search:Pluto mountains ice", "nasa_search:Norgay Montes"], "kind": "image", "move": "pan_left", "credit": "NASA/JHUAPL/SwRI"},
-    {"src": ["nasa_search:Sputnik Planitia", "nasa_search:Pluto heart Tombaugh Regio"], "kind": "image", "move": "push_fast", "credit": "NASA/JHUAPL/SwRI"}]},
-  {"id": "end", "text": "The probe had one chance. It took over a year to send every photo home.",
-   "shots": [{"src": ["nasa_search:Pluto crescent New Horizons", "nasa_search:Pluto atmosphere haze"], "kind": "image", "move": "pull", "credit": "NASA/JHUAPL/SwRI"}]}
+    {
+     "src": [
+      "nasa:PIA19873",
+      "nasa_search:Flying Past Pluto Animation"
+     ],
+     "kind": "video",
+     "credit": "NASA/JHUAPL/SwRI"
+    }
+   ]
+  },
+  {
+   "id": "main",
+   "text": "In 2015, NASA's New Horizons raced past Pluto at over 50,000 kilometres per hour. Those mountains are made of water ice, frozen as hard as rock, up to three and a half kilometres tall. And that pale heart is a glacier of frozen nitrogen, about a thousand kilometres wide.",
+   "emph": [
+    "ice",
+    "nitrogen"
+   ],
+   "callouts": [
+    {
+     "text": "50,000 km/h",
+     "word": "kilometres",
+     "sub": "New Horizons at Pluto, 2015",
+     "dur": 2.2
+    },
+    {
+     "text": "1,000 km",
+     "word": "thousand",
+     "sub": "a glacier of frozen nitrogen",
+     "dur": 2.2
+    }
+   ],
+   "shots": [
+    {
+     "src": [
+      "nasa:PIA19873"
+     ],
+     "kind": "video",
+     "in": 6,
+     "credit": "NASA/JHUAPL/SwRI"
+    },
+    {
+     "src": [
+      "nasa_search:Pluto enhanced color New Horizons",
+      "nasa_search:Pluto"
+     ],
+     "kind": "image",
+     "move": "push",
+     "credit": "NASA/JHUAPL/SwRI"
+    },
+    {
+     "src": [
+      "nasa_search:Pluto mountains ice",
+      "nasa_search:Norgay Montes"
+     ],
+     "kind": "image",
+     "move": "pan_left",
+     "credit": "NASA/JHUAPL/SwRI",
+     "label": "Topography map (false colour)"
+    },
+    {
+     "src": [
+      "nasa_search:Sputnik Planitia",
+      "nasa_search:Pluto heart Tombaugh Regio"
+     ],
+     "kind": "image",
+     "move": "push_fast",
+     "credit": "NASA/JHUAPL/SwRI"
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "text": "The probe had one chance. It took over a year to send every photo home.",
+   "shots": [
+    {
+     "src": [
+      "nasa_search:Pluto crescent New Horizons",
+      "nasa_search:Pluto atmosphere haze"
+     ],
+     "kind": "image",
+     "move": "pull",
+     "credit": "NASA/JHUAPL/SwRI"
+    }
+   ]
+  }
  ],
- "meta": {"titles": ["This Flight Over Pluto Is Made From Real Photos", "What Flying Over Pluto Actually Looks Like", "Pluto's Ice Mountains Are 3.5 km Tall"],
-  "tags": ["pluto", "new horizons", "space", "nasa", "dwarf planet", "astronomy", "shorts"],
-  "sources": ["https://science.nasa.gov/mission/new-horizons/", "https://science.nasa.gov/dwarf-planets/pluto/"]}
+ "meta": {
+  "titles": [
+   "This Flight Over Pluto Is Made From Real Photos",
+   "What Flying Over Pluto Actually Looks Like",
+   "Pluto's Ice Mountains Are 3.5 km Tall"
+  ],
+  "tags": [
+   "pluto",
+   "new horizons",
+   "space",
+   "nasa",
+   "dwarf planet",
+   "astronomy",
+   "shorts"
+  ],
+  "sources": [
+   "https://science.nasa.gov/mission/new-horizons/",
+   "https://science.nasa.gov/dwarf-planets/pluto/"
+  ]
+ }
 }

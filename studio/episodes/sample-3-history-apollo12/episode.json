@@ -1,23 +1,115 @@
 {
- "format": "short", "resolution": "1080p", "publish_on": "2099-01-01",
- "format_type": "History Moment", "mood": "tension", "rate": "+7%",
+ "format": "short",
+ "resolution": "1080p",
+ "publish_on": "2099-01-01",
+ "format_type": "History Moment",
+ "mood": "tension",
+ "rate": "+7%",
  "hook_text": "Struck by lightning. Twice.",
  "sections": [
-  {"id": "hook", "text": "36 seconds after launch, Apollo 12 was struck by lightning.", "emph": ["lightning"],
-   "shots": [{"src": ["nasa_search:Apollo 12 launch", "nasa_search:Apollo 12 liftoff"], "kind": "image", "move": "push_fast", "credit": "NASA"}]},
-  {"id": "main",
-   "text": "Then it was hit again, at 52 seconds. Alarms lit up, power dropped, and the crew's instruments went haywire. Mission control was close to calling an abort. Then a young engineer, John Aaron, remembered an obscure switch: S C E to AUX.",
-   "emph": ["again", "AUX"],
-   "callouts": [{"text": "52 seconds", "word": "52", "sub": "second lightning strike", "dur": 2.0}],
+  {
+   "id": "hook",
+   "text": "36 seconds after launch, Apollo 12 was struck by lightning.",
+   "emph": [
+    "lightning"
+   ],
    "shots": [
-    {"src": ["nasa_search:Apollo 12 lightning", "nasa_search:Apollo 12 launch pad lightning"], "kind": "image", "move": "push"},
-    {"src": ["nasa_search:Apollo 12 launch", "nasa_search:Saturn V Apollo 12"], "pick": 2, "kind": "image", "move": "pan_up"},
-    {"src": ["nasa_search:Apollo 12 mission control", "nasa_search:Mission Control Houston 1969"], "kind": "image", "move": "push"},
-    {"kind": "card", "seed": 9}]},
-  {"id": "end", "text": "Alan Bean flipped it, and the data came back. Five days later, they landed on the Moon.",
-   "shots": [{"src": ["nasa_search:Apollo 12 Alan Bean lunar surface", "nasa_search:Apollo 12 Moon"], "kind": "image", "move": "pull"}]}
+    {
+     "src": [
+      "nasa_search:Apollo 12 launch",
+      "nasa_search:Apollo 12 liftoff"
+     ],
+     "kind": "image",
+     "move": "push_fast",
+     "credit": "NASA"
+    }
+   ]
+  },
+  {
+   "id": "main",
+   "text": "Then it was hit again, at 52 seconds. Alarms lit up, power dropped, and the crew's instruments went haywire. Mission control was close to calling an abort. Then a young engineer, John Aaron, remembered an obscure switch: S C E to AUX.",
+   "emph": [
+    "again",
+    "AUX"
+   ],
+   "callouts": [
+    {
+     "text": "52 seconds",
+     "word": "52",
+     "sub": "second lightning strike",
+     "dur": 2.0
+    }
+   ],
+   "shots": [
+    {
+     "src": [
+      "nasa_search:Apollo 12",
+      "nasa_search:Saturn V launch 1969"
+     ],
+     "pick": 1,
+     "kind": "image",
+     "move": "push",
+     "credit": "NASA"
+    },
+    {
+     "src": [
+      "nasa_search:Apollo 12 Saturn V",
+      "nasa_search:Apollo 12"
+     ],
+     "pick": 2,
+     "kind": "image",
+     "move": "pan_up",
+     "credit": "NASA"
+    },
+    {
+     "src": [
+      "nasa_search:Mission Control Apollo 12",
+      "nasa_search:Mission Operations Control Room 1969",
+      "nasa_search:Apollo Mission Control"
+     ],
+     "kind": "image",
+     "move": "push",
+     "credit": "NASA"
+    },
+    {
+     "kind": "card",
+     "seed": 9
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "text": "Alan Bean flipped it, and the data came back. Five days later, they landed on the Moon.",
+   "shots": [
+    {
+     "src": [
+      "nasa_search:Apollo 12 Alan Bean lunar surface",
+      "nasa_search:Apollo 12 Moon"
+     ],
+     "kind": "image",
+     "move": "pull",
+     "credit": "NASA"
+    }
+   ]
+  }
  ],
- "meta": {"titles": ["Apollo 12 Was Struck by Lightning — Twice", "The Switch That Saved Apollo 12", "SCE to AUX: The Weirdest Save in Space History"],
-  "tags": ["apollo 12", "nasa history", "moon landing", "lightning", "space history", "shorts"],
-  "sources": ["https://www.nasa.gov/history/afj/ap12fj/a12-lightningstrike.html", "https://ntrs.nasa.gov/citations/19950019004"]}
+ "meta": {
+  "titles": [
+   "Apollo 12 Was Struck by Lightning — Twice",
+   "The Switch That Saved Apollo 12",
+   "SCE to AUX: The Weirdest Save in Space History"
+  ],
+  "tags": [
+   "apollo 12",
+   "nasa history",
+   "moon landing",
+   "lightning",
+   "space history",
+   "shorts"
+  ],
+  "sources": [
+   "https://www.nasa.gov/history/afj/ap12fj/a12-lightningstrike.html",
+   "https://ntrs.nasa.gov/citations/19950019004"
+  ]
+ }
 }

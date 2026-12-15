@@ -84,7 +84,8 @@ def _svs(sid, kind, res):
     def walk(o):
         if isinstance(o, dict):
             url, w = o.get("url", ""), o.get("width") or 0
-            if isinstance(url, str) and w:
+            bad = ("subtitle", "_print", "searchweb", "_thm", "caption")
+            if isinstance(url, str) and w and not any(b in url.lower() for b in bad):
                 if kind == "video" and url.lower().endswith((".mp4", ".m4v", ".webm")):
                     cands.append((w, url))
                 if kind == "image" and url.lower().endswith((".jpg", ".png", ".tif")) and "_thm" not in url and "searchweb" not in url:

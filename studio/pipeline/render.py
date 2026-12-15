@@ -73,7 +73,11 @@ def render(ep, narration_from=None, preview=False):
         if s.get("kind") == "card" and "src" not in s:
             path, kind, credit = None, "card", ""
         else:
-            path, kind, credit = fetch.resolve(s, res)
+            try:
+                path, kind, credit = fetch.resolve(s, res)
+            except LookupError as e:          # manba topilmasa — yulduzli kartochka, render to'xtamaydi
+                print(f"  ⚠️ {e} -> card", flush=True)
+                path, kind, credit = None, "card", ""
         s["credit"] = s.get("credit") or credit
         key = hashlib.sha1(json.dumps([str(path), kind, W, H, {k: v for k, v in s.items() if k not in ("t0", "section", "credit")}],
                                       sort_keys=True).encode()).hexdigest()[:12]
