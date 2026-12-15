@@ -1,0 +1,67 @@
+name: Veritas Studio (render → bot)
+# Har kuni 04:30 Toshkent vaqtida: vaqti kelgan epizodlar render qilinadi va @YoutubeZanjirBot orqali yuboriladi.
+# Yangi epizod push qilinsa — sanasi kelgan bo'lsa darhol ishlaydi. Qo'lda: Actions → Run workflow (slug bilan).
+on:
+  schedule:
+    - cron: "30 23 * * *"
+  push:
+    branches: [main]
+    paths: ["studio/episodes/**/episode.json"]
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Bitta epizodni majburan render qilish (bo'sh = vaqti kelganlar)"
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: studio
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+      GH_TOKEN: ${{ github.token }}
+      X264_PRESET: medium
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r studio/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: .cache/studio
+          key: studio-assets-${{ github.run_id }}
+          restore-keys: studio-assets-
+      - name: Render & deliver
+        working-directory: studio/pipeline
+        run: |
+          if [ -n "${{ inputs.slug }}" ]; then python schedule.py --slug "${{ inputs.slug }}"; else python schedule.py --due; fi
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "veritas-studio"; git config user.email "actions@github.com"
+          git add studio/state || true
+          git commit -m "studio: sent $(date -u +%F)" || exit 0
+          git pull --rebase && git push
+      - name: Upload build (diagnostika, 3 kun)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ github.run_id }}
+          path: |
+            build/*/qa.json
+            build/*/meta.md
+            build/*/cover.jpg
+          retention-days: 3
+      - name: Notify failure
+        if: failure()
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
+            --data-urlencode chat_id="${TG_ADMIN_CHAT_ID}" \
+            --data-urlencode text="⛔ Veritas Studio workflow xato: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
