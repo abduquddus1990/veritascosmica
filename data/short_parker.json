@@ -1,0 +1,21 @@
+{
+ "title": "short_parker",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+5%",
+ "pitch": "-2Hz",
+ "pause": 0.3,
+ "sections": [
+  {
+   "id": "hook",
+   "text": "This is the fastest object humans have ever built."
+  },
+  {
+   "id": "main",
+   "text": "NASA's Parker Solar Probe flew just six million kilometres above the Sun, at about six hundred and ninety thousand kilometres per hour. At that speed, you could fly from New York to Tokyo in under a minute."
+  },
+  {
+   "id": "end",
+   "text": "And its heat shield keeps the instruments cool. Follow for more."
+  }
+ ]
+}

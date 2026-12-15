@@ -1,0 +1,21 @@
+{
+ "title": "short_carrington",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+5%",
+ "pitch": "-2Hz",
+ "pause": 0.3,
+ "sections": [
+  {
+   "id": "hook",
+   "text": "In 1859, the sky caught fire."
+  },
+  {
+   "id": "main",
+   "text": "Auroras glowed as far south as the Caribbean, and telegraph lines threw sparks that shocked their operators. The cause was a storm on the Sun, a hundred and fifty million kilometres away."
+  },
+  {
+   "id": "end",
+   "text": "If it happened today, satellites and power grids could go dark. Follow for more space."
+  }
+ ]
+}

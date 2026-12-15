@@ -1,0 +1,21 @@
+{
+ "title": "short_comet",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+5%",
+ "pitch": "-2Hz",
+ "pause": 0.3,
+ "sections": [
+  {
+   "id": "hook",
+   "text": "This comet's tail is pointing the wrong way. Or is it?"
+  },
+  {
+   "id": "main",
+   "text": "A comet's tail always points away from the Sun, no matter which direction the comet travels. Sunlight and the solar wind push gas and dust backward, sometimes for millions of kilometres."
+  },
+  {
+   "id": "end",
+   "text": "Even when the comet leaves the Sun, its tail leads the way. Follow for more space."
+  }
+ ]
+}

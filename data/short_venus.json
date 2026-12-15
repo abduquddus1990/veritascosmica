@@ -1,0 +1,21 @@
+{
+ "title": "short_venus",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+5%",
+ "pitch": "-2Hz",
+ "pause": 0.3,
+ "sections": [
+  {
+   "id": "hook",
+   "text": "Venus is farther from the Sun than Mercury, yet it's the hottest planet in the solar system."
+  },
+  {
+   "id": "main",
+   "text": "Its thick carbon dioxide atmosphere traps heat like a blanket, pushing the surface to about four hundred and sixty-five degrees Celsius. Hot enough to melt lead."
+  },
+  {
+   "id": "end",
+   "text": "Mercury, with almost no air, freezes at night. Follow for more."
+  }
+ ]
+}
