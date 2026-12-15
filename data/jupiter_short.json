@@ -1,0 +1,12 @@
+{
+ "title": "Jupiter in 25 seconds",
+ "voice": "en-US-AndrewMultilingualNeural", "rate": "+6%", "pitch": "-2Hz",
+ "pause": 0.35,
+ "sections": [
+  {"id": "hook", "scene": "Great Red Spot close-up, Earth to scale slides in", "text": "This storm on Jupiter is wider than our entire planet."},
+  {"id": "go", "scene": "cut to Earth, camera launches", "text": "Let's fly there."},
+  {"id": "journey", "scene": "hyperspeed: Moon, Mars flyby, asteroid belt, distance counter", "text": "Over six hundred million kilometres. NASA's Juno took almost five years. We'll do it in eight seconds."},
+  {"id": "arrive", "scene": "Jupiter fills the frame, moons Io and Europa pass", "text": "Jupiter is so huge, thirteen hundred Earths could fit inside. Yet it spins so fast, a day here lasts under ten hours."},
+  {"id": "cta", "scene": "back to the Great Red Spot, follow CTA", "text": "Follow Veritas Cosmica for more."}
+ ]
+}
