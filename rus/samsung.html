@@ -1,0 +1,169 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block}</style></head>
+<body><svg id="v" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<script src="rig.js"></script>
+<script>
+const TL_URL='../output/long/ru_samsung/timeline.json';
+let SEC={}, WORDS=[], CHUNKS=[];
+const KEY=/^(САМСУНГ|SAMSUNG|РЫБЫ|РЫБУ|1938|ТЭГУ|ЛАВКУ|«САМСОН»|САМСОН|ТРИ|ЗВЁЗДЫ|ЗВЕЗДЫ|ЛАПШУ|ОВОЩИ)$/;
+const MERGE=[['тысяча девятьсот тридцать восьмом году','1938-м'],['тысяча девятьсот шестьдесят девятом году','1969-м'],
+  ['ста пятидесяти тысяч','150 000'],['девяносто пятом','1995-м']];
+// so'z vaqti: bo'lim id + so'z qismi (n-chi uchrash)
+function W(id,sub,n=0,end=false){const ws=SEC[id].words;let k=0;for(const w of ws){if(w.w.toLowerCase().includes(sub)){if(k++===n)return end?w.e:w.s}}console.error('no word',id,sub);return SEC[id].start}
+
+function buildChunks(){
+  // so'zlarni birlashtirish (raqamlar) va 2-3 so'zli bo'laklar
+  let toks=[];
+  for(const s of Object.values(SEC)){
+    const ws=s.words;let i=0;
+    while(i<ws.length){let done=false;
+      for(const [ph,rep] of MERGE){const p=ph.split(' ');
+        if(ws.slice(i,i+p.length).map(x=>x.w.toLowerCase()).join(' ')===ph){toks.push({w:rep,s:ws[i].s,e:ws[i+p.length-1].e,sec:s.id});i+=p.length;done=true;break}}
+      if(!done){toks.push({w:ws[i].w,s:ws[i].s,e:ws[i].e,sec:s.id});i++}}
+  }
+  let cur=[];
+  const flush=()=>{if(cur.length)CHUNKS.push(cur);cur=[]};
+  toks.forEach((t,i)=>{const prev=cur[cur.length-1];
+    if(cur.length&&(cur.length>=3||t.sec!==prev.sec||t.s-prev.e>.35||cur.map(x=>x.w).join(' ').length+t.w.length>16))flush();
+    cur.push(t)});flush();
+}
+function subtitle(t){
+  const c=CHUNKS.find((c,i)=>t>=c[0].s-.05&&t<(CHUNKS[i+1]?Math.min(CHUNKS[i+1][0].s-.05,c[c.length-1].e+.5):c[c.length-1].e+.6));
+  if(!c)return'';
+  const k=eout(seg(t,c[0].s-.05,c[0].s+.12)), sc=.82+.18*back(seg(t,c[0].s-.05,c[0].s+.18));
+  const words=c.map(w=>{const u=w.w.toUpperCase();const on=t>=w.s-.03;
+    return `<tspan fill="${KEY.test(u)?'#ffcf3f':'#fff'}" opacity="${on?1:.35}">${u}</tspan>`}).join(' ');
+  return `<g transform="translate(540 1330) scale(${sc})" opacity="${k}" font-family="Fira Sans" font-weight="900" font-size="96" text-anchor="middle">
+    <text stroke="#1a1208" stroke-width="22" stroke-linejoin="round" fill="#1a1208">${words.replace(/fill="[^"]+"/g,'')}</text>
+    <text>${words}</text></g>`;
+}
+const DEFS=`<defs>${OWL_DEFS}
+ <radialGradient id="paper" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#f6e7c8"/><stop offset="1" stop-color="#cfae7c"/></radialGradient>
+ <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a65e"/><stop offset=".55" stop-color="#f7d394"/><stop offset="1" stop-color="#fbe8c2"/></linearGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffcf3f" stop-opacity="0"/></radialGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a34"/><stop offset="1" stop-color="#6b4325"/></linearGradient>
+</defs>`;
+const LEE={skin:'#efc59b',hair:'#141010',hairStyle:'slick',suit:'#3b3528',lapel:'#2c271d',tie:'#7d2622',shirt:'#f3efe4'};
+
+function rays(cx,cy,r,k,rot,col='#ffe08a'){let s='';for(let i=0;i<14;i++){const a=i/14*Math.PI*2+rot;
+  s+=`<path d="M${cx} ${cy} L${cx+Math.cos(a-.09)*r} ${cy+Math.sin(a-.09)*r} L${cx+Math.cos(a+.09)*r} ${cy+Math.sin(a+.09)*r}z"/>`}
+  return `<g fill="${col}" opacity="${k*.55}">${s}</g>`}
+function dust(t,n=26){let s='';for(let i=0;i<n;i++){const x=(i*137.5%1080),y=(i*391%1500)+200+Math.sin(t*.6+i)*30-((t*12+i*40)%120);
+  s+=`<circle cx="${x+Math.sin(t*.4+i*2)*20}" cy="${y}" r="${2+i%3}" fill="#fff" opacity=".35"/>`}return s}
+function star(cx,cy,r,col='#ffcf3f'){let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p+=`${cx+Math.cos(a)*rr},${cy+Math.sin(a)*rr} `}
+  return `<polygon points="${p}" fill="${col}" stroke="#8a5a14" stroke-width="5" stroke-linejoin="round"/>`}
+function chip(t){return `<g opacity="${eout(seg(t,.2,.8))}" font-family="Montserrat" font-weight="600" font-size="26" letter-spacing="4">
+  <rect x="250" y="110" width="580" height="60" rx="30" fill="#1a1208" opacity=".55"/>
+  <text x="540" y="149" text-anchor="middle" fill="#f6e7c8">С ЧЕГО ВСЁ НАЧАЛОСЬ</text></g>`}
+
+/* ===== SAHNA 1: maskot + quritilgan baliq ===== */
+function scene1(t){
+  const tFish=W('s1_hook','сушён')-.25, tQ=W('s1_hook','не');
+  const fk=back(seg(t,tFish,tFish+.6)), fy=lerp(820,455,eout(seg(t,tFish,tFish+.6)));
+  const cam=1+.06*eio(seg(t,0,6));
+  const brow=seg(t,tQ-.1,tQ+.15)-seg(t,5.2,5.6), tilt=8*eio(seg(t,tQ-.1,tQ+.3));
+  return `<rect width="1080" height="1920" fill="url(#paper)"/>${dust(t)}
+  <g transform="translate(540 900) scale(${cam}) translate(-540 -900)">
+   ${rays(540,fy,900,fk,t*.25)}
+   <g transform="translate(200 395) scale(1.7)">${owl({blink:blinkAt(t,[1.0,4.7]),brow,tilt,wing:eout(seg(t,tFish-.3,tFish))-eout(seg(t,tFish+.5,tFish+1)),look:-.3*seg(t,tFish,tFish+.4)})}</g>
+   <g transform="translate(540 ${fy}) scale(${1.5*fk}) rotate(${Math.sin(t*2.2)*6})">${dryFish()}</g>
+   <g opacity="${eout(seg(t,.3,.9))}" transform="translate(540 330) scale(${.9+.1*eout(seg(t,.3,.9))})">
+    <text text-anchor="middle" font-family="Archivo Black" font-size="120" fill="#1a1208" letter-spacing="4">SAMSUNG</text></g>
+   <g opacity="${eout(seg(t,tQ,tQ+.2))}" transform="translate(900 660) rotate(12)"><text font-family="Fira Sans" font-weight="900" font-size="160" fill="#a33b2f" text-anchor="middle">?</text></g>
+  </g>`;
+}
+
+/* ===== SAHNA 2: 1938, Тэгу, ko'cha va do'kon ===== */
+function shop(t,open,signGlow){
+  const door=open*120;
+  return `<g>
+   <rect x="230" y="720" width="620" height="440" fill="url(#wood)"/>
+   <g stroke="#55341c" stroke-width="5">${[300,380,460,620,700,780].map(x=>`<line x1="${x}" y1="720" x2="${x}" y2="1160"/>`).join('')}</g>
+   <rect x="430" y="860" width="220" height="300" fill="#2a1a10"/>
+   <rect x="${430-door}" y="860" width="110" height="300" fill="#a8743f" stroke="#55341c" stroke-width="5"/>
+   <rect x="${540+door}" y="860" width="110" height="300" fill="#a8743f" stroke="#55341c" stroke-width="5"/>
+   <g opacity="${open}"><rect x="440" y="870" width="200" height="290" fill="url(#glow)"/></g>
+   <path d="M170 735 q370 -40 740 0 l-60 -120 q-310 -50 -620 0z" fill="#3c3f47"/>
+   <path d="M170 735 q-30 -10 -40 -40 q20 18 40 20z M910 735 q30 -10 40 -40 q-20 18 -40 20z" fill="#3c3f47"/>
+   <g stroke="#555a64" stroke-width="4">${[...Array(12)].map((_,i)=>`<line x1="${250+i*52}" y1="${628+Math.abs(i-5.5)*2}" x2="${236+i*54}" y2="725"/>`).join('')}</g>
+   ${signGlow?`<circle cx="540" cy="792" r="${200+signGlow*60}" fill="url(#glow)" opacity="${signGlow}"/>`:''}
+   <rect x="380" y="752" width="320" height="86" rx="8" fill="#1f1610" stroke="#c99a2e" stroke-width="5"/>
+   <text x="540" y="815" text-anchor="middle" font-family="Noto Serif CJK TC" font-weight="900" font-size="58" fill="#e8c46a" letter-spacing="8">三星商會</text>
+   <g transform="translate(250 780)"><ellipse rx="24" ry="34" fill="#c8392f"/><rect x="-14" y="-40" width="28" height="8" fill="#2a1a10"/><rect x="-14" y="32" width="28" height="8" fill="#2a1a10"/></g>
+   <g transform="translate(830 780)"><ellipse rx="24" ry="34" fill="#c8392f"/><rect x="-14" y="-40" width="28" height="8" fill="#2a1a10"/><rect x="-14" y="32" width="28" height="8" fill="#2a1a10"/></g>
+  </g>`;
+}
+function street(t){
+  return `<rect width="1080" height="1920" fill="url(#sky)"/>
+   <circle cx="${780}" cy="${520}" r="110" fill="#fff1c9" opacity=".9"/>
+   <path d="M-200 900 L60 640 L260 820 L460 600 L720 860 L940 640 L1300 900 V1200 H-200z" fill="#c98f63" opacity=".55"/>
+   <path d="M-200 980 L120 760 L380 940 L640 740 L900 960 L1300 780 V1200 H-200z" fill="#a66f4b" opacity=".6"/>
+   <rect x="-300" y="1160" width="1700" height="800" fill="#c9a072"/>
+   <rect x="-300" y="1160" width="1700" height="18" fill="#9c7650"/>
+   <g fill="#b8915f">${[...Array(10)].map((_,i)=>`<ellipse cx="${-200+i*170}" cy="${1240+(i%3)*40}" rx="40" ry="8"/>`).join('')}</g>`;
+}
+function scene2(t){
+  const t0=SEC.s2_lavka.start, tY=W('s2_lavka','тысяча'), tT=W('s2_lavka','тэгу'), tOpen=W('s2_lavka','открыл');
+  const walk=seg(t,tT-.4,tOpen+.1), lx=lerp(-160,330,eio(walk));
+  const panX=lerp(120,0,eio(seg(t,t0-.3,tOpen)));
+  const yk=back(seg(t,tY-.05,tY+.35));
+  return `${street(t)}
+   <g transform="translate(${panX} 0) translate(540 1160) scale(1.2) translate(-540 -1160)">
+    ${shop(t,eout(seg(t,tOpen,tOpen+.7)),0)}
+    <g transform="translate(${lx} 1170) scale(.95)">${person(LEE,{walk:walk<1&&walk>0?(t*1.6)%1:null,blink:blinkAt(t,[8.2,11.6]),smile:.4+.5*seg(t,tOpen,tOpen+.4),armR:-30*eout(seg(t,tOpen,tOpen+.4))})}</g>
+   </g>
+   <g transform="translate(540 330) scale(${yk}) rotate(${-6*(1-yk)})" opacity="${seg(t,tY-.05,tY+.1)}">
+    <rect x="-230" y="-120" width="460" height="190" rx="18" fill="none" stroke="#a33b2f" stroke-width="10"/>
+    <text text-anchor="middle" y="45" font-family="Lora" font-weight="700" font-size="170" fill="#a33b2f">1938</text></g>
+   <g opacity="${eout(seg(t,tT,tT+.4))}" font-family="Montserrat" font-weight="600" font-size="44" letter-spacing="4">
+    <text x="540" y="470" text-anchor="middle" fill="#3a2414">ТЭГУ · КОРЕЯ</text></g>`;
+}
+
+/* ===== SAHNA 3: tovarlar va "uch yulduz" ===== */
+function crate(x,y,content,k){
+  return `<g transform="translate(${x} ${y}) scale(${k})">${content}
+   <rect x="-95" y="0" width="190" height="90" fill="#9c6b3c" stroke="#5e3b1d" stroke-width="5"/>
+   <line x1="-95" y1="45" x2="95" y2="45" stroke="#5e3b1d" stroke-width="4"/></g>`}
+function cabbage(){return `<circle cx="-45" cy="-10" r="42" fill="#8fbf5a" stroke="#4f7a2c" stroke-width="4"/><circle cx="35" cy="-12" r="44" fill="#a3cf6a" stroke="#4f7a2c" stroke-width="4"/>
+  <path d="M-45 -50 v70 M35 -54 v74" stroke="#4f7a2c" stroke-width="3"/><circle cx="-5" cy="-34" r="36" fill="#b8dc7e" stroke="#4f7a2c" stroke-width="4"/>`}
+function noodles(){let s='';for(let i=0;i<4;i++)s+=`<g transform="translate(${-66+i*44} -40)"><rect x="-18" y="-30" width="36" height="72" rx="6" fill="#f2deb0" stroke="#b89a5c" stroke-width="3"/>
+  <rect x="-18" y="0" width="36" height="12" fill="#c8392f"/></g>`;return s}
+function fishes(){return `<g transform="translate(-40 -30) scale(.5) rotate(-12)">${dryFish()}</g><g transform="translate(40 -40) scale(.5) rotate(10)">${dryFish('#b8986c')}</g>`}
+function scene3(t){
+  const tF=W('s3_ryba','рыбу'), tV=W('s3_ryba','овощи'), tN=W('s3_ryba','лапшу'), tS=W('s3_ryba','самсон'), tZ=W('s3_ryba','три');
+  const zoom=1+.35*eio(seg(t,tS-.3,tS+.5)), zy=lerp(1000,760,eio(seg(t,tS-.3,tS+.5)));
+  const stars=[0,1,2].map(i=>back(seg(t,tZ+i*.18,tZ+i*.18+.4)));
+  // osilgan baliqlar qatori
+  let hang='';for(let i=0;i<5;i++){const k=back(seg(t,tF-.1+i*.06,tF+.3+i*.06));
+    hang+=`<g transform="translate(${300+i*120} 870) rotate(${90+Math.sin(t*2+i)*5}) scale(${.42*k})">${dryFish(i%2?'#b8986c':'#a88a62')}</g><line x1="${300+i*120}" y1="742" x2="${300+i*120}" y2="${870-50*k}" stroke="#d9c49a" stroke-width="3" opacity="${k}"/>`}
+  return `${street(t)}
+   <g transform="translate(540 ${zy}) scale(${zoom}) translate(-540 -${zy}) translate(540 1160) scale(1.2) translate(-540 -1160)">
+    ${shop(t,1,stars[2]*.8)}
+    ${hang}
+    <g transform="translate(905 1170) scale(.95)">${person(LEE,{blink:blinkAt(t,[14.6,18.9]),smile:.9,armL:120-20*Math.sin(t*7)*seg(t,tF,tF+.3)*(1-seg(t,tV,tV+.3)),armR:-10,look:-.4})}</g>
+    <rect x="250" y="1080" width="580" height="90" fill="#7a4f2e" stroke="#4a2e17" stroke-width="5"/>
+    ${crate(330,1000,fishes(),back(seg(t,tF,tF+.4)))}
+    ${crate(540,1000,cabbage(),back(seg(t,tV,tV+.4)))}
+    ${crate(750,1000,noodles(),back(seg(t,tN,tN+.4)))}
+    ${stars.map((k,i)=>`<g transform="translate(${450+i*90} ${700-(i===1?24:0)}) scale(${k}) rotate(${(1-k)*90})">${star(0,0,34)}</g>`).join('')}
+   </g>
+   <g opacity="${eout(seg(t,tZ+.3,tZ+.8))}" font-family="Montserrat" font-weight="700" font-size="46" letter-spacing="6">
+    <text x="540" y="290" text-anchor="middle" fill="#3a2414">«САМСОН» = «ТРИ ЗВЕЗДЫ»</text></g>`;
+}
+
+const SCENES=[['s1_hook',scene1],['s2_lavka',scene2],['s3_ryba',scene3]];
+function render(t){
+  let body='';
+  for(let i=0;i<SCENES.length;i++){
+    const [id,fn]=SCENES[i], a=i?SEC[id].start-.35:-1, nx=SCENES[i+1]?SEC[SCENES[i+1][0]].start-.35:1e9;
+    if(t<a||t>nx+.3)continue;
+    const fadeIn=i?eio(seg(t,a,a+.3)):1;
+    body+=`<g opacity="${fadeIn}" transform="translate(540 960) scale(${1.04-.04*fadeIn}) translate(-540 -960)">${fn(t)}</g>`;
+  }
+  document.getElementById('v').innerHTML=DEFS+body+chip(t)+`<rect width="1080" height="1920" fill="url(#vig)"/>`+subtitle(t);
+}
+fetch(TL_URL).then(r=>r.json()).then(j=>{j.sections.forEach(s=>SEC[s.id]=s);buildChunks();
+  window.DUR=+(new URLSearchParams(location.search).get('dur')||j.duration);render(0);window.ready=true});
+window.render=render;
+</script></body></html>
