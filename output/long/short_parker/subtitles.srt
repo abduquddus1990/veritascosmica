@@ -1,0 +1,39 @@
+1
+00:00:00,495 --> 00:00:02,761
+This is the fastest object humans have
+
+2
+00:00:02,781 --> 00:00:03,479
+ever built
+
+3
+00:00:04,047 --> 00:00:06,658
+NASA's Parker Solar Probe flew just six
+
+4
+00:00:06,678 --> 00:00:09,373
+million kilometres above the Sun at about
+
+5
+00:00:09,393 --> 00:00:11,242
+six hundred and ninety thousand kilometres per
+
+6
+00:00:11,262 --> 00:00:13,515
+hour At that speed you could fly
+
+7
+00:00:13,535 --> 00:00:15,194
+from New York to Tokyo in under
+
+8
+00:00:15,214 --> 00:00:15,769
+a minute
+
+9
+00:00:16,347 --> 00:00:18,125
+And its heat shield keeps the instruments
+
+10
+00:00:18,145 --> 00:00:19,771
+cool Follow for more
