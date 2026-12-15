@@ -30,7 +30,7 @@ jobs:
             s=$(basename "$d")
             python render.py "$s" > "../../samples/$s.log" 2>&1 || echo "FAILED $s" >> "../../samples/$s.log"
             cp ../../build/$s/$s.mp4 ../../build/$s/cover.jpg ../../build/$s/qa.json ../../build/$s/meta.md ../../samples/ 2>/dev/null || true
-            [ -f ../../build/$s/cover.jpg ] && cp ../../build/$s/cover.jpg ../../samples/$s.jpg
+            cp ../../build/$s/cover.jpg ../../samples/$s.jpg 2>/dev/null || true
           done
       - name: Commit samples
         run: |
