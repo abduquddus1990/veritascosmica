@@ -1,0 +1,25 @@
+    zaxira: nasa_search:New Horizons Pluto flyover ishlamadi (nasa_search:New Horizons Pluto flyover — natija yo'q)
+    zaxira: nasa_search:Pluto flyover animation ishlamadi (nasa_search:Pluto flyover animation — natija yo'q)
+    nasa_search 'Pluto New Horizons' -> GSFC_20150713_Dennis_Reuter_m11950_Horizons | New Horizons Interview with Dennis Reuter
+  shot 1/5 ['nasa_search:New Horizons Pluto flyover', 'nasa_search:Pluto flyover animation', 'nasa_search:Pluto New Horizons'] 4.13s
+    nasa_search 'Pluto enhanced color New Horizons' -> PIA19956 | Pluto in Extended Color
+  shot 2/5 ['nasa_search:Pluto enhanced color New Horizons', 'nasa_search:Pluto'] 6.33s
+    nasa_search 'Pluto mountains ice' -> PIA20050 | Ice Volcanoes and Topography
+  shot 3/5 ['nasa_search:Pluto mountains ice', 'nasa_search:Norgay Montes'] 6.53s
+    nasa_search 'Sputnik Planitia' -> PIA21025 | Pluto Methane Snowcaps on the Edge of Darkness context
+  shot 4/5 ['nasa_search:Sputnik Planitia', 'nasa_search:Pluto heart Tombaugh Regio'] 6.27s
+    nasa_search 'Pluto crescent New Horizons' -> PIA19873 | Flying Past Pluto Animation
+  shot 5/5 ['nasa_search:Pluto crescent New Horizons', 'nasa_search:Pluto atmosphere haze'] 6.43s
+{
+ "ok": true,
+ "errors": [],
+ "warnings": [
+  "4 ta shot juda uzun (Shorts: ≤4.5s, uzun: ≤9s) — vizual yangilanish sustlashadi"
+ ],
+ "duration": 29.7,
+ "size": "1080x1920",
+ "lufs": -13.0,
+ "wpm": 164,
+ "shots": 5
+}
+TAYYOR: /home/runner/work/veritascosmica/veritascosmica/build/sample-1-journey-pluto/sample-1-journey-pluto.mp4 {'dur': 29.7, 'w': 1080, 'h': 1920}

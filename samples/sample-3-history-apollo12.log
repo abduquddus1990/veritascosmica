@@ -1,0 +1,15 @@
+    nasa_search 'Apollo 12 launch' -> 6903391 | Saturn Apollo Program
+  shot 1/6 ['nasa_search:Apollo 12 launch', 'nasa_search:Apollo 12 liftoff'] 4.57s
+    zaxira: nasa_search:Apollo 12 lightning ishlamadi (nasa_search:Apollo 12 lightning — natija yo'q)
+    zaxira: nasa_search:Apollo 12 launch pad lightning ishlamadi (nasa_search:Apollo 12 launch pad lightning — natija yo'q)
+Traceback (most recent call last):
+  File "/home/runner/work/veritascosmica/veritascosmica/studio/pipeline/render.py", line 117, in <module>
+    f, r = render(load_episode(a.episode), a.narration_from, a.preview)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/veritascosmica/veritascosmica/studio/pipeline/render.py", line 76, in render
+    path, kind, credit = fetch.resolve(s, res)
+                         ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/veritascosmica/veritascosmica/studio/pipeline/fetch.py", line 126, in resolve
+    raise LookupError(f"Hech bir manba ishlamadi: {shot['src']} ({err})")
+LookupError: Hech bir manba ishlamadi: ['nasa_search:Apollo 12 lightning', 'nasa_search:Apollo 12 launch pad lightning'] (nasa_search:Apollo 12 launch pad lightning — natija yo'q)
+FAILED sample-3-history-apollo12

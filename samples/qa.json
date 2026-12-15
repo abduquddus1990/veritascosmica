@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "errors": [],
+ "warnings": [
+  "2 ta shot juda uzun (Shorts: ≤4.5s, uzun: ≤9s) — vizual yangilanish sustlashadi"
+ ],
+ "duration": 30.0,
+ "size": "1080x1920",
+ "lufs": -13.4,
+ "wpm": 135,
+ "shots": 7
+}
