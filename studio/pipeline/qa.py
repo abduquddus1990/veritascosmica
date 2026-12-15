@@ -33,7 +33,8 @@ def check(ep, tl, shots, path, W, H):
         warns.append(f"{len(long_shots)} ta shot juda uzun (Shorts: ≤4.5s, uzun: ≤9s) — vizual yangilanish sustlashadi")
     if not shots or shots[0].get("kind") == "card":
         warns.append("birinchi kadr 'card' — eng kuchli haqiqiy kadr bilan boshlash kerak")
-    missing = [s.get("src") for s in shots if s.get("src", "").split(":")[0] in ("esawebb", "esahubble", "eso") and not s.get("credit")]
+    first_src = lambda s: (s.get("src") if isinstance(s.get("src"), str) else (s.get("src") or [""])[0]) or ""
+    missing = [first_src(s) for s in shots if first_src(s).split(":")[0] in ("esawebb", "esahubble", "eso") and not s.get("credit")]
     if missing:
         errs.append(f"CC BY kadrlar kreditsiz: {missing}")
     words = sum(len(s["words"]) for s in tl["sections"])

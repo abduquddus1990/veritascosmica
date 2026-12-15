@@ -1,0 +1,40 @@
+name: Studio samples (sinov render)
+# studio-v1 branchida sample-* epizodlarini render qilib, natijani samples/ papkasiga commit qiladi (botga yubormaydi).
+on:
+  push:
+    branches: [studio-v1]
+    paths: ["studio/episodes/sample-*/episode.json", "studio/pipeline/**", ".github/workflows/samples.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: samples
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      X264_PRESET: medium
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r studio/requirements.txt
+      - name: Render samples
+        working-directory: studio/pipeline
+        run: |
+          mkdir -p ../../samples
+          for d in ../episodes/sample-*/; do
+            s=$(basename "$d")
+            python render.py "$s" > "../../samples/$s.log" 2>&1 || echo "FAILED $s" >> "../../samples/$s.log"
+            cp ../../build/$s/$s.mp4 ../../build/$s/cover.jpg ../../build/$s/qa.json ../../build/$s/meta.md ../../samples/ 2>/dev/null || true
+            [ -f ../../build/$s/cover.jpg ] && cp ../../build/$s/cover.jpg ../../samples/$s.jpg
+          done
+      - name: Commit samples
+        run: |
+          git config user.name "veritas-studio"; git config user.email "actions@github.com"
+          git add -f samples
+          git commit -m "samples: render $(date -u +%FT%H%M)" || exit 0
+          git pull --rebase && git push

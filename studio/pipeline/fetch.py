@@ -31,9 +31,23 @@ IMAGE_FMTS = ["large", "publicationjpg", "screen"]
 def _ok(url):
     try:
         r = requests.head(url, headers=UA, timeout=30, allow_redirects=True)
-        return r.status_code == 200 and int(r.headers.get("content-length", 1)) > 10_000
+        if r.status_code == 405:                     # HEAD ruxsat etilmasa GET bilan
+            r = requests.get(url, headers=UA, timeout=30, stream=True)
+            r.close()
+        return r.status_code == 200 and int(r.headers.get("content-length", 100_000)) > 10_000
     except requests.RequestException:
         return False
+
+
+def _nasa_search(query, kind, pick=0):
+    """images.nasa.gov qidiruvi — aniq ID bilmasak ham mos kadr topiladi."""
+    r = requests.get("https://images-api.nasa.gov/search", params={"q": query, "media_type": kind}, headers=UA, timeout=60)
+    items = r.json()["collection"]["items"]
+    if len(items) <= pick:
+        raise LookupError(f"nasa_search:{query} — natija yo'q")
+    d = items[pick]["data"][0]
+    print(f"    nasa_search '{query}' -> {d['nasa_id']} | {d.get('title','')[:70]}", flush=True)
+    return d["nasa_id"]
 
 
 def _download(url, dest):
@@ -71,7 +85,7 @@ def _svs(sid, kind, res):
         if isinstance(o, dict):
             url, w = o.get("url", ""), o.get("width") or 0
             if isinstance(url, str) and w:
-                if kind == "video" and url.lower().endswith((".mp4", ".mov", ".webm")):
+                if kind == "video" and url.lower().endswith((".mp4", ".m4v", ".webm")):
                     cands.append((w, url))
                 if kind == "image" and url.lower().endswith((".jpg", ".png", ".tif")) and "_thm" not in url and "searchweb" not in url:
                     cands.append((w, url))
@@ -84,7 +98,7 @@ def _svs(sid, kind, res):
     if not cands:
         raise LookupError(f"svs:{sid} — {kind} topilmadi")
     cap = 3840 if res == "4k" else 1920
-    good = [c for c in cands if c[0] <= cap and c[0] >= cap * 0.5 and c[1].lower().endswith(".mp4" if kind == "video" else (".jpg", ".png", ".tif"))]
+    good = [c for c in cands if c[0] <= cap and c[0] >= cap * 0.5 and c[1].lower().endswith((".mp4", ".m4v") if kind == "video" else (".jpg", ".png", ".tif"))]
     pick = max(good or cands, key=lambda c: c[0] if c[0] <= cap * 2 else -c[0])
     return pick[1].replace("http://", "https://")
 
@@ -100,9 +114,21 @@ def _django(site, aid, kind, res, fmt=None):
 
 
 def resolve(shot, res="1080p"):
-    """shot -> (local Path, kind, credit)"""
+    """shot -> (local Path, kind, credit). src ro'yxat bo'lsa — birinchi ishlagani olinadi (zaxira manbalar)."""
+    if isinstance(shot["src"], list):
+        err = None
+        for s in shot["src"]:
+            try:
+                return resolve({**shot, "src": s}, res)
+            except Exception as e:
+                err = e
+                print(f"    zaxira: {s} ishlamadi ({e})", flush=True)
+        raise LookupError(f"Hech bir manba ishlamadi: {shot['src']} ({err})")
     src = shot["src"]
     prov, _, ident = src.partition(":")
+    if prov == "nasa_search":
+        ident = _nasa_search(ident, shot.get("kind", "image"), shot.get("pick", 0))
+        prov, src = "nasa", f"nasa:{ident}"
     if prov not in CREDIT:
         raise ValueError(f"Noma'lum manba: {src}")
     if prov == "local":
