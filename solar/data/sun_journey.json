@@ -1,0 +1,53 @@
+{
+ "title": "Journey to the Sun — and What It Does to Every Planet",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "-4%",
+ "pitch": "-2Hz",
+ "pause": 0.8,
+ "sections": [
+  {
+   "id": "hook",
+   "text": "On September first, 1859, the sky caught fire. Auroras glowed as far south as the Caribbean, and telegraph lines sparked so violently that some operators were shocked. The cause? A storm on the Sun, a hundred and fifty million kilometres away. If that happened today, it could knock out satellites and power grids. So today, we're going to the source."
+  },
+  {
+   "id": "earth",
+   "text": "Our journey starts at home. Every second, the Sun blasts out a stream of charged particles called the solar wind, racing past Earth at around four hundred kilometres per second. We survive because Earth carries an invisible shield, its magnetic field, which deflects most of that wind around us. Where some particles slip through near the poles, they collide with our atmosphere and light up the sky. Those are the auroras."
+  },
+  {
+   "id": "venus",
+   "text": "Now, let's head toward the Sun. Our first stop is Venus. It's almost the same size as Earth, but it's a nightmare. Its thick carbon dioxide atmosphere traps the Sun's heat so well that the surface reaches about four hundred and sixty-five degrees Celsius. That makes Venus hotter than Mercury, even though Mercury is much closer to the Sun. And the pressure on the ground is more than ninety times Earth's."
+  },
+  {
+   "id": "mercury",
+   "text": "Mercury is the closest planet to the Sun, and the smallest. With almost no atmosphere to hold heat, its day side bakes at around four hundred and thirty degrees, while its night side plunges to minus one hundred and eighty. It races around the Sun once every eighty-eight days."
+  },
+  {
+   "id": "parker",
+   "text": "But one human-made object has flown closer than any planet. On December twenty-fourth, 2024, NASA's Parker Solar Probe swept just six point one million kilometres above the Sun's surface, flying through its outer atmosphere at around six hundred and ninety thousand kilometres per hour. That's the fastest any human-made object has ever travelled. Its heat shield faces temperatures that would melt most metals, while the instruments behind it stay near room temperature."
+  },
+  {
+   "id": "sun",
+   "text": "And here it is. The Sun. Its surface churns at about five and a half thousand degrees, but its outer atmosphere, the corona, is over a million. Twisted magnetic loops arch above the surface. When they snap, they unleash solar flares and hurl billions of tonnes of plasma into space. These are coronal mass ejections, the same kind of storm that hit Earth in 1859. And deep in the core, at fifteen million degrees, hydrogen fuses into helium, powering everything we're about to see."
+  },
+  {
+   "id": "mars",
+   "text": "Now let's turn around, and follow the Sun's influence outward. Mars once had a thicker atmosphere and liquid water on its surface. But Mars lost its global magnetic field billions of years ago. Without that shield, the solar wind slowly stripped much of its air away into space, as NASA's MAVEN mission has shown. Today, Mars receives less than half the sunlight that Earth does."
+  },
+  {
+   "id": "comet",
+   "text": "Further out, the Sun sculpts something beautiful. A comet is a frozen ball of ice and dust. As it nears the Sun, it heats up and grows tails that can stretch for millions of kilometres. And here's the strange part: the tail always points away from the Sun, no matter which way the comet is moving. It's being pushed by sunlight and the solar wind."
+  },
+  {
+   "id": "giants",
+   "text": "Past the asteroid belt lie the giants. Even at Jupiter, the solar wind still squeezes and shapes its enormous magnetic field. At Saturn, sunlight is about ninety times weaker than on Earth. And by the time we reach Neptune, the Sun is just a brilliant star. Its light takes about four hours to get here, and Neptune receives roughly one nine-hundredth of the sunlight we enjoy."
+  },
+  {
+   "id": "edge",
+   "text": "But the Sun's reach doesn't stop there. The solar wind blows a giant bubble around the entire solar system, called the heliosphere. In 2012, Voyager 1 became the first human-made object to cross its edge, about one hundred and twenty times farther from the Sun than Earth. Beyond it lies interstellar space."
+  },
+  {
+   "id": "outro",
+   "text": "The Sun is about halfway through its life, with around five billion years still to go. Every planet, every comet, every aurora is shaped by it. If this journey amazed you, subscribe to Veritas Cosmica, and tell us in the comments where we should fly next. Next time, we fall into a black hole."
+  }
+ ]
+}

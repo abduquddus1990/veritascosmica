@@ -7,3 +7,7 @@ __pycache__/
 jupiter/st/
 jupiter/parts.txt
 jupiter/l*.txt
+solar/st/
+solar/*.wav
+solar/lparts.txt
+solar/l*.txt
