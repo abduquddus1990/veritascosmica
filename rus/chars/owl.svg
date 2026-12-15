@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+ <defs>
+  <radialGradient id="bodyG" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#a8754a"/><stop offset="1" stop-color="#7a4f2e"/></radialGradient>
+  <radialGradient id="faceG" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#fbe9cc"/><stop offset="1" stop-color="#e9c99c"/></radialGradient>
+ </defs>
+ <ellipse cx="200" cy="478" rx="120" ry="14" fill="#000" opacity=".18"/>
+ <g id="feet" fill="#e8913a" stroke="#b86a22" stroke-width="3">
+  <path d="M160 455 q-14 18 -20 22 h12 q4-8 8-10 q2 10 0 12 h12 q0-8 -2-12 q8 4 12 10 h10 q-8-14-22-24z"/>
+  <path d="M240 455 q14 18 20 22 h-12 q-4-8 -8-10 q-2 10 0 12 h-12 q0-8 2-12 q-8 4 -12 10 h-10 q8-14 22-24z"/>
+ </g>
+ <g id="body">
+  <path d="M200 120 C300 120 330 230 325 330 C320 430 270 465 200 465 C130 465 80 430 75 330 C70 230 100 120 200 120z" fill="url(#bodyG)"/>
+  <path d="M200 230 C265 230 285 300 280 360 C275 425 245 450 200 450 C155 450 125 425 120 360 C115 300 135 230 200 230z" fill="#ecd2a8"/>
+  <g fill="none" stroke="#c9a476" stroke-width="3" stroke-linecap="round">
+   <path d="M165 300 q10 10 20 0 q10 10 20 0 q10 10 20 0"/>
+   <path d="M150 335 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0"/>
+   <path d="M150 370 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0"/>
+   <path d="M160 405 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0"/>
+  </g>
+  <g id="vest" fill="#2f4a3a">
+   <path d="M95 280 C110 250 140 240 165 245 L190 450 C150 450 110 430 95 380z"/>
+   <path d="M305 280 C290 250 260 240 235 245 L210 450 C250 450 290 430 305 380z"/>
+   <circle cx="183" cy="330" r="5" fill="#d4a94a"/><circle cx="186" cy="370" r="5" fill="#d4a94a"/><circle cx="189" cy="410" r="5" fill="#d4a94a"/>
+  </g>
+ </g>
+ <g id="wingR"><path d="M300 250 C345 280 350 360 320 410 C305 380 295 320 300 250z" fill="#6b4326"/></g>
+ <g id="folder" transform="rotate(-8 110 360)">
+  <rect x="55" y="300" width="110" height="140" rx="6" fill="#c9a56a" stroke="#9c7b45" stroke-width="3"/>
+  <rect x="55" y="292" width="45" height="14" rx="4" fill="#c9a56a" stroke="#9c7b45" stroke-width="3"/>
+  <line x1="70" y1="340" x2="150" y2="340" stroke="#9c7b45" stroke-width="3"/>
+  <line x1="70" y1="360" x2="135" y2="360" stroke="#9c7b45" stroke-width="3"/>
+  <rect x="95" y="390" width="30" height="16" fill="#a33b2f"/>
+ </g>
+ <g id="wingL"><path d="M100 250 C55 280 45 360 80 415 C110 400 125 340 100 250z" fill="#6b4326"/></g>
+ <g id="head">
+  <path id="tuftL" d="M115 150 L95 85 L160 125z" fill="#7a4f2e"/>
+  <path id="tuftR" d="M285 150 L305 85 L240 125z" fill="#7a4f2e"/>
+  <path d="M200 105 C290 105 320 160 315 215 C310 270 260 290 200 290 C140 290 90 270 85 215 C80 160 110 105 200 105z" fill="url(#bodyG)"/>
+  <circle cx="150" cy="195" r="58" fill="url(#faceG)"/>
+  <circle cx="250" cy="195" r="58" fill="url(#faceG)"/>
+  <g id="eyes">
+   <circle cx="150" cy="195" r="30" fill="#fff"/><circle cx="250" cy="195" r="30" fill="#fff"/>
+   <g id="pupils"><circle cx="154" cy="198" r="17" fill="#2a1a10"/><circle cx="254" cy="198" r="17" fill="#2a1a10"/>
+    <circle cx="160" cy="191" r="6" fill="#fff"/><circle cx="260" cy="191" r="6" fill="#fff"/></g>
+   <g id="lids" fill="#a8754a" transform="scale(1 0)" style="transform-origin:200px 165px">
+    <rect x="118" y="165" width="64" height="62"/><rect x="218" y="165" width="64" height="62"/></g>
+  </g>
+  <g id="glasses" fill="none" stroke="#c99a2e" stroke-width="6">
+   <circle cx="150" cy="195" r="38"/><circle cx="250" cy="195" r="38"/>
+   <path d="M188 190 q12 -10 24 0"/>
+  </g>
+  <path d="M150 140 q20 -12 40 0" stroke="#5c3a20" stroke-width="7" fill="none" stroke-linecap="round" id="browL"/>
+  <path d="M210 140 q20 -12 40 0" stroke="#5c3a20" stroke-width="7" fill="none" stroke-linecap="round" id="browR"/>
+  <path id="beak" d="M188 228 L212 228 L200 258z" fill="#e8913a" stroke="#b86a22" stroke-width="3" stroke-linejoin="round"/>
+ </g>
+</svg>
