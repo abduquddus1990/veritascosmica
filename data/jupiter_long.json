@@ -48,6 +48,11 @@
    "text": "So the Sun and Jupiter both circle a shared point, and that point sits about 50,000 kilometres above the Sun's surface."
   },
   {
+   "id": "c1b2",
+   "scene": "sun_limb",
+   "text": "Not the centre of the Sun, but a spot just beyond its glowing surface."
+  },
+  {
    "id": "c1c",
    "scene": "sun_limb",
    "text": "Every 12 years, our Sun traces a slow loop around empty space."
@@ -56,6 +61,11 @@
    "id": "c1d",
    "scene": "star_doppler",
    "text": "Astronomers hunt for exactly this wobble in distant stars. The light shifts bluer as the star moves toward us, and redder as it moves away."
+  },
+  {
+   "id": "c1d2",
+   "scene": "star_doppler",
+   "text": "From light-years away, that tiny shift is enough to reveal a planet nobody can see directly."
   },
   {
    "id": "c1e",
@@ -75,6 +85,11 @@
    "chapter": "Shield or Sniper?"
   },
   {
+   "id": "c2a2",
+   "scene": "jup_close",
+   "text": "And its pull is enormous: 318 times the mass of Earth, in a planet big enough to swallow 1,300 Earths."
+  },
+  {
    "id": "c2b",
    "scene": "comet_sling",
    "text": "The truth is messier. Its gravity can fling comets away, or redirect them straight toward the inner planets."
@@ -83,6 +98,11 @@
    "id": "c2c",
    "scene": "sl9_train",
    "text": "In July 1994, we watched it happen. Comet Shoemaker-Levy 9, torn into more than 20 pieces by Jupiter's gravity, slammed into the planet over six days."
+  },
+  {
+   "id": "c2c2",
+   "scene": "sl9_train",
+   "text": "The fireballs rose thousands of kilometres above the clouds. The biggest impact released more energy than every nuclear weapon on Earth combined."
   },
   {
    "id": "c2d",
@@ -107,6 +127,11 @@
    "text": "Then Saturn caught up. The two locked into rhythm, and both sailed back out."
   },
   {
+   "id": "c3c2",
+   "scene": "disk_tack2",
+   "text": "On the way, their gravity tossed asteroids around like gravel, mixing rocky and icy bodies into the asteroid belt we see today."
+  },
+  {
    "id": "c3d",
    "scene": "disk_mars",
    "text": "Astronomers call it the Grand Tack. It's still a hypothesis, but it would explain a long-standing puzzle: why Mars ended up so small. Jupiter may have eaten its building blocks.",
@@ -129,6 +154,11 @@
    "text": "That slush clumps into mushballs: soft, hail-like balls that fall deep into the planet before they evaporate."
   },
   {
+   "id": "c4c2",
+   "scene": "mushballs",
+   "text": "Juno even picked up Jupiter's lightning as radio crackles and whistles, like a storm heard through a shortwave radio."
+  },
+  {
    "id": "c4d",
    "scene": "core_fuzzy",
    "text": "Go deeper, and the pressure crushes hydrogen into a liquid metal."
@@ -149,6 +179,11 @@
    "id": "c5b",
    "scene": "grs_close",
    "text": "The Great Red Spot, a storm with winds over 400 kilometres per hour, was about 40,000 kilometres wide in the 1880s. Today, it's closer to 16,000."
+  },
+  {
+   "id": "c5b2",
+   "scene": "grs_earths",
+   "text": "Three Earths once fit across it. Today, only a little more than one."
   },
   {
    "id": "c5c",
