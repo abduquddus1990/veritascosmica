@@ -1,0 +1,34 @@
+{
+ "title": "jupiter_s1",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "rate": "+6%",
+ "pause": 0.3,
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "bary_wide",
+   "text": "Jupiter doesn't orbit the Sun."
+  },
+  {
+   "id": "m1",
+   "scene": "bary_wide",
+   "text": "It has more than twice the mass of every other planet combined, so the Sun and Jupiter both circle a shared point, about 50,000 kilometres above the Sun's surface."
+  },
+  {
+   "id": "m2",
+   "scene": "sun_limb",
+   "text": "Every 12 years, our Sun traces a slow loop around empty space."
+  },
+  {
+   "id": "m3",
+   "scene": "star_doppler",
+   "text": "Astronomers search distant stars for exactly this wobble. It's how many alien planets were found."
+  },
+  {
+   "id": "end",
+   "scene": "jup_reveal",
+   "text": "Somewhere out there, someone could be finding Jupiter the same way."
+  }
+ ]
+}

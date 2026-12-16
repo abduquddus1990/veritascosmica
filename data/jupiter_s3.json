@@ -1,0 +1,34 @@
+{
+ "title": "jupiter_s3",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "rate": "+6%",
+ "pause": 0.3,
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "disk_tack",
+   "text": "Jupiter may have stolen Mars's building blocks."
+  },
+  {
+   "id": "m1",
+   "scene": "disk_tack",
+   "text": "Early on, Jupiter may have drifted inward, almost to Mars's orbit, scattering the rock in its path."
+  },
+  {
+   "id": "m2",
+   "scene": "disk_tack2",
+   "text": "Then Saturn pulled it back out."
+  },
+  {
+   "id": "m3",
+   "scene": "disk_mars",
+   "text": "Astronomers call it the Grand Tack. It's a hypothesis, but it explains why Mars is so small."
+  },
+  {
+   "id": "end",
+   "scene": "jup_close",
+   "text": "Jupiter may have eaten the rest."
+  }
+ ]
+}
