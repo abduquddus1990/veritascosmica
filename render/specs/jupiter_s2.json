@@ -1,0 +1,22 @@
+{
+ "hook_text": "1994: a comet hits Jupiter",
+ "mood": "tension",
+ "callouts": {
+  "m1": [
+   {
+    "text": "20+ pieces",
+    "word": "20",
+    "sub": "Shoemaker–Levy 9",
+    "dur": 2.4
+   }
+  ],
+  "m3": [
+   {
+    "text": "Scar > Earth",
+    "word": "scar",
+    "sub": "",
+    "dur": 2.4
+   }
+  ]
+ }
+}

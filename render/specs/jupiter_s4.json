@@ -1,0 +1,18 @@
+{
+ "hook_text": "It rains mushballs",
+ "callouts": {
+  "m2": [
+   {
+    "text": "Mushballs",
+    "word": "hail-like",
+    "sub": "ammonia–water hail",
+    "dur": 2.4
+   }
+  ]
+ },
+ "emph": {
+  "hook": [
+   "mushballs"
+  ]
+ }
+}
