@@ -3,7 +3,7 @@
  "voice": "en-US-AndrewMultilingualNeural",
  "pitch": "-2Hz",
  "rate": "+6%",
- "pause": 0.3,
+ "pause": 0.32,
  "sections": [
   {
    "id": "hook",
