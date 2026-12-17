@@ -1,1 +1,47 @@
-[]
+[
+ {
+  "stem": "2026-12-16-jupiter__long",
+  "series": "2026-12-16-jupiter",
+  "format": "long",
+  "send_on": "2026-12-16",
+  "tag": "ep-2026-12-16-jupiter",
+  "title": "Jupiter Secretly Controls Our Solar System",
+  "sent": false
+ },
+ {
+  "stem": "2026-12-16-jupiter__s1",
+  "series": "2026-12-16-jupiter",
+  "format": "short",
+  "send_on": "2026-12-16",
+  "tag": "ep-2026-12-16-jupiter",
+  "title": "Jupiter Doesn't Actually Orbit the Sun",
+  "sent": false
+ },
+ {
+  "stem": "2026-12-16-jupiter__s2",
+  "series": "2026-12-16-jupiter",
+  "format": "short",
+  "send_on": "2026-12-17",
+  "tag": "ep-2026-12-16-jupiter",
+  "title": "In 1994, a Comet Hit Jupiter 20 Times",
+  "sent": false
+ },
+ {
+  "stem": "2026-12-16-jupiter__s3",
+  "series": "2026-12-16-jupiter",
+  "format": "short",
+  "send_on": "2026-12-18",
+  "tag": "ep-2026-12-16-jupiter",
+  "title": "Did Jupiter Steal Mars's Building Blocks?",
+  "sent": false
+ },
+ {
+  "stem": "2026-12-16-jupiter__s4",
+  "series": "2026-12-16-jupiter",
+  "format": "short",
+  "send_on": "2026-12-19",
+  "tag": "ep-2026-12-16-jupiter",
+  "title": "It Rains Mushballs on Jupiter",
+  "sent": false
+ }
+]
