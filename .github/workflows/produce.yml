@@ -89,7 +89,7 @@ jobs:
           git config user.name "veritas-bot"; git config user.email "actions@github.com"
           git add state/queue.json
           git commit -m "produce: $S tayyor, navbatga qo'shildi" || true
-          git pull --rebase && git push
+          git pull --rebase --autostash && git push
       - name: Notify
         if: env.TG_BOT_TOKEN != ''
         run: |

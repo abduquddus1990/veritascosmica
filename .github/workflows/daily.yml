@@ -25,7 +25,7 @@ jobs:
           git config user.name "veritas-bot"; git config user.email "actions@github.com"
           git add state/queue.json
           git commit -m "daily: sent $(date -u +%F)" || exit 0
-          git pull --rebase && git push
+          git pull --rebase --autostash && git push
       - if: failure()
         run: |
           curl -s -X POST "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" --data-urlencode chat_id="${TG_ADMIN_CHAT_ID}" \
