@@ -6,7 +6,9 @@
   "send_on": "2026-12-16",
   "tag": "ep-2026-12-16-jupiter",
   "title": "Jupiter Secretly Controls Our Solar System",
-  "sent": false
+  "sent": false,
+  "yt": null,
+  "tg": false
  },
  {
   "stem": "2026-12-16-jupiter__s1",
@@ -15,7 +17,10 @@
   "send_on": "2026-12-16",
   "tag": "ep-2026-12-16-jupiter",
   "title": "Jupiter Doesn't Actually Orbit the Sun",
-  "sent": false
+  "sent": true,
+  "yt": null,
+  "tg": true,
+  "published": "2026-12-17T21:00+05:00"
  },
  {
   "stem": "2026-12-16-jupiter__s2",
