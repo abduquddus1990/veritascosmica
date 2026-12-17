@@ -7,7 +7,7 @@ Haftada 2 ta uzun video (4–6 daq, 1920×1080) va har kuni 1 ta short (1080×19
 |---|---|---|
 | Yakshanba va chorshanba ~21:37 | Claude (rejalashtirilgan vazifa) | mavzu tadqiqoti → ssenariy (1 uzun + 3/4 short) → kerak bo'lsa yangi 3D sahnalar → `episodes/<sana>-<nom>/` + `READY` push |
 | Push'dan keyin (~25–40 daq) | GitHub Actions `produce.yml` | ovoz (Edge TTS) → 3D render (~16 server parallel) → grafika + musiqa → Release `ep-<seriya>` → `state/queue.json` → botga "tayyor" xabari |
-| Har kuni ~07:00 | GitHub Actions `daily.yml` | dushanba/payshanba: uzun video (720p ko'rinish + to'liq sifatga havola) + har kuni 1 short + `meta.md` (sarlavha, tavsif, teglar) |
+| Har kuni 21:00, yakshanba 00:00 (Toshkent) | GitHub Actions `publish.yml` | dush/pay 21:00 uzun video, har kuni 21:00 short, yakshanba 00:00 8-short → @veritascosmica YouTube (aniq vaqtda) + botga video, YouTube havola va `meta.md` |
 
 ## Bir martalik sozlash
 1. **GitHub Secrets** — repo → Settings → Secrets and variables → Actions → *New repository secret*:
@@ -31,7 +31,7 @@ pip install -r requirements.txt playwright && python -m playwright install chrom
 ```
 solar/space.html        3D dvigatel (17 sahna, three.js) + solar/assets (teksturalar)
 episodes/<seriya>/      <seriya>__long.json, __s1..s4.json, scenes.js (ixtiyoriy), READY
-tools/                  narrate · render3d · assemble3d · series · daily_send
+tools/                  narrate · render3d · assemble3d · series · publish · yt_auth
 engine/py/, engine/fonts  grafika (ASS), musiqa, Telegram; Anton + Inter (OFL)
 docs/                   STORY_BIBLE · SCENES · SCHEMA · WEEKLY_PROMPT · LESSONS · topics.json
 state/queue.json        yuborish navbati

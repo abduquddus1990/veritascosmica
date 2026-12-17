@@ -5,11 +5,12 @@ YouTube @veritascosmica (ingliz tili). Egasi bilan muloqot: o'zbekcha, "sen". Eg
 ## Tizim (to'liq avtomatik)
 ```
 Claude rejalashtirilgan sessiya (yak 21:37, chor 21:37 Toshkent)
-  └─ docs/WEEKLY_PROMPT.md bo'yicha: mavzu → ssenariy (1 uzun + 3/4 short) → kerak bo'lsa yangi 3D sahnalar → sinov kadrlar → push + READY
+  └─ docs/WEEKLY_PROMPT.md bo'yicha: mavzu → ssenariy (1 uzun + 4 short) → kerak bo'lsa yangi 3D sahnalar → sinov kadrlar → push + READY
 GitHub Actions: produce.yml  (READY push qilinganda)
   └─ Edge TTS ovoz → 3D render (17+ server parallel, solar/space.html) → grafika+musiqa (tools/assemble3d.py) → Release ep-<seriya> → state/queue.json
-GitHub Actions: daily.yml  (har kuni ~07:00)
-  └─ navbat: uzun video (dush/pay) + 1 short/kun → @YoutubeZanjirBot → egasi YouTube'ga qo'lda yuklaydi
+GitHub Actions: publish.yml  (Toshkent: har kuni 21:00, yakshanba 00:00)
+  └─ tools/publish.py: uzun video dush/pay 21:00 · short har kuni 21:00 · 8-short yak 00:00
+     → @veritascosmica YouTube (publishAt bilan aniq vaqtda) + @YoutubeZanjirBot (video + meta.md + YouTube havola)
 ```
 
 ## Fayllar
@@ -19,8 +20,8 @@ GitHub Actions: daily.yml  (har kuni ~07:00)
 | `episodes/<YYYY-MM-DD>-<nom>/<seriya>__long.json`, `__s1.json`… | ssenariy + sahna nomlari + grafika + meta (sxema: `docs/SCHEMA.md`) |
 | `episodes/<seriya>/scenes.js` | ixtiyoriy: shu epizodga yangi sahnalar (`docs/SCENES.md`) |
 | `episodes/<seriya>/READY` | bo'sh fayl — ishlab chiqarishni boshlaydi |
-| `tools/narrate.py` · `render3d.py` · `assemble3d.py` · `series.py` · `daily_send.py` | ovoz · render · montaj · reja/navbat/tekshiruv · kunlik yuborish |
-| `engine/py/` | captions (ASS grafika), music (protsedurali musiqa + ducking), telegram |
+| `tools/narrate.py` · `render3d.py` · `assemble3d.py` · `series.py` · `publish.py` · `yt_auth.py` | ovoz · render · montaj · reja/navbat/tekshiruv · jadval bo'yicha nashr · YouTube token (bir marta) |
+| `engine/py/` | captions (ASS grafika), music (protsedurali musiqa + ducking), telegram, youtube |
 | `docs/STORY_BIBLE.md` · `docs/LESSONS.md` · `docs/topics.json` | ssenariy qoidalari · saboqlar · ishlatilgan mavzular |
 
 ## Lokal buyruqlar (VS Code terminali)
@@ -31,11 +32,12 @@ python tools/series.py plan 2026-12-16-jupiter
 # bitta sahnani ko'rish: python -m http.server → http://localhost:8000/solar/space.html?scene=grs_close&u=.8
 python tools/render3d.py 2026-12-16-jupiter__s1 1080 1920 0 1 raw.mp4     # ovoz (output/long/<stem>) bo'lishi kerak
 python tools/assemble3d.py 2026-12-16-jupiter__s1 raw.mp4 build/
+python tools/publish.py --plan 14        # keyingi 2 haftalik nashr jadvali
 ```
 
 ## Qat'iy qoidalar
 - Ovoz va ekrandagi matn — INGLIZCHA. Faktlar 2 manba bilan; gipoteza "hypothesis" deb aytiladi.
 - Vizual: NASA'ning ochiq (public domain) kadrlari ruxsat, lekin har videoning umumiy davomiyligidan ko'pi bilan 20%; qolgan ≥80% — o'z 3D kodimiz. Faqat NASA manbalari (nasa.gov, science.nasa.gov, svs.gsfc.nasa.gov, images.nasa.gov); ESA/ESO va boshqalarning kadrlari yo'q. NASA logotipi ishlatilmaydi, "NASA tasdiqlagan" degan taassurot berilmaydi; tavsifga "Footage: NASA" krediti yoziladi. Hozircha dvigatel klip qo'shishni qo'llamaydi — egasi texnik yechimni tasdiqlaguncha hamma kadr 3D.
-- Hech qanday platformaga avtomatik joylanmaydi — faqat botga yuboriladi.
-- Sirlar faqat GitHub Secrets'da (TG_BOT_TOKEN, TG_ADMIN_CHAT_ID). Repoga token yozilmaydi.
+- Avtomatik nashr faqat `publish.yml` orqali: @veritascosmica YouTube + bot, belgilangan jadvalda. Boshqa platformaga avtomatik joylanmaydi; sessiya o'zi hech narsa yuklamaydi.
+- Sirlar faqat GitHub Secrets'da (TG_BOT_TOKEN, TG_ADMIN_CHAT_ID, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, YT_CHANNEL_ID). Repoga token yozilmaydi.
 - Egasining har yangi talabi/tanqidi `docs/LESSONS.md` ga yoziladi.

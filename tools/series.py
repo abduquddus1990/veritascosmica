@@ -3,8 +3,8 @@
   python tools/series.py plan <seriya>             # GitHub Actions render matritsasi (JSON)
   python tools/series.py queue <seriya> <tag>      # state/queue.json ga yuborish jadvalini qo'shish
   python tools/series.py validate <seriya>         # JSON tekshiruvi (avtomatik sessiya push qilishdan oldin)
-Seriya papkasi: episodes/<YYYY-MM-DD>-<nom>/  — sana = uzun videoning botga yuboriladigan kuni (dushanba/payshanba).
-Shortslar shu kundan boshlab har kuni bittadan yuboriladi.
+Seriya papkasi: episodes/<YYYY-MM-DD>-<nom>/  — sana = uzun videoning chiqish kuni (dushanba/payshanba 21:00).
+Aniq vaqtni tools/publish.py belgilaydi: shortslar navbat tartibida har kuni 21:00 + yakshanba 00:00 (send_on — faqat ma'lumot).
 """
 import datetime, json, sys
 from pathlib import Path
@@ -40,9 +40,8 @@ def queue(series, tag):
     q = json.loads(qf.read_text()) if qf.exists() else []
     have = {e["stem"] for e in q}
     day0 = datetime.date.fromisoformat(series[:10])
-    shorts = [s for s in parts(series) if not s.endswith("__long")]
-    items = [(f"{series}__long", day0)] + [(s, day0 + datetime.timedelta(days=i)) for i, s in enumerate(shorts)]
-    for st, d in items:
+    for st in parts(series):
+        d = day0
         if st not in have:
             ep = load(st)
             q.append({"stem": st, "series": series, "format": ep.get("format"), "send_on": d.isoformat(),

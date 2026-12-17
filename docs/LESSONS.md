@@ -15,6 +15,7 @@ Format: `- YYYY-MM-DD [manba: foydalanuvchi | analitika | QA | o'zim] saboq`
 - [kosmik-3d-shorts skill] CTA nozik bo'lsin (ingichka shrift, shaffof), baqiroq emas.
 
 - 2026-12-17 [foydalanuvchi] Yangi generatsiyadan tayyor videolar avtomatik botga ketsin — lokal `tools/send_new.py` (VS Code, --watch).
+- 2026-12-17 [foydalanuvchi] Jadval: uzun video dush/pay 21:00, shortlar har kuni 21:00, 8-short yakshanba 00:00 — botga HAM, @veritascosmica YouTube'ga HAM avtomatik (`publish.yml`). Har epizodda 4 short.
 
 ## Texnik
 - 2026-12-16 [QA] Yupiter: 17 sahna, 1080p kadr ~0,5 s (swiftshader); 4:30 video 17 serverda ~20 daq. Vertikal short hooki keng barisentr kadri bilan zaif chiqdi — hookka yaqin kadr qo'y.

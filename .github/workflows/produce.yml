@@ -94,9 +94,10 @@ jobs:
         if: env.TG_BOT_TOKEN != ''
         run: |
           python - <<'EOF'
-          import json,os,sys;sys.path.insert(0,"engine/py");import telegram as tg
-          q=[e for e in json.load(open("state/queue.json")) if e["series"]==os.environ["S"]]
-          tg.message("✅ <b>Yangi epizod tayyor:</b> "+os.environ["S"]+"\n"+"\n".join(f"• {e['send_on']} — {e['title']}" for e in q))
+          import os,subprocess,sys;sys.path.insert(0,"engine/py");import telegram as tg
+          plan=subprocess.run([sys.executable,"tools/publish.py","--plan","10"],capture_output=True,text=True).stdout
+          rows=[l for l in plan.splitlines() if os.environ["S"] in l]
+          tg.message("✅ <b>Yangi epizod tayyor:</b> "+os.environ["S"]+"\n<b>Nashr jadvali (bot + YouTube):</b>\n<code>"+"\n".join(rows)+"</code>")
           EOF
   failed:
     needs: [voice, render, assemble]
