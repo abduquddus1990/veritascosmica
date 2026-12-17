@@ -2,13 +2,13 @@
 
 2026-12-17 · faktlar tekshirilgan (manbalar oxirida)
 
-> **Avtomatik sessiya uchun:** mavzularni shu tartibda ol (1 → 10). Har birida ssenariy asos — `docs/STORY_BIBLE.md` va `docs/SCHEMA.md` ga moslab JSON'ga o'tkaz, raqamlarni yana 2 manba bilan tekshir. Reponing qoidasi: begona video/rasm ishlatilmaydi — "NASA footage" deb yozilgan joylarni o'z 3D sahnalarimiz bilan qayta yarat. Ishlatilgan mavzuni `docs/topics.json` ga yoz.
+> **Avtomatik sessiya uchun:** mavzularni shu tartibda ol (1 → 10). Har birida ssenariy asos — `docs/STORY_BIBLE.md` va `docs/SCHEMA.md` ga moslab JSON'ga o'tkaz, raqamlarni yana 2 manba bilan tekshir. "NASA footage" deb yozilgan joylar: NASA ochiq kadrlari videoning ≤20% (CLAUDE.md qoidasi); dvigatel klipni qo'llamaguncha bu joylarni 3D da yarat. Ishlatilgan mavzuni `docs/topics.json` ga yoz.
 
 ## Format va jadval
 
 10 ta mavzu, har biri: 1 ta uzun video (4–5 daqiqa, 16:9) + 3–4 ta Shorts (9:16, kesib emas, qayta render). Ovoz — ingliz tilida, har sahna alohida fayl. Uzun videolar dushanba va payshanba, Shorts har kuni 07:00 da @YoutubeZanjirBot’ga.
 
-- Vizual qoida: uzluksiz kinematik 3D kadr (kamera parvozi, orbitalar, yaqinlashish) + kerakli joyda NASA/ESA/ESO/SVS haqiqiy footage. Pan/zoom slayd-shou yo’q.
+- Vizual qoida: uzluksiz kinematik 3D kadr (kamera parvozi, orbitalar, yaqinlashish) + kerakli joyda NASA/SVS ochiq kadrlari (videoning ≤20%). Pan/zoom slayd-shou yo’q.
 - Hook: birinchi 2–3 soniyada eng kuchli fakt yoki kadr.
 - Raqamlar render kunida NASA/ESA sahifasidan yana bir bor tekshiriladi.
 
@@ -314,7 +314,7 @@ VO: “Imagine an object as wide as a city, but heavier than the entire Sun. One
 
 **0:15–1:10 · How a star dies**
 
-Visual: ulkan qizil yulduz, yadrosi bir zumda qulaydi, o’ta yangi yulduz portlashi (ESA/Hubble footage + 3D).
+Visual: ulkan qizil yulduz, yadrosi bir zumda qulaydi, o’ta yangi yulduz portlashi (NASA footage + 3D).
 
 VO: “When a star much heavier than the Sun runs out of fuel, its core collapses in less than a second. The outer layers explode as a supernova, bright enough to outshine a whole galaxy. What remains of the core is crushed so hard that protons and electrons merge into neutrons.”
 

@@ -69,7 +69,7 @@ YouTube Shorts'da tomoshabin birinchi ~2 soniyada qoladi yoki o'tib ketadi ("Vie
 - Shot uzunligi 3–7 s, ma'lumot-vizualizatsiya (SVS) va 4K kadrlar ustun.
 
 ## 6. Vizual grammatika (3D videograf)
-- Hamma vizual — o'zimizning 3D kod (`solar/space.html`), boshqalarning kadrlari yo'q. Uslub namunasi: Yupiter epizodi (2026-12-16).
+- Vizual — asosan o'zimizning 3D kod (`solar/space.html`). NASA'ning ochiq (public domain) kadrlari ruxsat, lekin har videoning umumiy davomiyligidan ko'pi bilan 20%; qolgan ≥80% — o'z 3D kodimiz. Faqat NASA manbalari (nasa.gov, science.nasa.gov, svs.gsfc.nasa.gov, images.nasa.gov); ESA/ESO va boshqalarning kadrlari yo'q. NASA logotipi ishlatilmaydi, "NASA tasdiqlagan" degan taassurot berilmaydi; tavsifga "Footage: NASA" krediti yoziladi. Hozircha dvigatel klip qo'shishni qo'llamaydi — egasi texnik yechimni tasdiqlaguncha hamma kadr 3D. Uslub namunasi: Yupiter epizodi (2026-12-16).
 - Bitta uzluksiz kadr bir necha jumla davom etadi — kamera doim sekin harakatda (aylanish, yaqinlashish, sho'ng'ish). Keskin kesimlar emas.
 - Masshtab ochilishi: yaqin kadr → keng (yoki aksincha). O'lcham taqqoslashda Yer ishlatiladi.
 - Hook kadri — eng kuchli, yaqin va yorqin sahna (vertikalda obyekt kadrni to'ldirsin; mayda obyektli keng kadr bilan short boshlanmasin).

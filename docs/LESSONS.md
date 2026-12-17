@@ -8,6 +8,7 @@ Format: `- YYYY-MM-DD [manba: foydalanuvchi | analitika | QA | o'zim] saboq`
 - 2026-12-16 [foydalanuvchi] NASA rasmlari ketma-ketligi (Ken Burns) EMAS — kinematik 3D kadrlar kerak: kamera ichida harakat, uzluksiz sahnalar (koinot_sari namunalari uslubida). GPU yo'q — CPU/swiftshader render.
 - 2026-12-16 [foydalanuvchi] Uzun video 4–5 daqiqa + 3–4 short; haftada 2 uzun (dush/pay), short har kuni; hammasi avtomatik → @YoutubeZanjirBot.
 - 2026-12-16 [foydalanuvchi] Avval taklif, keyin kod — maslahatlashmasdan kod yozilmasin.
+- 2026-12-17 [foydalanuvchi] NASA ochiq kadrlari ruxsat, lekin videoning 20% idan oshmasin; qolgani o'z 3D kodimiz.
 - 2026-12-17 [foydalanuvchi] 10 ta tasdiqlangan ssenariy `docs/SCENARIOS.md` da — keyingi 10 ta uzun video shu tartibda ishlanadi.
 - 2026-12-15 [foydalanuvchi] Uzun video haftada 2 marta, shortslar har kuni shu videodan; hammasi @YoutubeZanjirBot ga, YouTube'ga qo'lda yuklanadi.
 - [kosmik-3d-shorts skill] Quyosh 1-versiyasi (tekis kesim/protsedurali tekstura) "ko'ngil to'lmadi" — oddiy vizualdan qochish.
