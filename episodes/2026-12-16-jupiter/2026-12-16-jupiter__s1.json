@@ -1,0 +1,75 @@
+{
+ "series": "2026-12-16-jupiter",
+ "part": "s1",
+ "format": "short",
+ "hook_text": "It doesn't orbit the Sun",
+ "mood": "awe",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "rate": "+6%",
+ "pause": 0.32,
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "bary_wide",
+   "text": "Jupiter doesn't orbit the Sun.",
+   "emph": [
+    "Sun"
+   ]
+  },
+  {
+   "id": "m1",
+   "scene": "bary_wide",
+   "text": "It has more than twice the mass of every other planet combined, so the Sun and Jupiter both circle a shared point, about 50,000 kilometres above the Sun's surface.",
+   "callouts": [
+    {
+     "text": "50,000 km",
+     "word": "50,000",
+     "sub": "above the Sun's surface",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "scene": "sun_limb",
+   "text": "Every 12 years, our Sun traces a slow loop around empty space.",
+   "callouts": [
+    {
+     "text": "12 years",
+     "word": "12",
+     "sub": "one wobble",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "scene": "star_doppler",
+   "text": "Astronomers search distant stars for exactly this wobble. It's how many alien planets were found."
+  },
+  {
+   "id": "end",
+   "scene": "jup_reveal",
+   "text": "Somewhere out there, someone could be finding Jupiter the same way."
+  }
+ ],
+ "meta": {
+  "titles": [
+   "Jupiter Doesn't Actually Orbit the Sun"
+  ],
+  "tags": [
+   "jupiter",
+   "sun",
+   "barycenter",
+   "exoplanets",
+   "shorts"
+  ],
+  "description": "Jupiter Doesn't Actually Orbit the Sun.",
+  "sources": [
+   "https://science.nasa.gov/jupiter/",
+   "https://www.nasa.gov/mission/juno/"
+  ],
+  "pinned_comment": ""
+ }
+}

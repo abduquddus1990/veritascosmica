@@ -1,0 +1,66 @@
+{
+ "series": "2026-12-16-jupiter",
+ "part": "s4",
+ "format": "short",
+ "hook_text": "It rains mushballs",
+ "mood": "awe",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "rate": "+6%",
+ "pause": 0.32,
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "cloud_dive",
+   "text": "It rains mushballs on Jupiter.",
+   "emph": [
+    "mushballs"
+   ]
+  },
+  {
+   "id": "m1",
+   "scene": "cloud_dive",
+   "text": "NASA's Juno found lightning high in clouds far too cold for liquid water, powered by a slush of ammonia and water."
+  },
+  {
+   "id": "m2",
+   "scene": "mushballs",
+   "text": "That slush forms soft, hail-like balls that plunge deep into the planet.",
+   "callouts": [
+    {
+     "text": "Mushballs",
+     "word": "hail-like",
+     "sub": "ammonia–water hail",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "scene": "core_fuzzy",
+   "text": "Deeper still, hydrogen is crushed into liquid metal."
+  },
+  {
+   "id": "end",
+   "scene": "jup_close",
+   "text": "And no human has ever seen it."
+  }
+ ],
+ "meta": {
+  "titles": [
+   "It Rains Mushballs on Jupiter"
+  ],
+  "tags": [
+   "jupiter",
+   "juno",
+   "weather",
+   "shorts"
+  ],
+  "description": "It Rains Mushballs on Jupiter.",
+  "sources": [
+   "https://science.nasa.gov/jupiter/",
+   "https://www.nasa.gov/mission/juno/"
+  ],
+  "pinned_comment": ""
+ }
+}

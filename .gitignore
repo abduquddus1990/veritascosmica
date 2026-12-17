@@ -11,3 +11,11 @@ solar/st/
 solar/*.wav
 solar/lparts.txt
 solar/l*.txt
+
+# studio
+build/
+.cache/
+
+build/
+parts/
+output/long/*/tmp/
