@@ -1,7 +1,0 @@
-{"jobs":[
- {"ep":"jupiter_long","w":1920,"h":1080,"chunks":12},
- {"ep":"jupiter_s1","w":1080,"h":1920,"chunks":1},
- {"ep":"jupiter_s2","w":1080,"h":1920,"chunks":1},
- {"ep":"jupiter_s3","w":1080,"h":1920,"chunks":1},
- {"ep":"jupiter_s4","w":1080,"h":1920,"chunks":1}
-]}

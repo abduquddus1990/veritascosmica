@@ -1,0 +1,108 @@
+name: Produce episode (voice → 3D render → assemble → release → queue)
+# Avtomatik sessiya episodes/<seriya>/READY faylini push qilganda ishga tushadi (yoki qo'lda: Run workflow + seriya nomi).
+on:
+  push:
+    branches: [main]
+    paths: ["episodes/*/READY"]
+  workflow_dispatch:
+    inputs:
+      series: { description: "Seriya papkasi (masalan 2026-12-21-saturn)", required: true }
+permissions:
+  contents: write
+concurrency:
+  group: produce
+  cancel-in-progress: false
+env:
+  TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+  TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+  PYTHONUNBUFFERED: "1"
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    outputs:
+      series: ${{ steps.s.outputs.series }}
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: s
+        run: |
+          S="${{ inputs.series }}"
+          if [ -z "$S" ]; then S=$(git diff --name-only HEAD~1 HEAD | grep -E '^episodes/[^/]+/READY$' | head -1 | cut -d/ -f2); fi
+          echo "series=$S" >> $GITHUB_OUTPUT; echo "Seriya: $S"
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install -r requirements.txt
+      - run: python tools/series.py validate ${{ steps.s.outputs.series }}
+      - name: Narrate (Edge TTS)
+        run: for st in $(python tools/series.py parts ${{ steps.s.outputs.series }}); do python tools/narrate.py episodes/${{ steps.s.outputs.series }}/$st.json; done
+      - id: p
+        run: echo "matrix=$(python tools/series.py plan ${{ steps.s.outputs.series }})" >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with: { name: voice, path: "output/long/${{ steps.s.outputs.series }}__*/", retention-days: 3 }
+  render:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.voice.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: output/long }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install playwright && python -m playwright install --with-deps chromium
+      - run: python tools/render3d.py ${{ matrix.stem }} ${{ matrix.w }} ${{ matrix.h }} ${{ matrix.k }} ${{ matrix.m }} part_${{ matrix.stem }}_${{ matrix.k }}.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: "part_${{ matrix.stem }}_${{ matrix.k }}", path: "part_${{ matrix.stem }}_${{ matrix.k }}.mp4", retention-days: 2 }
+  assemble:
+    needs: [voice, render]
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      S: ${{ needs.voice.outputs.series }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: output/long }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "part_*", path: parts, merge-multiple: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install -r requirements.txt
+      - name: Join chunks + assemble (graphics, music, mix)
+        run: |
+          mkdir -p build/$S
+          for st in $(python tools/series.py parts $S); do
+            ls parts/part_${st}_*.mp4 | sort -V | sed "s|^|file '$PWD/|;s|$|'|" > parts/$st.txt
+            ffmpeg -y -loglevel error -f concat -safe 0 -i parts/$st.txt -c copy parts/$st.raw.mp4
+            python tools/assemble3d.py $st parts/$st.raw.mp4 build/$S
+          done
+          ls -la build/$S
+      - name: Release (master fayllar)
+        run: gh release create "ep-$S" build/$S/*.mp4 build/$S/*.jpg build/$S/*.md --title "$S" --notes "Veritas Cosmica — avtomatik epizod $S" || gh release upload "ep-$S" build/$S/*.mp4 build/$S/*.jpg build/$S/*.md --clobber
+      - name: Queue + commit
+        run: |
+          python tools/series.py queue $S ep-$S
+          git config user.name "veritas-bot"; git config user.email "actions@github.com"
+          git add state/queue.json
+          git commit -m "produce: $S tayyor, navbatga qo'shildi" || true
+          git pull --rebase && git push
+      - name: Notify
+        if: env.TG_BOT_TOKEN != ''
+        run: |
+          python - <<'EOF'
+          import json,os,sys;sys.path.insert(0,"engine/py");import telegram as tg
+          q=[e for e in json.load(open("state/queue.json")) if e["series"]==os.environ["S"]]
+          tg.message("✅ <b>Yangi epizod tayyor:</b> "+os.environ["S"]+"\n"+"\n".join(f"• {e['send_on']} — {e['title']}" for e in q))
+          EOF
+  failed:
+    needs: [voice, render, assemble]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -X POST "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" --data-urlencode chat_id="${TG_ADMIN_CHAT_ID}" \
+            --data-urlencode text="⛔ Epizod ishlab chiqarishda xato: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

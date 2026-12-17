@@ -1,0 +1,342 @@
+{
+ "series": "2026-12-16-jupiter",
+ "part": "long",
+ "format": "long",
+ "hook_text": "Jupiter doesn't orbit the Sun",
+ "mood": "awe",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "rate": "+2%",
+ "pause": 0.45,
+ "sections": [
+  {
+   "id": "c0a",
+   "scene": "jup_reveal",
+   "text": "Jupiter doesn't orbit the Sun. Not exactly."
+  },
+  {
+   "id": "c0b",
+   "scene": "bary_wide",
+   "text": "It's so heavy that it drags the Sun around with it."
+  },
+  {
+   "id": "c0c",
+   "scene": "comet_sling",
+   "text": "It throws comets like a sniper."
+  },
+  {
+   "id": "c0d",
+   "scene": "disk_tack",
+   "text": "It may have wandered through the inner Solar System, and stolen the material that should have built a bigger Mars."
+  },
+  {
+   "id": "c0e",
+   "scene": "cloud_dive",
+   "text": "And inside it, it rains something no human has ever seen."
+  },
+  {
+   "id": "c0f",
+   "scene": "jup_close",
+   "text": "This is the planet that secretly runs our neighbourhood.",
+   "pause": 1.2
+  },
+  {
+   "id": "c1a",
+   "scene": "bary_wide",
+   "text": "Jupiter has more than twice the mass of every other planet combined.",
+   "chapter": "The Wobble",
+   "callouts": [
+    {
+     "text": "2.5×",
+     "word": "twice",
+     "sub": "the mass of all other planets combined",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c1b",
+   "scene": "bary_wide",
+   "text": "So the Sun and Jupiter both circle a shared point, and that point sits about 50,000 kilometres above the Sun's surface.",
+   "callouts": [
+    {
+     "text": "50,000 km",
+     "word": "50,000",
+     "sub": "above the Sun's surface",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c1b2",
+   "scene": "sun_limb",
+   "text": "Not the centre of the Sun, but a spot just beyond its glowing surface."
+  },
+  {
+   "id": "c1c",
+   "scene": "sun_limb",
+   "text": "Every 12 years, our Sun traces a slow loop around empty space.",
+   "callouts": [
+    {
+     "text": "12 years",
+     "word": "12",
+     "sub": "one full wobble",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c1d",
+   "scene": "star_doppler",
+   "text": "Astronomers hunt for exactly this wobble in distant stars. The light shifts bluer as the star moves toward us, and redder as it moves away."
+  },
+  {
+   "id": "c1d2",
+   "scene": "star_doppler",
+   "text": "From light-years away, that tiny shift is enough to reveal a planet nobody can see directly."
+  },
+  {
+   "id": "c1e",
+   "scene": "star_doppler",
+   "text": "It's one of the methods behind thousands of known alien planets."
+  },
+  {
+   "id": "c1f",
+   "scene": "jup_reveal",
+   "text": "Somewhere out there, a telescope could be finding Jupiter the same way.",
+   "pause": 1.2
+  },
+  {
+   "id": "c2a",
+   "scene": "jup_close",
+   "text": "You've probably heard that Jupiter is Earth's bodyguard, catching comets before they reach us.",
+   "chapter": "Shield or Sniper?"
+  },
+  {
+   "id": "c2a2",
+   "scene": "jup_close",
+   "text": "And its pull is enormous: 318 times the mass of Earth, in a planet big enough to swallow 1,300 Earths.",
+   "callouts": [
+    {
+     "text": "318 Earths",
+     "word": "318",
+     "sub": "of mass",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c2b",
+   "scene": "comet_sling",
+   "text": "The truth is messier. Its gravity can fling comets away, or redirect them straight toward the inner planets."
+  },
+  {
+   "id": "c2c",
+   "scene": "sl9_train",
+   "text": "In July 1994, we watched it happen. Comet Shoemaker-Levy 9, torn into more than 20 pieces by Jupiter's gravity, slammed into the planet over six days.",
+   "callouts": [
+    {
+     "text": "20+ pieces",
+     "word": "20",
+     "sub": "Comet Shoemaker–Levy 9 · July 1994",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c2c2",
+   "scene": "sl9_train",
+   "text": "The fireballs rose thousands of kilometres above the clouds. The biggest impact released more energy than every nuclear weapon on Earth combined."
+  },
+  {
+   "id": "c2d",
+   "scene": "sl9_scar",
+   "text": "One fragment left a dark scar larger than Earth.",
+   "pause": 1.2,
+   "callouts": [
+    {
+     "text": "Scar > Earth",
+     "word": "scar",
+     "sub": "",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c3a",
+   "scene": "disk_tack",
+   "text": "Here's an idea that sounds impossible.",
+   "chapter": "The Grand Tack"
+  },
+  {
+   "id": "c3b",
+   "scene": "disk_tack",
+   "text": "Early in the Solar System's life, Jupiter may have drifted inward, almost to where Mars orbits today, scattering the dust and rock in its path."
+  },
+  {
+   "id": "c3c",
+   "scene": "disk_tack2",
+   "text": "Then Saturn caught up. The two locked into rhythm, and both sailed back out."
+  },
+  {
+   "id": "c3c2",
+   "scene": "disk_tack2",
+   "text": "On the way, their gravity tossed asteroids around like gravel, mixing rocky and icy bodies into the asteroid belt we see today."
+  },
+  {
+   "id": "c3d",
+   "scene": "disk_mars",
+   "text": "Astronomers call it the Grand Tack. It's still a hypothesis, but it would explain a long-standing puzzle: why Mars ended up so small. Jupiter may have eaten its building blocks.",
+   "pause": 1.2,
+   "callouts": [
+    {
+     "text": "Hypothesis",
+     "word": "hypothesis",
+     "sub": "the Grand Tack (2011)",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c4a",
+   "scene": "cloud_dive",
+   "text": "In 2020, NASA's Juno probe revealed something strange.",
+   "chapter": "Inside the Storm"
+  },
+  {
+   "id": "c4b",
+   "scene": "cloud_dive",
+   "text": "High in Jupiter's clouds, where it's far too cold for liquid water, lightning still flashes, powered by a slush of ammonia and water."
+  },
+  {
+   "id": "c4c",
+   "scene": "mushballs",
+   "text": "That slush clumps into mushballs: soft, hail-like balls that fall deep into the planet before they evaporate.",
+   "callouts": [
+    {
+     "text": "Mushballs",
+     "word": "mushballs",
+     "sub": "ammonia–water hail",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c4c2",
+   "scene": "mushballs",
+   "text": "Juno even picked up Jupiter's lightning as radio crackles and whistles, like a storm heard through a shortwave radio."
+  },
+  {
+   "id": "c4d",
+   "scene": "core_fuzzy",
+   "text": "Go deeper, and the pressure crushes hydrogen into a liquid metal."
+  },
+  {
+   "id": "c4e",
+   "scene": "core_fuzzy",
+   "text": "And at the centre, Juno found no neat rocky core. Instead, a fuzzy one, smeared across a large part of the planet's interior.",
+   "pause": 1.2
+  },
+  {
+   "id": "c5a",
+   "scene": "grs_close",
+   "text": "Even Jupiter's most famous feature is changing.",
+   "chapter": "The Dying Storm"
+  },
+  {
+   "id": "c5b",
+   "scene": "grs_close",
+   "text": "The Great Red Spot, a storm with winds over 400 kilometres per hour, was about 40,000 kilometres wide in the 1880s. Today, it's closer to 16,000.",
+   "callouts": [
+    {
+     "text": "40,000 km",
+     "word": "40,000",
+     "sub": "1880s",
+     "dur": 2.2
+    },
+    {
+     "text": "16,000 km",
+     "word": "16,000",
+     "sub": "today",
+     "dur": 2.2
+    }
+   ]
+  },
+  {
+   "id": "c5b2",
+   "scene": "grs_earths",
+   "text": "Three Earths once fit across it. Today, only a little more than one.",
+   "callouts": [
+    {
+     "text": "3 → 1",
+     "word": "Three",
+     "sub": "Earths across the storm",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c5c",
+   "scene": "grs_earths",
+   "text": "Juno measured its roots reaching hundreds of kilometres down. Nobody knows if it will survive this century.",
+   "pause": 1.0
+  },
+  {
+   "id": "c6a",
+   "scene": "europa",
+   "text": "Jupiter shaped where the planets formed, how the Sun moves, and which comets come our way.",
+   "chapter": "Next: Europa"
+  },
+  {
+   "id": "c6b",
+   "scene": "europa",
+   "text": "But its strangest secret may be orbiting it. Under the ice of its moon Europa lies an ocean with more water than all of Earth's.",
+   "callouts": [
+    {
+     "text": "More water than Earth",
+     "word": "ocean",
+     "sub": "Europa's hidden ocean",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c6c",
+   "scene": "jup_reveal",
+   "text": "NASA's Europa Clipper arrives in 2030. And that's our next journey.",
+   "callouts": [
+    {
+     "text": "2030",
+     "word": "2030",
+     "sub": "Europa Clipper arrives",
+     "dur": 2.4
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "titles": [
+   "Jupiter Secretly Controls Our Solar System",
+   "Jupiter Doesn't Orbit the Sun — and That's Just the Start",
+   "The Planet That Runs Our Neighbourhood"
+  ],
+  "description": "Jupiter doesn't orbit the Sun — not exactly. It drags the Sun around, flings comets, may have stolen Mars's building blocks, and rains mushballs.",
+  "tags": [
+   "jupiter",
+   "solar system",
+   "space",
+   "astronomy",
+   "juno",
+   "great red spot",
+   "shoemaker levy 9",
+   "grand tack",
+   "europa"
+  ],
+  "pinned_comment": "Which surprised you more: the Sun wobbling, or Jupiter possibly shrinking Mars?",
+  "sources": [
+   "https://science.nasa.gov/jupiter/",
+   "https://www.nasa.gov/mission/juno/",
+   "https://science.nasa.gov/comets/shoemaker-levy-9/"
+  ]
+ }
+}

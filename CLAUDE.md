@@ -1,28 +1,41 @@
 # Veritas Cosmica — Claude uchun ko'rsatma
 
-Kanal: YouTube @veritascosmica (ingliz tili). Egasi bilan muloqot: o'zbekcha, "sen".
+YouTube @veritascosmica (ingliz tili). Egasi bilan muloqot: o'zbekcha, "sen". Egasi avval taklif, keyin kod kutadi.
 
-## Ikki dvigatel
-1. **studio/** — asosiy kunlik tizim: haqiqiy 4K/HD kosmik kadrlar (NASA, SVS, ESA/Webb, ESA/Hubble, ESO) + Edge TTS + karaoke subtitr + callout grafika + o'z musiqamiz → GitHub Actions → @YoutubeZanjirBot. Egasi YouTube'ga qo'lda yuklaydi.
-2. **solar/, jupiter/, film/** — three.js kinematik 3D sahnalar (haqiqiy kadr yo'q joylar uchun). Render qilingan mp4 → `local:` shot sifatida studio'ga qo'shiladi.
+## Tizim (to'liq avtomatik)
+```
+Claude rejalashtirilgan sessiya (yak 21:37, chor 21:37 Toshkent)
+  └─ docs/WEEKLY_PROMPT.md bo'yicha: mavzu → ssenariy (1 uzun + 3/4 short) → kerak bo'lsa yangi 3D sahnalar → sinov kadrlar → push + READY
+GitHub Actions: produce.yml  (READY push qilinganda)
+  └─ Edge TTS ovoz → 3D render (17+ server parallel, solar/space.html) → grafika+musiqa (tools/assemble3d.py) → Release ep-<seriya> → state/queue.json
+GitHub Actions: daily.yml  (har kuni ~07:00)
+  └─ navbat: uzun video (dush/pay) + 1 short/kun → @YoutubeZanjirBot → egasi YouTube'ga qo'lda yuklaydi
+```
 
-## Ish boshlashdan oldin
-- `studio/bible/STORY_BIBLE.md` (ssenariy/hook/vizual qoidalar), `studio/bible/SCHEMA.md` (episode.json), `studio/bible/LESSONS.md` (saboqlar) — HAR SAFAR o'qi.
-- Yangi epizodlar: `studio/prompts/weekly_episode.md` bo'yicha.
-- Egasi bergan har yangi talab/tanqidni `LESSONS.md` ga yoz — keyingi epizodlar undan kuchliroq bo'lsin.
+## Fayllar
+| Yo'l | Vazifa |
+|---|---|
+| `solar/space.html` | umumiy 3D dvigatel (three.js, CPU/swiftshader, deterministik `window.render(t)`) — 17 tayyor sahna |
+| `episodes/<YYYY-MM-DD>-<nom>/<seriya>__long.json`, `__s1.json`… | ssenariy + sahna nomlari + grafika + meta (sxema: `docs/SCHEMA.md`) |
+| `episodes/<seriya>/scenes.js` | ixtiyoriy: shu epizodga yangi sahnalar (`docs/SCENES.md`) |
+| `episodes/<seriya>/READY` | bo'sh fayl — ishlab chiqarishni boshlaydi |
+| `tools/narrate.py` · `render3d.py` · `assemble3d.py` · `series.py` · `daily_send.py` | ovoz · render · montaj · reja/navbat/tekshiruv · kunlik yuborish |
+| `engine/py/` | captions (ASS grafika), music (protsedurali musiqa + ducking), telegram |
+| `docs/STORY_BIBLE.md` · `docs/LESSONS.md` · `docs/topics.json` | ssenariy qoidalari · saboqlar · ishlatilgan mavzular |
 
-## Buyruqlar
+## Lokal buyruqlar (VS Code terminali)
 ```bash
-pip install -r studio/requirements.txt          # + ffmpeg (libass bilan)
-cd studio/pipeline
-python schedule.py --list                       # navbat
-python render.py <slug> --preview               # tez sinov (yarim o'lcham)
-python render.py <slug>                         # to'liq render → build/<slug>/
-python schedule.py --slug <slug>                # render + botga yuborish (TG_BOT_TOKEN, TG_ADMIN_CHAT_ID kerak)
+pip install -r requirements.txt playwright && python -m playwright install chromium   # + ffmpeg
+python tools/series.py validate 2026-12-16-jupiter
+python tools/series.py plan 2026-12-16-jupiter
+# bitta sahnani ko'rish: python -m http.server → http://localhost:8000/solar/space.html?scene=grs_close&u=.8
+python tools/render3d.py 2026-12-16-jupiter__s1 1080 1920 0 1 raw.mp4     # ovoz (output/long/<stem>) bo'lishi kerak
+python tools/assemble3d.py 2026-12-16-jupiter__s1 raw.mp4 build/
 ```
 
 ## Qat'iy qoidalar
-- Har kadr kreditli; esa.int kadrlari ishlatilmaydi; NASA/ESA logotiplari yo'q.
-- Raqamlar 2 manba bilan; gipoteza gipoteza deb aytiladi; rassom tasviri belgilanadi.
+- Ovoz va ekrandagi matn — INGLIZCHA. Faktlar 2 manba bilan; gipoteza "hypothesis" deb aytiladi.
+- Boshqalarning videolari/kadrlari ishlatilmaydi — hamma vizual o'zimizning kod bilan.
 - Hech qanday platformaga avtomatik joylanmaydi — faqat botga yuboriladi.
-- Sirlar (token) hech qachon repoga yozilmaydi — faqat GitHub Secrets.
+- Sirlar faqat GitHub Secrets'da (TG_BOT_TOKEN, TG_ADMIN_CHAT_ID). Repoga token yozilmaydi.
+- Egasining har yangi talabi/tanqidi `docs/LESSONS.md` ga yoziladi.
