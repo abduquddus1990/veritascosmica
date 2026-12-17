@@ -1,0 +1,89 @@
+{
+ "series": "2026-12-21-voyager1",
+ "part": "s2",
+ "format": "short",
+ "hook_text": "One last photo",
+ "mood": "awe",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "rate": "+6%",
+ "pause": 0.32,
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "vgr_back",
+   "text": "In 1990, a probe looked back at us.",
+   "label": "Illustration"
+  },
+  {
+   "id": "m1",
+   "scene": "vgr_probe",
+   "text": "Voyager 1 was about six billion kilometres away when it turned its camera toward the Sun.",
+   "callouts": [
+    {
+     "text": "6 billion km",
+     "word": "six",
+     "sub": "from Earth",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "scene": "vgr_back",
+   "text": "Earth appeared as a single dot, smaller than one pixel, inside a ray of scattered sunlight.",
+   "callouts": [
+    {
+     "text": "0.12 pixel",
+     "word": "pixel",
+     "sub": "Earth's size in the image",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "scene": "vgr_depart",
+   "text": "Every person who ever lived, on that one speck.",
+   "label": "Not to scale"
+  },
+  {
+   "id": "m4",
+   "scene": "vgr_probe",
+   "text": "Soon after, its cameras were switched off for good, to save power."
+  },
+  {
+   "id": "end",
+   "scene": "vgr_back",
+   "text": "So look again at that dot. You are in it."
+  }
+ ],
+ "meta": {
+  "titles": [
+   "In 1990, Voyager 1 Looked Back at Earth",
+   "Earth Was Smaller Than One Pixel",
+   "The Pale Blue Dot, From 6 Billion km"
+  ],
+  "tags": [
+   "pale blue dot",
+   "voyager 1",
+   "earth from space",
+   "nasa",
+   "space history",
+   "shorts"
+  ],
+  "description": "In 1990, Voyager 1 Looked Back at Earth. Voyager 1, one light-day from Earth. 3D visualizations are illustrations, not to scale.",
+  "sources": [
+   "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+   "https://earthsky.org/space/voyager-1-1-light-day-from-earth-november-17-18-2026/",
+   "https://svs.gsfc.nasa.gov/15120",
+   "https://www.jpl.nasa.gov/news/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space",
+   "https://www.jpl.nasa.gov/images/pia17047-voyager-signal-spotted-by-earth-radio-telescopes/",
+   "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/",
+   "https://science.nasa.gov/photojournal/solar-system-portrait-earth-as-pale-blue-dot",
+   "https://www.jpl.nasa.gov/images/pia00373-io-volcanic-eruption/",
+   "https://science.nasa.gov/mission/voyager/voyager-1/"
+  ],
+  "pinned_comment": "Does the Pale Blue Dot make you feel small, or lucky?"
+ }
+}

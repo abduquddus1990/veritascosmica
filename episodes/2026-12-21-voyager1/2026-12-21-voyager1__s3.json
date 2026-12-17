@@ -1,0 +1,90 @@
+{
+ "series": "2026-12-21-voyager1",
+ "part": "s3",
+ "format": "short",
+ "hook_text": "25.9 billion km away",
+ "mood": "tension",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "rate": "+6%",
+ "pause": 0.32,
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "vgr_probe",
+   "text": "It talks to Earth with fridge-bulb power.",
+   "label": "Illustration"
+  },
+  {
+   "id": "m1",
+   "scene": "helio_bubble",
+   "text": "Voyager 1 is beyond the Sun's bubble, in interstellar space, nearly 26 billion kilometres away.",
+   "label": "Not to scale"
+  },
+  {
+   "id": "m2",
+   "scene": "vgr_probe",
+   "text": "Its main transmitter puts out about 22 watts. Roughly a refrigerator light bulb.",
+   "callouts": [
+    {
+     "text": "~22 W",
+     "word": "22",
+     "sub": "main transmitter",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "scene": "light_day",
+   "text": "That whisper takes a full day to reach us, at about 160 bits per second.",
+   "callouts": [
+    {
+     "text": "160 bit/s",
+     "word": "160",
+     "sub": "data rate",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "scene": "vgr_depart",
+   "text": "Only giant dish antennas on Earth are big enough to catch it.",
+   "label": "Not to scale"
+  },
+  {
+   "id": "end",
+   "scene": "vgr_probe",
+   "text": "A light bulb's whisper, from a day of light away. And we still hear it."
+  }
+ ],
+ "meta": {
+  "titles": [
+   "Voyager 1 Talks to Us With a Fridge Bulb",
+   "22 Watts From 26 Billion km Away",
+   "How We Still Hear Voyager 1"
+  ],
+  "tags": [
+   "voyager 1",
+   "deep space network",
+   "radio",
+   "interstellar",
+   "nasa",
+   "shorts"
+  ],
+  "description": "Voyager 1 Talks to Us With a Fridge Bulb. Voyager 1, one light-day from Earth. 3D visualizations are illustrations, not to scale.",
+  "sources": [
+   "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+   "https://earthsky.org/space/voyager-1-1-light-day-from-earth-november-17-18-2026/",
+   "https://svs.gsfc.nasa.gov/15120",
+   "https://www.jpl.nasa.gov/news/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space",
+   "https://www.jpl.nasa.gov/images/pia17047-voyager-signal-spotted-by-earth-radio-telescopes/",
+   "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/",
+   "https://science.nasa.gov/photojournal/solar-system-portrait-earth-as-pale-blue-dot",
+   "https://www.jpl.nasa.gov/images/pia00373-io-volcanic-eruption/",
+   "https://science.nasa.gov/mission/voyager/voyager-1/"
+  ],
+  "pinned_comment": "How faint do you think that signal is when it reaches Earth?"
+ }
+}

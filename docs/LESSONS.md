@@ -20,5 +20,8 @@ Format: `- YYYY-MM-DD [manba: foydalanuvchi | analitika | QA | o'zim] saboq`
 - 2026-12-15 [QA] Sinov: 22,6 s short, 6 shot, preview render ~12 s (2 yadro). Uzun 1080p ~ real vaqtdan 1–2× sekin.
 - 2026-12-15 [o'zim] Edge TTS so'zlarida tinish belgisi yo'q — tts.restore_punct ssenariydan tiklaydi.
 
+- 2026-12-17 [o'zim] Voyager: 6 yangi sahna (zond modeli, Io shleyfi, geliosfera, yorug'lik-kuni soati). Zond orqadan yoritilsa qora dog' bo'lib chiqadi — hook kadrida Quyoshni yon tomonga qo'y; mitti nuqta (Pale Blue Dot) uchun sprayt ≥2 birlik (100 birlik masofada) bo'lmasa ko'rinmaydi.
+- 2026-12-17 [o'zim] Payshanba kuni qo'lda ishga tushirilganda keyingi bo'sh slot (dushanba) olindi — navbatdagi seriya shortslari bilan to'qnashmasin.
+
 ## Analitika (sen YouTube Studio'dan yuborgan raqamlar)
 <!-- - 2026-12-22 [analitika] "Number" formatli shortlarda viewed-vs-swiped 68%, "History" 54% → Number'ni ko'paytir -->

@@ -1,0 +1,84 @@
+{
+ "series": "2026-12-21-voyager1",
+ "part": "s1",
+ "format": "short",
+ "hook_text": "24 hours at light speed",
+ "mood": "wonder",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "rate": "+6%",
+ "pause": 0.32,
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "light_day",
+   "text": "Texting Voyager 1 now takes a full day.",
+   "label": "Not to scale"
+  },
+  {
+   "id": "m1",
+   "scene": "vgr_probe",
+   "text": "On November 18th, 2026, it became the first human-made object one light-day from Earth."
+  },
+  {
+   "id": "m2",
+   "scene": "light_day",
+   "text": "That's about 25.9 billion kilometres. Even light needs 24 hours to cross it.",
+   "callouts": [
+    {
+     "text": "25.9 billion km",
+     "word": "25.9",
+     "sub": "one light-day",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "scene": "vgr_probe",
+   "text": "So every command arrives a day late, and every reply takes another day to come home.",
+   "callouts": [
+    {
+     "text": "~48 h",
+     "word": "another",
+     "sub": "command and reply",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "scene": "helio_bubble",
+   "text": "It launched in 1977 for a five-year mission. So if you texted it now, it would read it tomorrow.",
+   "label": "Not to scale"
+  }
+ ],
+ "meta": {
+  "titles": [
+   "Texting Voyager 1 Now Takes a Full Day",
+   "Voyager 1 Is One Light-Day Away",
+   "Light Needs 24 Hours to Reach Voyager 1"
+  ],
+  "tags": [
+   "voyager 1",
+   "light day",
+   "speed of light",
+   "nasa",
+   "space",
+   "shorts"
+  ],
+  "description": "Texting Voyager 1 Now Takes a Full Day. Voyager 1, one light-day from Earth. 3D visualizations are illustrations, not to scale.",
+  "sources": [
+   "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+   "https://earthsky.org/space/voyager-1-1-light-day-from-earth-november-17-18-2026/",
+   "https://svs.gsfc.nasa.gov/15120",
+   "https://www.jpl.nasa.gov/news/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space",
+   "https://www.jpl.nasa.gov/images/pia17047-voyager-signal-spotted-by-earth-radio-telescopes/",
+   "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/",
+   "https://science.nasa.gov/photojournal/solar-system-portrait-earth-as-pale-blue-dot",
+   "https://www.jpl.nasa.gov/images/pia00373-io-volcanic-eruption/",
+   "https://science.nasa.gov/mission/voyager/voyager-1/"
+  ],
+  "pinned_comment": "What would you text a probe that answers 2 days later?"
+ }
+}

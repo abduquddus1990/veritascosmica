@@ -1,0 +1,344 @@
+{
+ "series": "2026-12-21-voyager1",
+ "part": "long",
+ "format": "long",
+ "hook_text": "Light needs 24 hours",
+ "mood": "awe",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "rate": "+2%",
+ "pause": 0.45,
+ "sections": [
+  {
+   "id": "c0a",
+   "scene": "vgr_probe",
+   "text": "If you sent a message to Voyager 1 right now, it would not arrive until tomorrow.",
+   "label": "Illustration"
+  },
+  {
+   "id": "c0b",
+   "scene": "light_day",
+   "text": "Even moving at the speed of light, it needs a full day to get there.",
+   "label": "Not to scale"
+  },
+  {
+   "id": "c0c",
+   "scene": "vgr_probe",
+   "text": "No object ever built by humans has been this far from home."
+  },
+  {
+   "id": "c0d",
+   "scene": "helio_bubble",
+   "text": "It has left the Sun's bubble behind. It is drifting through the space between the stars.",
+   "label": "Not to scale"
+  },
+  {
+   "id": "c0e",
+   "scene": "vgr_back",
+   "text": "And long ago, it turned around to take one last look at us.",
+   "pause": 1.2
+  },
+  {
+   "id": "c0f",
+   "scene": "vgr_probe",
+   "text": "By the end, you'll know how a machine from 1977 became our farthest messenger, and why one day of light changes everything about it.",
+   "pause": 1.2
+  },
+  {
+   "id": "c1a",
+   "scene": "vgr_depart",
+   "text": "September 5th, 1977. A probe about the size of a small car leaves Earth on a Titan rocket.",
+   "chapter": "Launch, 1977",
+   "label": "Not to scale"
+  },
+  {
+   "id": "c1b",
+   "scene": "vgr_depart",
+   "text": "Its computers hold about 69 kilobytes of memory. That's less than a single photo on your phone.",
+   "callouts": [
+    {
+     "text": "69 KB",
+     "word": "69",
+     "sub": "total computer memory",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c1c",
+   "scene": "vgr_probe",
+   "text": "Its main mission was planned to last about five years. It has now been flying for more than 49.",
+   "callouts": [
+    {
+     "text": "49 years",
+     "word": "49",
+     "sub": "and still working",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c1d",
+   "scene": "vgr_probe",
+   "text": "Voyager 1 was built to visit two planets. It never stopped."
+  },
+  {
+   "id": "c2a",
+   "scene": "jup_reveal",
+   "text": "In March 1979, Voyager 1 swept past Jupiter.",
+   "chapter": "A Moon on Fire"
+  },
+  {
+   "id": "c2b",
+   "scene": "io_volcano",
+   "text": "Days later, a navigation engineer studying its images spotted something strange on the edge of the moon Io.",
+   "label": "Illustration"
+  },
+  {
+   "id": "c2c",
+   "scene": "io_volcano",
+   "text": "A giant plume, rising about 300 kilometres above the surface.",
+   "callouts": [
+    {
+     "text": "~300 km",
+     "word": "300",
+     "sub": "plume height on Io",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c2d",
+   "scene": "io_volcano",
+   "text": "It was the first active volcano ever seen beyond Earth."
+  },
+  {
+   "id": "c2e",
+   "scene": "jup_close",
+   "text": "Io turned out to be the most volcanic world we know."
+  },
+  {
+   "id": "c2f",
+   "scene": "jup_close",
+   "text": "But the most important moment of the whole flight came a year later, near Saturn."
+  },
+  {
+   "id": "c3a",
+   "scene": "comet_sling",
+   "text": "In November 1980, Voyager 1 flew close to Saturn's giant moon Titan.",
+   "chapter": "The Turn Upward",
+   "label": "Not to scale"
+  },
+  {
+   "id": "c3b",
+   "scene": "comet_sling",
+   "text": "That pass bent its path sharply upward, out of the flat plane where the planets orbit."
+  },
+  {
+   "id": "c3c",
+   "scene": "vgr_probe",
+   "text": "It meant no more planets, ever. From that moment, Voyager 1 was heading for the stars."
+  },
+  {
+   "id": "c4a",
+   "scene": "vgr_back",
+   "text": "On February 14th, 1990, about six billion kilometres from home, it turned its camera back toward the Sun.",
+   "chapter": "One Pixel",
+   "label": "Illustration",
+   "callouts": [
+    {
+     "text": "6 billion km",
+     "word": "six",
+     "sub": "from Earth, 1990",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c4b",
+   "scene": "vgr_back",
+   "text": "Earth showed up as a single dot, smaller than one pixel, caught in a ray of scattered sunlight.",
+   "callouts": [
+    {
+     "text": "0.12 pixel",
+     "word": "pixel",
+     "sub": "Earth's size in the image",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c4c",
+   "scene": "vgr_back",
+   "text": "Every human who ever lived, on one tiny speck."
+  },
+  {
+   "id": "c4d",
+   "scene": "vgr_probe",
+   "text": "Soon after, its cameras were switched off for good, to save power and memory."
+  },
+  {
+   "id": "c4e",
+   "scene": "vgr_probe",
+   "text": "But the strangest part of the journey was still ahead: the edge of the Sun's reach."
+  },
+  {
+   "id": "c5a",
+   "scene": "helio_bubble",
+   "text": "The Sun blows a constant wind of charged particles in every direction.",
+   "chapter": "Leaving the Bubble",
+   "label": "Not to scale"
+  },
+  {
+   "id": "c5b",
+   "scene": "helio_bubble",
+   "text": "That wind carves out a giant bubble around all the planets, called the heliosphere."
+  },
+  {
+   "id": "c5b2",
+   "scene": "helio_bubble",
+   "text": "In 2004, it first hit the termination shock, where that wind suddenly slows from supersonic to subsonic."
+  },
+  {
+   "id": "c5c",
+   "scene": "helio_bubble",
+   "text": "On August 25th, 2012, Voyager 1 crossed its edge and entered interstellar space.",
+   "callouts": [
+    {
+     "text": "2012",
+     "word": "2012",
+     "sub": "first probe in interstellar space",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c5d",
+   "scene": "vgr_probe",
+   "text": "And it still talks to us, with a transmitter of about 22 watts. Roughly a refrigerator light bulb.",
+   "callouts": [
+    {
+     "text": "~22 W",
+     "word": "22",
+     "sub": "main transmitter power",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c5e",
+   "scene": "vgr_probe",
+   "text": "By the time that signal reaches Earth, it is so faint that only giant dish antennas can hear it."
+  },
+  {
+   "id": "c5f",
+   "scene": "light_day",
+   "text": "Its data arrives at about 160 bits per second. Slower than the first home internet modems.",
+   "label": "Not to scale"
+  },
+  {
+   "id": "c6a",
+   "scene": "light_day",
+   "text": "Light covers about 25.9 billion kilometres in one day.",
+   "chapter": "One Light-Day",
+   "label": "Not to scale",
+   "callouts": [
+    {
+     "text": "25.9 billion km",
+     "word": "25.9",
+     "sub": "one light-day",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c6b",
+   "scene": "light_day",
+   "text": "On November 18th, 2026, Voyager 1 crossed that distance from Earth.",
+   "callouts": [
+    {
+     "text": "1 light-day",
+     "word": "crossed",
+     "sub": "Nov 18, 2026",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c6c",
+   "scene": "light_day",
+   "text": "Now every command takes a day to arrive, and every answer takes another day to come back.",
+   "callouts": [
+    {
+     "text": "~48 h",
+     "word": "another",
+     "sub": "command and reply",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c6d",
+   "scene": "vgr_probe",
+   "text": "Its nuclear power supply loses about four watts every year, so engineers keep switching instruments off."
+  },
+  {
+   "id": "c6e",
+   "scene": "vgr_probe",
+   "text": "Sometime in the coming years, it will fall silent."
+  },
+  {
+   "id": "c7a",
+   "scene": "helio_bubble",
+   "text": "But it will keep drifting, carrying a golden record of sounds and music from Earth, for millions of years.",
+   "chapter": "Still Traveling",
+   "label": "Not to scale"
+  },
+  {
+   "id": "c7b",
+   "scene": "vgr_probe",
+   "text": "Our farthest messenger is still out there. One day of light away, and counting.",
+   "pause": 1.2
+  },
+  {
+   "id": "c7c",
+   "scene": "jup_reveal",
+   "text": "Next time: Saturn's rings are slowly raining into the planet. And one day, they may be gone."
+  }
+ ],
+ "meta": {
+  "titles": [
+   "It Takes Light a Full Day to Reach Voyager 1 Now",
+   "Voyager 1 Is Now One Light-Day From Earth",
+   "49 Years Later, Voyager 1 Crossed a Line No Machine Has"
+  ],
+  "cover_text": "24 HOURS AWAY",
+  "description": "Voyager 1 is now one light-day from Earth: a message at the speed of light needs 24 hours to reach it. From Io's volcanoes to the Pale Blue Dot and interstellar space, this is how a 1977 probe became our farthest messenger. 3D visualizations are illustrations, not to scale.",
+  "tags": [
+   "voyager 1",
+   "voyager",
+   "one light day",
+   "interstellar space",
+   "pale blue dot",
+   "io volcano",
+   "heliosphere",
+   "nasa",
+   "space",
+   "astronomy",
+   "golden record",
+   "deep space network"
+  ],
+  "pinned_comment": "Voyager 1 will go silent within years, but keep drifting for millions. Should we send a successor, or is one golden record enough?",
+  "sources": [
+   "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+   "https://earthsky.org/space/voyager-1-1-light-day-from-earth-november-17-18-2026/",
+   "https://svs.gsfc.nasa.gov/15120",
+   "https://www.jpl.nasa.gov/news/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space",
+   "https://www.jpl.nasa.gov/images/pia17047-voyager-signal-spotted-by-earth-radio-telescopes/",
+   "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/",
+   "https://science.nasa.gov/photojournal/solar-system-portrait-earth-as-pale-blue-dot",
+   "https://www.jpl.nasa.gov/images/pia00373-io-volcanic-eruption/",
+   "https://science.nasa.gov/mission/voyager/voyager-1/"
+  ]
+ }
+}
