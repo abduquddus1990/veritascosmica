@@ -19,3 +19,6 @@ build/
 build/
 parts/
 output/long/*/tmp/
+
+# lokal sirlar
+.env

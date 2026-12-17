@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Bot: yangi videolarni yuborish", "type": "shell", "command": "python tools/send_new.py", "problemMatcher": [] },
+    { "label": "Bot: kuzatish (har 10 daq)", "type": "shell", "command": "python tools/send_new.py --watch", "isBackground": true, "problemMatcher": [] },
+    { "label": "Bot: nima yuborilishini ko'rish", "type": "shell", "command": "python tools/send_new.py --dry", "problemMatcher": [] }
+  ]
+}

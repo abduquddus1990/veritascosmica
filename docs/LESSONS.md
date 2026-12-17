@@ -14,6 +14,8 @@ Format: `- YYYY-MM-DD [manba: foydalanuvchi | analitika | QA | o'zim] saboq`
 - [kosmik-3d-shorts skill] Quyosh 1-versiyasi (tekis kesim/protsedurali tekstura) "ko'ngil to'lmadi" — oddiy vizualdan qochish.
 - [kosmik-3d-shorts skill] CTA nozik bo'lsin (ingichka shrift, shaffof), baqiroq emas.
 
+- 2026-12-17 [foydalanuvchi] Yangi generatsiyadan tayyor videolar avtomatik botga ketsin — lokal `tools/send_new.py` (VS Code, --watch).
+
 ## Texnik
 - 2026-12-16 [QA] Yupiter: 17 sahna, 1080p kadr ~0,5 s (swiftshader); 4:30 video 17 serverda ~20 daq. Vertikal short hooki keng barisentr kadri bilan zaif chiqdi — hookka yaqin kadr qo'y.
 - 2026-12-16 [QA] Ichki tuzilma (core_fuzzy) kesigi sun'iy ko'rinadi — keyingi safar ranglarini yaxshila.
