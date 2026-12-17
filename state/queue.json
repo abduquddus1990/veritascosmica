@@ -43,5 +43,41 @@
   "tag": "ep-2026-12-16-jupiter",
   "title": "It Rains Mushballs on Jupiter",
   "sent": false
+ },
+ {
+  "stem": "2026-12-21-voyager1__long",
+  "series": "2026-12-21-voyager1",
+  "format": "long",
+  "send_on": "2026-12-21",
+  "tag": "ep-2026-12-21-voyager1",
+  "title": "It Takes Light a Full Day to Reach Voyager 1 Now",
+  "sent": false
+ },
+ {
+  "stem": "2026-12-21-voyager1__s1",
+  "series": "2026-12-21-voyager1",
+  "format": "short",
+  "send_on": "2026-12-21",
+  "tag": "ep-2026-12-21-voyager1",
+  "title": "Texting Voyager 1 Now Takes a Full Day",
+  "sent": false
+ },
+ {
+  "stem": "2026-12-21-voyager1__s2",
+  "series": "2026-12-21-voyager1",
+  "format": "short",
+  "send_on": "2026-12-22",
+  "tag": "ep-2026-12-21-voyager1",
+  "title": "In 1990, Voyager 1 Looked Back at Earth",
+  "sent": false
+ },
+ {
+  "stem": "2026-12-21-voyager1__s3",
+  "series": "2026-12-21-voyager1",
+  "format": "short",
+  "send_on": "2026-12-23",
+  "tag": "ep-2026-12-21-voyager1",
+  "title": "Voyager 1 Talks to Us With a Fridge Bulb",
+  "sent": false
  }
 ]
