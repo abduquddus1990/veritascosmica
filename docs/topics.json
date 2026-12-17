@@ -61,5 +61,18 @@
   "Uranus: the planet knocked on its side",
   "Earth from space: the Sahara–Amazon dust bridge",
   "Space history: Apollo 12 lightning strike"
- ]
+ ],
+ "planned_from_scenarios": [
+  "1. Voyager 1 — One Light-Day From Home",
+  "2. Saturn's Rings Are Disappearing",
+  "3. Triton — The Moon Falling Into Neptune",
+  "4. Parker Solar Probe — Touching the Sun",
+  "5. Iapetus — The Moon With a Wall",
+  "6. Neutron Star — A Star the Size of a City",
+  "7. Rogue Planets — Worlds Without a Sun",
+  "8. Earth's Hidden Moons",
+  "9. Venus — Where a Day Is Longer Than a Year",
+  "10. The Boötes Void — The Great Nothing"
+ ],
+ "_izoh_planned": "To'liq ssenariylar: docs/SCENARIOS.md. Shu tartibda, backlog'dan oldin olinadi."
 }
