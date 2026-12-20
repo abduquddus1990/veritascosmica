@@ -8,7 +8,7 @@ Claude rejalashtirilgan sessiya (yak 21:37, chor 21:37 Toshkent)
   └─ docs/WEEKLY_PROMPT.md bo'yicha: mavzu → ssenariy (1 uzun + 4 short) → kerak bo'lsa yangi 3D sahnalar → sinov kadrlar → push + READY
 GitHub Actions: produce.yml  (READY push qilinganda)
   └─ Edge TTS ovoz → 3D render (17+ server parallel, solar/space.html) → grafika+musiqa (tools/assemble3d.py) → Release ep-<seriya> → state/queue.json
-GitHub Actions: publish.yml  (Toshkent: har kuni 21:00, yakshanba 00:00)
+Zanjir serveri cron'i (deploy/vps_publish.sh; GitHub cron soatlab kechikkani uchun)  (Toshkent: har kuni 21:00, yakshanba 00:00)
   └─ tools/publish.py: uzun video dush/pay 21:00 · short har kuni 21:00 · 8-short yak 00:00
      → @veritascosmica YouTube (publishAt bilan aniq vaqtda) + @YoutubeZanjirBot (video + meta.md + YouTube havola)
 ```
@@ -38,6 +38,6 @@ python tools/publish.py --plan 14        # keyingi 2 haftalik nashr jadvali
 ## Qat'iy qoidalar
 - Ovoz va ekrandagi matn — INGLIZCHA. Faktlar 2 manba bilan; gipoteza "hypothesis" deb aytiladi.
 - Vizual: NASA'ning ochiq (public domain) kadrlari ruxsat, lekin har videoning umumiy davomiyligidan ko'pi bilan 20%; qolgan ≥80% — o'z 3D kodimiz. Faqat NASA manbalari (nasa.gov, science.nasa.gov, svs.gsfc.nasa.gov, images.nasa.gov); ESA/ESO va boshqalarning kadrlari yo'q. NASA logotipi ishlatilmaydi, "NASA tasdiqlagan" degan taassurot berilmaydi; tavsifga "Footage: NASA" krediti yoziladi. Hozircha dvigatel klip qo'shishni qo'llamaydi — egasi texnik yechimni tasdiqlaguncha hamma kadr 3D.
-- Avtomatik nashr faqat `publish.yml` orqali: @veritascosmica YouTube + bot, belgilangan jadvalda. Boshqa platformaga avtomatik joylanmaydi; sessiya o'zi hech narsa yuklamaydi.
-- Sirlar faqat GitHub Secrets'da (TG_BOT_TOKEN, TG_ADMIN_CHAT_ID, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, YT_CHANNEL_ID). Repoga token yozilmaydi.
+- Avtomatik nashr faqat `tools/publish.py` (server cron'i) orqali: @veritascosmica YouTube + bot, belgilangan jadvalda. Boshqa platformaga avtomatik joylanmaydi; sessiya o'zi hech narsa yuklamaydi.
+- Sirlar faqat GitHub Secrets'da (TG_BOT_TOKEN, TG_ADMIN_CHAT_ID) va Zanjir serverida (config.json, veritas_youtube_token.pickle). Nashr holati serverda: ~/veritas_state/. Repoga token yozilmaydi.
 - Egasining har yangi talabi/tanqidi `docs/LESSONS.md` ga yoziladi.

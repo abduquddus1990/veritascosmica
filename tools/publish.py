@@ -11,8 +11,10 @@ lekin hech bir short o'z uzun videosidan oldin chiqmaydi.
   python tools/publish.py --plan [kun]          # keyingi N kunlik jadval (standart 14), hech narsa yubormaydi
   python tools/publish.py --now short|long      # navbatdagi short/uzunni DARHOL chiqarish (qo'lda)
   python tools/publish.py --at "2026-12-17 20:30" --dry    # vaqtni simulyatsiya qilish (sinov)
-ENV: TG_BOT_TOKEN, TG_ADMIN_CHAT_ID, GH_TOKEN, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, YT_CHANNEL_ID
+ENV: TG_BOT_TOKEN, TG_ADMIN_CHAT_ID, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, YT_CHANNEL_ID
+     VC_STATE_DIR — berilsa (Zanjir serveri), nashr holati shu papkada saqlanadi; repo state/queue.json faqat o'qiladi.
 YouTube sozlanmagan bo'lsa — faqat botga yuboradi va "qo'lda yukla" deb yozadi.
+Ishga tushirish: Zanjir serveridagi cron (deploy/vps_publish.sh) — GitHub cron soatlab kechikadi.
 """
 import datetime as dt, json, os, re, subprocess, sys, time
 from pathlib import Path
@@ -22,7 +24,10 @@ from util import TZ                              # noqa: E402
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "abduquddus1990/veritascosmica")
 QF = ROOT / "state" / "queue.json"
-SF = ROOT / "state" / "slots.json"
+STATE_DIR = Path(os.environ["VC_STATE_DIR"]) if os.environ.get("VC_STATE_DIR") else None
+SF = (STATE_DIR or ROOT / "state") / "slots.json"
+PF = STATE_DIR / "published.json" if STATE_DIR else None     # stem -> nashr holati (server rejimi)
+FIELDS = ("sent", "tg", "yt", "yt_err", "thumb_err", "published", "tried", "skip")
 LONG_DAYS = (0, 3)                     # dushanba, payshanba
 EARLY = dt.timedelta(minutes=75)       # slotdan qancha oldin ishga tushish mumkin (yuklab, kutib turadi)
 LATE = dt.timedelta(hours=6)           # cron kechiksa — shu muddatgacha baribir chiqariladi
@@ -53,13 +58,22 @@ def current_slot(now, done):
 def load():
     q = json.loads(QF.read_text(encoding="utf-8")) if QF.exists() else []
     s = json.loads(SF.read_text(encoding="utf-8")) if SF.exists() else {"done": []}
+    if PF:
+        pub = json.loads(PF.read_text(encoding="utf-8")) if PF.exists() else {}
+        for e in q:
+            e.update(pub.get(e["stem"], {}))
     return q, s
 
 
 def save(q, s):
-    QF.write_text(json.dumps(q, indent=1, ensure_ascii=False), encoding="utf-8")
     s["done"] = sorted(s["done"])[-120:]
+    SF.parent.mkdir(parents=True, exist_ok=True)
     SF.write_text(json.dumps(s, indent=1, ensure_ascii=False), encoding="utf-8")
+    if PF:
+        pub = {e["stem"]: {k: e[k] for k in FIELDS if k in e} for e in q if any(k in e for k in FIELDS if k != "sent") or e["sent"]}
+        PF.write_text(json.dumps(pub, indent=1, ensure_ascii=False), encoding="utf-8")
+    else:
+        QF.write_text(json.dumps(q, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 def key(e):
@@ -67,14 +81,16 @@ def key(e):
 
 
 def pick(q, has_long, day, want_short=True):
-    """Shu slotda chiqadigan elementlar: [uzun?] + [short?]."""
+    """Shu slotda chiqadigan elementlar: [uzun?] + [short?].
+    Uzun video o'z kunida (dush/pay) chiqadi; kechikkani (sanasi o'tgan, chiqmagan) — istalgan 21:00 slotida.
+    Short o'z uzun videosi chiqqandan (yoki chiqarishga urinilgandan) keyin chiqadi — bitta xato zanjirni to'xtatmaydi."""
     todo = []
-    if has_long:
-        longs = sorted((e for e in q if e["format"] == "long" and not e["sent"] and not e.get("skip")
-                        and e["series"][:10] <= day.isoformat()), key=key)
+    longs = sorted((e for e in q if e["format"] == "long" and not e["sent"] and not e.get("skip")
+                    and (e["series"][:10] < day.isoformat() or (has_long and e["series"][:10] == day.isoformat()))), key=key)
+    if has_long or longs:
         todo += longs[:1]
     if want_short:
-        live = {e["series"] for e in q if e["format"] == "long" and (e["sent"] or e in todo)}
+        live = {e["series"] for e in q if e["format"] == "long" and (e["sent"] or e.get("tried") or e in todo)}
         shorts = sorted((e for e in q if e["format"] != "long" and not e["sent"] and not e.get("skip")
                          and e["series"] in live), key=key)
         todo += shorts[:1]
@@ -83,9 +99,16 @@ def pick(q, has_long, day, want_short=True):
 
 # ---------- fayllar ----------
 def fetch(tag, name, dest):
+    """Public release'dan to'g'ridan-to'g'ri yuklab olish (gh shart emas)."""
+    import requests
     dest.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["gh", "release", "download", tag, "--repo", REPO, "-p", name, "-D", str(dest), "--clobber"], check=True)
-    return dest / name
+    out = dest / name
+    with requests.get(f"https://github.com/{REPO}/releases/download/{tag}/{name}", stream=True, timeout=(30, 600)) as r:
+        r.raise_for_status()
+        with open(out, "wb") as f:
+            for chunk in r.iter_content(1 << 20):
+                f.write(chunk)
+    return out
 
 
 def md_section(md, title):
@@ -117,7 +140,7 @@ def publish(todo, at, tg, yt, wait=True):
             f = {"mp4": fetch(tag, f"{st}.mp4", tmp), "md": fetch(tag, f"{st}.md", tmp)}
             try:
                 f["jpg"] = fetch(tag, f"{st}.jpg", tmp)
-            except subprocess.CalledProcessError:
+            except Exception:
                 f["jpg"] = None
         except Exception as ex:
             tg.message(f"⛔ {st}: release fayllari olinmadi — <code>{str(ex)[:500]}</code>")
@@ -162,12 +185,15 @@ def publish(todo, at, tg, yt, wait=True):
         try:
             if long:
                 full = f"https://github.com/{REPO}/releases/download/{e['tag']}/{st}.mp4"
-                v = f["mp4"] if f["mp4"].stat().st_size <= tg.LIMIT else tg.fit_size(f["mp4"], f["mp4"].with_name(f"{st}_720.mp4"), 720)
+                v = tg.fit_size(f["mp4"], f["mp4"].with_name(f"{st}_720.mp4"), 720, mb=30)
                 cap = f"🎬 <b>UZUN VIDEO</b> · {at:%a %d.%m %H:%M}\n<b>{e['title']}</b>\n\n{ytl}\n⬇️ To'liq sifat: {full}{pin}"
             else:
                 v = f["mp4"] if f["mp4"].stat().st_size <= tg.LIMIT else tg.fit_size(f["mp4"], f["mp4"].with_name(f"{st}_tg.mp4"))
                 cap = f"📱 <b>SHORTS</b> · {at:%a %d.%m %H:%M}\n<b>{e['title']}</b>\n\n{ytl}{pin}"
-            tg.send_video(v, cap, f["jpg"])
+            try:
+                tg.send_video(v, cap, f["jpg"])
+            except Exception as ex:                    # video o'tmasa — kamida havolalar boradi
+                tg.message(cap + f"\n\n⚠️ Video faylni botga yuklab bo'lmadi ({str(ex)[:150]}) — yuqoridagi havoladan ol.")
             tg.send_doc(f["md"], "📋 Sarlavha, tavsif, teglar")
             e["tg"] = True
         except Exception as ex:
@@ -176,6 +202,7 @@ def publish(todo, at, tg, yt, wait=True):
                 tg.message(f"⛔ {st} botga yuborilmadi: <code>{str(ex)[:700]}</code>")
             except Exception:
                 pass
+        e["tried"] = at.isoformat(timespec="minutes")
         if e.get("yt") or e.get("tg"):                 # ikkalasi ham o'xshamasa — keyingi slotda qayta uriniladi
             e["sent"] = True
             e["published"] = at.isoformat(timespec="minutes")
@@ -183,7 +210,8 @@ def publish(todo, at, tg, yt, wait=True):
 
 
 def warn_low(q, tg, has_long, todo):
-    if has_long and not any(e["format"] == "long" for e in todo):
+    if has_long and not any(e["format"] == "long" for e in todo) and not any(
+            e["format"] == "long" and e["series"][:10] < str(dt.date.today()) and not e["sent"] for e in q):
         tg.message("⚠️ Bugun uzun video kuni, lekin navbatda tayyor uzun video yo'q. Rejalashtirilgan sessiya / produce.yml ni tekshir.")
     if not any(e["format"] != "long" for e in todo):
         tg.message("⚠️ Bu slotda chiqadigan short yo'q (navbat bo'sh yoki keyingi uzun video hali chiqmagan).")

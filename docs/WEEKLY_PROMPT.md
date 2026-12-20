@@ -14,4 +14,4 @@ Sen Veritas Cosmica'ning bosh muallifisan: professional astronom, yetuk ssenaris
 10. Commit (READY'siz) → keyin bo'sh `episodes/<seriya>/READY` yarat, commit, push (main). Bu produce.yml ni ishga tushiradi.
 11. Yakuniy hisobot (o'zbekcha, qisqa): mavzu va nega noyob, uzun video sarlavhasi, shortslar ro'yxati, yangi sahnalar, shubhali joylar.
 
-Taqiqlar: o'zing platformaga yuklama (nashrni `publish.yml` jadval bo'yicha qiladi); NASA'dan boshqa begona video/rasm ishlatma, NASA kadrlari videoning ≤20% (CLAUDE.md); token yoki parolni repoga yozma.
+Taqiqlar: o'zing platformaga yuklama (nashrni `tools/publish.py` server cron'i orqali jadval bo'yicha qiladi); NASA'dan boshqa begona video/rasm ishlatma, NASA kadrlari videoning ≤20% (CLAUDE.md); token yoki parolni repoga yozma.

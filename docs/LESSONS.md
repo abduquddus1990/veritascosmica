@@ -18,6 +18,7 @@ Format: `- YYYY-MM-DD [manba: foydalanuvchi | analitika | QA | o'zim] saboq`
 - 2026-12-17 [foydalanuvchi] Jadval: uzun video dush/pay 21:00, shortlar har kuni 21:00, 8-short yakshanba 00:00 — botga HAM, @veritascosmica YouTube'ga HAM avtomatik (`publish.yml`). Har epizodda 4 short.
 
 ## Texnik
+- 2026-12-20 [o'zim] GitHub schedule cron 4–5 soat kechikdi (20:30 → 01:00) — aniq vaqtli nashr Zanjir serveri cron'iga ko'chirildi. Telegram'ga 46 MB video yuborish write-timeout bilan yiqildi — uzun ko'rinish 30 MB, qayta urinish, o'tmasa havola. Bitta uzun video xatosi shortlar zanjirini to'xtatmasin.
 - 2026-12-16 [QA] Yupiter: 17 sahna, 1080p kadr ~0,5 s (swiftshader); 4:30 video 17 serverda ~20 daq. Vertikal short hooki keng barisentr kadri bilan zaif chiqdi — hookka yaqin kadr qo'y.
 - 2026-12-16 [QA] Ichki tuzilma (core_fuzzy) kesigi sun'iy ko'rinadi — keyingi safar ranglarini yaxshila.
 - 2026-12-15 [QA] Sinov: 22,6 s short, 6 shot, preview render ~12 s (2 yadro). Uzun 1080p ~ real vaqtdan 1–2× sekin.
