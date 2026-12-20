@@ -1,0 +1,104 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Venera — TO'LIQ PROTSEDURALI (hech qanday tekstura yo'q): bulut qatlami shaderi, super-aylanish, Y-naqsh, qalin atmosfera.
+     Deterministik window.render(t). ?lang=uz|en -->
+<script type="importmap">{"imports":{"three":"../../solar/assets/three.module.js","three/addons/":"../../solar/assets/jsm/"}}</script>
+<style>
+@font-face{font-family:Mont;src:url(../../solar/assets/fonts/montserrat-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:Mont;src:url(../../solar/assets/fonts/montserrat-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Anton;src:url(../../engine/fonts/Anton-Regular.ttf)}
+html,body{margin:0;background:#000;overflow:hidden;color:#fff;font-family:Mont}
+#ui{position:fixed;inset:0;pointer-events:none;--u:calc(100vw/1080)}
+.t{position:absolute;left:calc(60*var(--u));top:calc(300*var(--u));opacity:0}
+.k{font:600 calc(30*var(--u))/1.3 Mont;letter-spacing:.24em;color:#ffcf8a;text-transform:uppercase}
+.h{font:400 calc(150*var(--u))/1 Anton;letter-spacing:.02em;text-transform:uppercase}
+.s{font:300 calc(34*var(--u))/1.35 Mont;opacity:.85;margin-top:calc(10*var(--u))}
+</style></head><body><div id="ui"><div class="t" id="t"></div></div>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const Q=new URLSearchParams(location.search),LANG=Q.get('lang')||'uz';
+const TXT={uz:['Kod bilan yaratilgan','Venera','Bulutlari 4 kunda aylanadi,<br>sayyoraning o‘zi esa 243 kunda'],
+           en:['Generated with code','Venus','Its clouds circle it in 4 days,<br>the planet itself takes 243']}[LANG];
+document.getElementById('t').innerHTML=`<div class="k">${TXT[0]}</div><div class="h">${TXT[1]}</div><div class="s">${TXT[2]}</div>`;
+const W=innerWidth,H=innerHeight;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setPixelRatio(1);
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;document.body.prepend(R.domElement);
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,W/H,.01,500);
+const SUN=new THREE.Vector3(1,.18,.35).normalize();
+
+// --- protsedurali yulduzlar (tekstura emas)
+{let sd=3;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;const n=4500,p=new Float32Array(n*3),c=new Float32Array(n*3);
+ for(let i=0;i<n;i++){const v=new THREE.Vector3(r()*2-1,r()*2-1,r()*2-1).normalize().multiplyScalar(300);p.set([v.x,v.y,v.z],i*3);const b=.35+r()*.65*r();c.set([b,b*.96,b*.9],i*3);}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));
+ S.add(new THREE.Points(g,new THREE.PointsMaterial({size:1.5,sizeAttenuation:false,vertexColors:true,depthWrite:false})));}
+
+// --- 3D shovqin (simplex) — bulutlarning asosi
+const NOISE=`
+vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 m289(vec4 x){return x-floor(x*(1./289.))*289.;}
+vec4 perm(vec4 x){return m289(((x*34.)+1.)*x);}vec4 tis(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);
+ vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);
+ vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;i=m289(i);
+ vec4 p=perm(perm(perm(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+ float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
+ vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+ vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+ vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+ vec4 nm=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=nm.x;p1*=nm.y;p2*=nm.z;p3*=nm.w;
+ vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
+ return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}
+float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*snoise(p);p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}return s;}`;
+
+// --- Venera bulut qatlami: kenglik bo'yicha super-aylanish (ekvator tezroq), girdob bilan buralgan oqim, Y-naqsh
+const venU={t:{value:0},sun:{value:SUN}};
+const venus=new THREE.Mesh(new THREE.SphereGeometry(1,192,144),new THREE.ShaderMaterial({uniforms:venU,
+ vertexShader:`varying vec3 vP,vN,vW;void main(){vP=position;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`uniform float t;uniform vec3 sun;varying vec3 vP,vN,vW;${NOISE}
+ vec3 rotY(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);}
+ void main(){
+  vec3 p=normalize(vP);float lat=asin(p.y);
+  float w=.55*cos(lat)*cos(lat);                         // ekvator qutbdan tezroq aylanadi (super-aylanish)
+  vec3 q=rotY(p,t*w);
+  vec3 warp=vec3(fbm(q*2.2+t*.03),fbm(q*2.2+7.3),fbm(q*2.2-4.1));   // oqimni burish
+  float bands=sin(lat*9.+fbm(q*1.5+warp*1.2)*2.6);        // kenglik kamarlari
+  float lon=atan(q.z,q.x);
+  float Y=exp(-pow((abs(lat)-.35*(1.-smoothstep(.2,1.1,abs(lon+.4))))/.16,2.))*smoothstep(1.6,.2,abs(lon+.4)); // "Y" shaklidagi qorong'i naqsh
+  float n=fbm(q*3.+warp*1.6);float fine=fbm(q*14.+warp*3.);
+  vec3 cream=vec3(.98,.88,.66),ochre=vec3(.82,.62,.36),dark=vec3(.58,.40,.22);
+  vec3 c=mix(cream,ochre,smoothstep(-.4,.7,bands*.5+n*.7));
+  c=mix(c,dark,clamp(Y*.55+smoothstep(.35,.9,n)*.25,0.,.7));
+  c*=.92+.16*fine;
+  c=mix(c,cream*1.05,smoothstep(.9,1.35,abs(lat))*.6);   // qutb "yoqasi" yorug'roq
+  float l=dot(normalize(vN),sun);
+  float lit=smoothstep(-.18,.55,l);                       // qalin atmosfera: terminator yumshoq
+  vec3 vd=normalize(cameraPosition-vW);float mu=max(dot(normalize(vN),vd),0.);
+  vec3 col=c*lit*(.55+.45*pow(mu,.35));                   // chetga qorong'ilashish
+  col+=vec3(1.,.72,.38)*pow(1.-mu,3.)*smoothstep(-.3,.6,l)*.35;
+  gl_FragColor=vec4(col,1.);}`}));
+S.add(venus);
+
+// --- atmosfera gali (ko'rinish fazosida), Quyosh tomondan kuchli
+const atm=new THREE.Mesh(new THREE.SphereGeometry(1.07,128,96),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.BackSide,blending:THREE.AdditiveBlending,
+ uniforms:{sun:{value:SUN}},vertexShader:`varying vec3 vNv,vN;void main(){vNv=normalize(normalMatrix*normal);vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform vec3 sun;varying vec3 vNv,vN;void main(){float f=pow(clamp(.75-dot(vNv,vec3(0,0,1.)),0.,1.),2.6);float l=.15+.85*smoothstep(-.5,.5,dot(vN,sun));gl_FragColor=vec4(vec3(1.,.78,.45)*f*l*2.,f*l);}`}));
+S.add(atm);
+
+// --- uzoqdagi Quyosh chaqnashi (sprite)
+const gc=document.createElement('canvas');gc.width=gc.height=128;{const g=gc.getContext('2d');const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(.15,'rgba(255,230,180,.9)');gr.addColorStop(1,'rgba(255,190,120,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);}
+const flare=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+flare.position.copy(SUN.clone().multiplyScalar(60));flare.scale.setScalar(14);S.add(flare);
+
+const comp=new EffectComposer(R);comp.addPass(new RenderPass(S,cam));comp.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),.45,.7,.86));comp.addPass(new OutputPass());
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+window.DUR=5;
+window.render=t=>{
+ venU.t.value=1.3+t*.55;                                   // tezlashtirilgan super-aylanish
+ const a=-.55+t*.07,d=3.35-t*.12;                          // sekin aylanib yaqinlashish
+ cam.position.set(Math.sin(a)*d,.32-t*.02,Math.cos(a)*d);cam.lookAt(0,-.42,0);cam.updateMatrixWorld();
+ const e=document.getElementById('t');e.style.opacity=sm(.4,1.2,t);e.style.transform=`translateY(calc(${(1-sm(.4,1.3,t))*24}*var(--u)))`;
+ comp.render();};
+window.render(0);window.ready=true;
+</script></body></html>

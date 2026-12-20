@@ -29,3 +29,4 @@ Format: `- YYYY-MM-DD [manba: foydalanuvchi | analitika | QA | o'zim] saboq`
 
 ## Analitika (sen YouTube Studio'dan yuborgan raqamlar)
 <!-- - 2026-12-22 [analitika] "Number" formatli shortlarda viewed-vs-swiped 68%, "History" 54% → Number'ni ko'paytir -->
+- 2026-12-20: Tashqi teksturalar (Solar System Scope, CC BY 4.0) uchun kredit har YouTube tavsifida bo'lishi shart — util.TEXTURE_CREDIT, publish.py eski md'larga ham qo'shadi. Venera namunasi: teksturasiz, to'liq protsedurali shader (templates/planet/venus.html).

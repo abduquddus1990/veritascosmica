@@ -20,7 +20,7 @@ import datetime as dt, json, os, re, subprocess, sys, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine" / "py"))
-from util import TZ                              # noqa: E402
+from util import TZ, TEXTURE_CREDIT                           # noqa: E402
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "abduquddus1990/veritascosmica")
 QF = ROOT / "state" / "queue.json"
@@ -152,7 +152,10 @@ def publish(todo, at, tg, yt, wait=True):
             try:
                 now = dt.datetime.now(TZ)
                 pub = at.astimezone(dt.timezone.utc) if at - now > dt.timedelta(minutes=6) else None
-                vid = yt.upload(tok, f["mp4"], e["title"], md_section(md, "Tavsif"), meta.get("tags"),
+                desc = md_section(md, "Tavsif")
+                if "Solar System Scope" not in desc:
+                    desc += "\n" + TEXTURE_CREDIT
+                vid = yt.upload(tok, f["mp4"], e["title"], desc, meta.get("tags"),
                                 publish_at=pub, short=e["format"] != "long")
                 e["yt"] = vid
                 if e["format"] == "long" and f["jpg"]:

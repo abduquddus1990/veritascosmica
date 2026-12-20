@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine" / "py"))
 import captions, music                     # noqa: E402
-from util import FONTS, ff, probe            # noqa: E402
+from util import FONTS, TEXTURE_CREDIT, ff, probe           # noqa: E402
 
 stem, raw, out_dir = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
 series = stem.split("__")[0]
@@ -51,6 +51,7 @@ if fmt == "long":
 if m.get("sources"):
     desc += "\n\nSources:\n" + "\n".join(f"• {u}" for u in m["sources"])
 desc += "\n\nAnimation, narration and music: Veritas Cosmica (original)."
+desc += "\n" + TEXTURE_CREDIT
 L += ["", "## Tavsif", desc.strip(), "", "## Teglar", ", ".join(m.get("tags", [])), "",
       "## Pinned comment", m.get("pinned_comment", ""), "",
       "## Sozlamalar", f"- {'Shorts 9:16' if fmt == 'short' else 'Uzun video 16:9'} · {total:.0f} s",
