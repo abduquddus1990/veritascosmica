@@ -1,0 +1,181 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Shablon: "Asteroid shu hafta" (JPL CNEOS ma'lumoti) — deterministik window.render(t), ?data=<json fayl>&lang=uz|en -->
+<script type="importmap">{"imports":{"three":"../../solar/assets/three.module.js","three/addons/":"../../solar/assets/jsm/"}}</script>
+<style>
+@font-face{font-family:Mont;src:url(../../solar/assets/fonts/montserrat-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:Mont;src:url(../../solar/assets/fonts/montserrat-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Mont;src:url(../../solar/assets/fonts/montserrat-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Anton;src:url(../../engine/fonts/Anton-Regular.ttf)}
+html,body{margin:0;background:#000;overflow:hidden;font-family:Mont,sans-serif;color:#fff}
+#ui{position:fixed;inset:0;pointer-events:none;--u:calc(100vw/1080)}
+.brand{position:absolute;left:calc(60*var(--u));top:calc(70*var(--u));font:600 calc(30*var(--u))/1 Mont;letter-spacing:.32em;opacity:.85}
+.brand i{display:block;font:300 calc(24*var(--u))/1.6 Mont;letter-spacing:.12em;font-style:normal;opacity:.7}
+.blk{position:absolute;left:calc(60*var(--u));right:calc(170*var(--u));opacity:0;transform:translateY(calc(30*var(--u)))}
+.kick{font:600 calc(32*var(--u))/1.2 Mont;letter-spacing:.2em;text-transform:uppercase;color:#9fd8ff}
+.big{font:400 calc(118*var(--u))/1.02 Anton;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 0 calc(40*var(--u)) rgba(0,0,0,.6)}
+.mid{font:800 calc(62*var(--u))/1.12 Mont;text-transform:uppercase;text-shadow:0 0 calc(30*var(--u)) rgba(0,0,0,.7)}
+.y{color:#ffd35a}
+.chip{display:inline-block;margin-top:calc(26*var(--u));padding:calc(16*var(--u)) calc(26*var(--u));border:1px solid rgba(255,255,255,.55);border-radius:calc(40*var(--u));
+ font:600 calc(34*var(--u))/1.2 Mont;background:rgba(5,10,25,.35);backdrop-filter:blur(4px)}
+.num{font:400 calc(150*var(--u))/1 Anton;letter-spacing:.01em}
+.unit{font:600 calc(44*var(--u))/1 Mont;margin-left:calc(14*var(--u));opacity:.9}
+.lbl{position:absolute;font:600 calc(26*var(--u))/1 Mont;letter-spacing:.12em;text-transform:uppercase;opacity:0;white-space:nowrap;text-shadow:0 0 8px #000}
+.src{position:absolute;left:calc(60*var(--u));top:calc(660*var(--u));font:300 calc(24*var(--u))/1.4 Mont;opacity:0;letter-spacing:.05em}
+.cta{position:absolute;left:calc(60*var(--u));top:calc(560*var(--u));opacity:0}
+.cta b{display:inline-block;padding:calc(14*var(--u)) calc(34*var(--u));border:1px solid rgba(255,255,255,.7);border-radius:calc(40*var(--u));font:300 calc(34*var(--u))/1 Mont;letter-spacing:.06em}
+.bar{position:absolute;left:calc(60*var(--u));top:calc(52*var(--u));height:calc(3*var(--u));background:#ffd35a;width:0}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+</style></head><body><div id="vig"></div><div id="ui">
+ <div class="bar" id="bar"></div>
+ <div class="brand" id="brand"></div>
+ <div class="blk" id="b1" style="top:calc(300*var(--u))"></div>
+ <div class="blk" id="b2" style="top:calc(300*var(--u))"></div>
+ <div class="blk" id="b3" style="top:calc(300*var(--u))"></div>
+ <div class="blk" id="b4" style="top:calc(300*var(--u))"></div>
+ <div class="blk" id="b5" style="top:calc(300*var(--u))"></div>
+ <div class="lbl" id="lE"></div><div class="lbl" id="lM"></div><div class="lbl" id="lA"></div>
+ <div class="cta" id="cta"></div><div class="src" id="src"></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const Q=new URLSearchParams(location.search);
+const D=await (await fetch(Q.get('data'))).json();          // tools/template_asteroid.py tayyorlaydi
+const L=D.text[Q.get('lang')||'uz'];
+const W=innerWidth,H=innerHeight,ASP=W/H;
+const $=id=>document.getElementById(id);
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const lerp=(a,b,k)=>a+(b-a)*k,V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const fmt=(n,dec=0)=>{const [i,f]=n.toFixed(dec).split('.');return i.replace(/\B(?=(\d{3})+(?!\d))/g,L.sep)+(f?L.dec+f:'');};
+
+// ---------- matn bloklari
+$('brand').innerHTML=`${L.brand}<i>${L.handle}</i>`;
+$('b1').innerHTML=`<div class="kick">${L.k1}</div><div class="big">${L.h1}</div>`;
+$('b2').innerHTML=`<div class="kick">${D.name}</div><div class="mid">${L.h2}</div><div class="chip">${L.c2}</div>`;
+$('b3').innerHTML=`<div class="kick">${L.k3}</div><div><span class="num" id="n3">0</span><span class="unit">${L.u3}</span></div><div class="chip">${L.c3}</div>`;
+$('b4').innerHTML=`<div class="kick">${L.k4}</div><div><span class="num" id="n4">0</span><span class="unit">${L.u4}</span></div><div class="chip">${L.c4}</div>`;
+$('b5').innerHTML=`<div class="kick">${L.k5}</div><div class="mid">${L.h5}</div><div class="chip">${L.c5}</div>`;
+$('cta').innerHTML=`<b>${L.cta}</b>`;$('src').innerHTML=L.src;
+$('lE').textContent=L.earth;$('lM').textContent=L.moon;$('lA').textContent=D.name;
+const SEG=[[0,4.6],[4.6,9.2],[9.2,14.4],[14.4,18.4],[18.4,22.5]];   // b1..b5
+window.DUR=22.5;
+
+// ---------- three
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setPixelRatio(1);
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;document.body.prepend(R.domElement);
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,ASP,.01,3000);
+const TL=new THREE.TextureLoader();
+const tex=(u,srgb=true)=>new Promise(r=>TL.load(u,t=>{if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;r(t)}));
+const A='../../solar/assets/';
+const [mw,em,ew,et,ec,mo]=await Promise.all([tex(A+'milkyway.jpg'),tex(A+'earth-blue-marble.jpg'),tex(A+'earth-water.png',false),tex(A+'earth-topology.png',false),tex(A+'earth_clouds_1024.png'),tex(A+'moon.jpg')]);
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+// fon
+S.add(new THREE.Mesh(new THREE.SphereGeometry(1500,64,32),new THREE.MeshBasicMaterial({map:mw,side:THREE.BackSide,color:0x4a4a52,depthWrite:false})));
+{const n=5000,p=new Float32Array(n*3),c=new Float32Array(n*3);for(let i=0;i<n;i++){const v=V(rnd()*2-1,rnd()*2-1,rnd()*2-1).normalize().multiplyScalar(1000);p.set([v.x,v.y,v.z],i*3);const b=.45+rnd()*.55;c.set([b,b*.95,b*(.85+.15*rnd())],i*3);}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));
+ S.add(new THREE.Points(g,new THREE.PointsMaterial({size:1.7,sizeAttenuation:false,vertexColors:true,depthWrite:false})));}
+
+// yorug'lik (Quyosh o'ngdan-orqadan)
+let SUN=V(1,.25,.55).normalize();
+const sunL=new THREE.DirectionalLight(0xfff4e6,3.4);S.add(sunL);S.add(new THREE.AmbientLight(0x223044,.18));
+
+// Yer
+const RE=1;
+const earth=new THREE.Mesh(new THREE.SphereGeometry(RE,128,96),new THREE.MeshPhongMaterial({map:em,specularMap:ew,specular:new THREE.Color(0x335577),shininess:18,bumpMap:et,bumpScale:.015}));
+const clouds=new THREE.Mesh(new THREE.SphereGeometry(RE*1.012,96,72),new THREE.MeshLambertMaterial({map:ec,transparent:true,opacity:.85,depthWrite:false}));
+const atm=new THREE.Mesh(new THREE.SphereGeometry(RE*1.055,96,72),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.BackSide,blending:THREE.AdditiveBlending,
+ uniforms:{sun:{value:SUN}},vertexShader:`varying vec3 vNv,vN;void main(){vNv=normalize(normalMatrix*normal);vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform vec3 sun;varying vec3 vNv,vN;void main(){float f=pow(clamp(.72-dot(vNv,vec3(0,0,1.)),0.,1.),3.2);float l=.2+.8*smoothstep(-.4,.4,dot(vN,sun));gl_FragColor=vec4(vec3(.32,.6,1.)*f*l*2.2,f*l);}`}));
+const earthG=new THREE.Group();earthG.add(earth,clouds,atm);earthG.rotation.z=.41;S.add(earthG);
+
+// Oy (orbita masshtabi siqilgan; Yer/Oy o'lchami kattalashtirilgan — ekranda yozib qo'yiladi)
+const MO=16;
+const moon=new THREE.Mesh(new THREE.SphereGeometry(.27,64,48),new THREE.MeshStandardMaterial({map:mo,roughness:1,metalness:0}));
+const MA=2.35;moon.position.set(Math.cos(MA)*MO,0,Math.sin(MA)*MO);S.add(moon);
+const ringPts=[];for(let i=0;i<=360;i++){const a=i/360*Math.PI*2;ringPts.push(V(Math.cos(a)*MO,0,Math.sin(a)*MO));}
+const moonRing=new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts),new THREE.LineDashedMaterial({color:0x9fc8ff,transparent:true,opacity:0,dashSize:.5,gapSize:.35}));moonRing.computeLineDistances();S.add(moonRing);
+
+// asteroid traektoriyasi: eng yaqin nuqta d = LD*MO, Yer tekisligiga biroz qiya
+const dmin=Math.max(D.ld,.15)*MO;
+const P0=V(-dmin*.25,dmin*.12,-dmin);                // eng yaqin nuqta (Yerdan dmin uzoqda)
+P0.setLength(dmin);
+const DIR=V(1,-.18,-.25).normalize();DIR.sub(P0.clone().normalize().multiplyScalar(DIR.dot(P0.clone().normalize()))).normalize();
+const pathAt=s=>P0.clone().add(DIR.clone().multiplyScalar(s));       // s: -L..L
+const PL=dmin*2.6;
+{const pn=P0.clone().normalize(),sd=V(0,1,0).cross(pn).normalize();SUN=pn.clone().add(sd.multiplyScalar(.55)).add(V(0,.35,0)).normalize();}
+sunL.position.copy(SUN.clone().multiplyScalar(200));atm.material.uniforms.sun.value=SUN;
+const pathPts=[];for(let i=0;i<=400;i++)pathPts.push(pathAt(lerp(-PL,PL,i/400)));
+const pathLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pathPts),new THREE.LineBasicMaterial({color:0xffb46a,transparent:true,opacity:.85}));S.add(pathLine);
+const nearLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0,0,0),P0]),new THREE.LineDashedMaterial({color:0xffd35a,transparent:true,opacity:0,dashSize:.6,gapSize:.4}));nearLine.computeLineDistances();S.add(nearLine);
+
+// asteroid: protsedurali tosh (deterministik shovqin + kraterlar)
+const hash=(x,y,z)=>{const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)};
+const vn=(x,y,z)=>{const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=x-xi,yf=y-yi,zf=z-zi,f=t=>t*t*(3-2*t);let r=0;
+ for(let dx=0;dx<2;dx++)for(let dy=0;dy<2;dy++)for(let dz=0;dz<2;dz++){const w=(dx?f(xf):1-f(xf))*(dy?f(yf):1-f(yf))*(dz?f(zf):1-f(zf));r+=w*hash(xi+dx,yi+dy,zi+dz);}return r;};
+const geo=new THREE.IcosahedronGeometry(1,64);const pos=geo.attributes.position;
+const craters=[];for(let i=0;i<26;i++)craters.push([V(rnd()*2-1,rnd()*2-1,rnd()*2-1).normalize(),.08+rnd()*.28,.04+rnd()*.06]);
+for(let i=0;i<pos.count;i++){const p=V(pos.getX(i),pos.getY(i),pos.getZ(i)).normalize();
+ let r=1+.32*(vn(p.x*1.1+3,p.y*1.1,p.z*1.1)-.5)+.12*(vn(p.x*3+9,p.y*3,p.z*3)-.5)+.04*(vn(p.x*9,p.y*9+5,p.z*9)-.5);
+ for(const [c,rad,dep] of craters){const k=p.distanceTo(c)/rad;r+=dep*(-1.1*Math.exp(-k*k*2.2)+.32*Math.exp(-Math.pow((k-1.05)/.22,2)));}   // silliq kosa + chet
+ p.multiplyScalar(r);pos.setXYZ(i,p.x*1.25,p.y*.82,p.z);}
+geo.computeVertexNormals();
+const rock=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x9a8e80,map:mo,roughness:.97,metalness:0,bumpMap:mo,bumpScale:.04}));
+const rockG=new THREE.Group();rockG.add(rock);S.add(rockG);
+const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'#fff');gr.addColorStop(.3,'rgba(255,220,170,.8)');gr.addColorStop(1,'rgba(255,200,140,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
+const rockDot=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffd7a0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));S.add(rockDot);
+const TN=60,trPos=new Float32Array(TN*3);const trG=new THREE.BufferGeometry();trG.setAttribute('position',new THREE.BufferAttribute(trPos,3));
+const trail=new THREE.Points(trG,new THREE.PointsMaterial({map:glowTex,size:.5,color:0xffc890,transparent:true,opacity:.6,depthWrite:false,blending:THREE.AdditiveBlending}));S.add(trail);
+
+// post
+const comp=new EffectComposer(R);comp.addPass(new RenderPass(S,cam));
+const bloom=new UnrealBloomPass(new THREE.Vector2(W,H),.55,.6,.9);comp.addPass(bloom);comp.addPass(new OutputPass());
+
+// ---------- vaqt chizig'i
+const show=(id,t,a,b)=>{const k=sm(a,a+.45,t)*(1-sm(b-.4,b,t));const e=$(id);e.style.opacity=k;e.style.transform=`translateY(calc(${(1-sm(a,a+.5,t))*30}*var(--u)))`;};
+const proj=(v,id,dx=0,dy=0,op=1)=>{const p=v.clone().project(cam);const e=$(id);if(p.z>1){e.style.opacity=0;return;}
+ e.style.left=((p.x*.5+.5)*W+dx)+'px';e.style.top=((-p.y*.5+.5)*H+dy)+'px';e.style.opacity=op;};
+const sNear=t=>lerp(-PL*.92,PL*.92,sm(0,22.5,t)*.15+t/22.5*.85);         // asteroid yo'l bo'ylab
+
+window.render=t=>{
+ // UI
+ SEG.forEach(([a,b],i)=>show('b'+(i+1),t,a,b));
+ $('bar').style.width=`calc(${t/window.DUR*960}*var(--u))`;
+ $('n3').textContent=fmt(D.dist_km*sm(9.6,13.2,t));
+ $('n4').textContent=fmt(D.v_kms*sm(14.7,16.6,t),1);
+ $('cta').style.opacity=sm(19.2,19.8,t);$('src').style.opacity=sm(18.6,19.2,t)*.75;
+ // asteroid harakati
+ const s=sNear(t);const ap=pathAt(s);
+ rockG.position.copy(ap);rock.rotation.set(t*.21,t*.33,t*.07);
+ for(let i=0;i<TN;i++){const q=pathAt(s-i*.18);trPos.set([q.x,q.y,q.z],i*3);}trG.attributes.position.needsUpdate=true;
+ earth.rotation.y=1.9+t*.02;clouds.rotation.y=1.9+t*.026;
+ // kamera: 1) tosh yaqindan, Yer orqada  2) orqaga tortiladi  3) keng: Yer+Oy orbitasi+yo'l  4) tosh bo'ylab tezlik  5) Yer yaqin
+ const toE=ap.clone().negate().normalize();
+ const side=V(0,1,0).cross(toE).normalize();
+ const c1=ap.clone().sub(toE.clone().multiplyScalar(3.3+t*.12)).add(side.clone().multiplyScalar(1.5)).add(V(0,1.25,0));
+ const l1=ap.clone().add(toE.clone().multiplyScalar(7)).add(V(0,-.2,0));
+ const c3=V(dmin*.35,dmin*1.15,dmin*1.25),l3=P0.clone().multiplyScalar(.45);
+ const c4=ap.clone().add(SUN.clone().multiplyScalar(4.5)).add(DIR.clone().multiplyScalar(-4.5)).add(V(0,1.2,0)),l4=ap.clone().add(DIR.clone().multiplyScalar(3)).add(V(0,.8,0));
+ const c5=SUN.clone().multiplyScalar(3.9).add(V(0,.35,0)),l5=V(0,.75,0);
+ let cp,lp;
+ if(t<4.6){cp=c1;lp=l1;}
+ else if(t<9.2){const k=sm(4.6,9.2,t);cp=c1.clone().lerp(c1.clone().sub(toE.clone().multiplyScalar(14)).add(V(0,5,0)),k);lp=l1.clone().lerp(ap.clone().add(toE.clone().multiplyScalar(4)),k);}
+ else if(t<14.4){const k=sm(9.2,11.4,t);const c2e=c1.clone().sub(toE.clone().multiplyScalar(14)).add(V(0,5,0));cp=c2e.lerp(c3,k);lp=ap.clone().lerp(l3,k);}
+ else if(t<18.4){const k=sm(14.4,15.6,t);cp=c3.clone().lerp(c4,k);lp=l3.clone().lerp(l4,k);}
+ else {const k=sm(18.4,19.5,t);cp=c4.clone().lerp(c5,k);lp=l4.clone().lerp(l5,sm(18.4,18.9,t));}
+ cam.position.copy(cp);cam.lookAt(lp);cam.fov=t<9.2?52:60;cam.updateProjectionMatrix();cam.updateMatrixWorld();
+ const dist=cam.position.distanceTo(ap);
+ rock.visible=dist<40;rockDot.position.copy(ap);rockDot.scale.setScalar(Math.max(.5,dist*.03));rockDot.material.opacity=sm(8,30,dist);
+ trail.material.opacity=.6*sm(6,20,dist);
+ moonRing.material.opacity=.45*sm(9.6,11,t)*(1-sm(18.4,19.4,t));nearLine.material.opacity=.9*sm(11,12.2,t)*(1-sm(14.2,14.8,t));
+ pathLine.material.opacity=.85*sm(9.4,10.6,t)*(1-sm(18.6,19.6,t));
+ // yorliqlar (faqat keng kadrda)
+ const wide=sm(10.4,11.2,t)*(1-sm(14.1,14.5,t));
+ proj(V(0,1.6,0),'lE',-30,-20,wide);proj(moon.position.clone().add(V(0,1,0)),'lM',-20,-20,wide);proj(ap.clone().add(V(0,1.4,0)),'lA',-40,-20,wide);
+ comp.render();
+};
+window.render(0);window.ready=true;
+</script></body></html>
