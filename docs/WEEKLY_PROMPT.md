@@ -12,6 +12,7 @@ Sen Veritas Cosmica'ning bosh muallifisan: professional astronom, yetuk ssenaris
 8. `python tools/series.py validate <seriya>` → OK bo'lsin.
 9. `docs/topics.json` ga mavzuni, `docs/LESSONS.md` ga 1–2 saboqni qo'sh.
 10. Commit (READY'siz) → keyin bo'sh `episodes/<seriya>/READY` yarat, commit, push (main). Bu produce.yml ni ishga tushiradi.
+10a. **Shablon banki (AI'siz kunlik shortslar):** `python tools/tpl.py plan 30` dagi "ishlatilmagan ssenariy" 20 dan kam bo'lsa — `templates/bank/facts.json` OXIRIGA 10–14 ta yangi fakt qo'sh (o'rtadagilarni o'zgartirma, tartibni buzma — jadval siljiydi). Format mavjudlaridek: `id` (noyob), `body` (venus mars jupiter saturn uranus neptune mercury moon pluto sun), `n2`/`d2` (sanaladigan raqam), `uz`/`en` (s1 ≤ 60 belgi, k2, u2, c2, h3 `<y>`ajratma`</y>` bilan, c3), `q` (inglizcha savol-izoh). Har raqam 2 manba (NASA birinchi). O'zbekchada o‘/g‘ uchun ‘, tutuq uchun ’. Jismlarni aralashtir. Tekshiruv: `python tools/tpl.py render <id> --gpu` (yoki kadr: `python tools/render_page.py "templates/planet/index.html?data=...&lang=uz" out.mp4 --preview 2,7.5,13`).
 11. Yakuniy hisobot (o'zbekcha, qisqa): mavzu va nega noyob, uzun video sarlavhasi, shortslar ro'yxati, yangi sahnalar, shubhali joylar.
 
 Taqiqlar: o'zing platformaga yuklama (nashrni `tools/publish.py` server cron'i orqali jadval bo'yicha qiladi); NASA'dan boshqa begona video/rasm ishlatma, NASA kadrlari videoning ≤20% (CLAUDE.md); token yoki parolni repoga yozma.

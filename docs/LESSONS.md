@@ -30,3 +30,6 @@ Format: `- YYYY-MM-DD [manba: foydalanuvchi | analitika | QA | o'zim] saboq`
 ## Analitika (sen YouTube Studio'dan yuborgan raqamlar)
 <!-- - 2026-12-22 [analitika] "Number" formatli shortlarda viewed-vs-swiped 68%, "History" 54% → Number'ni ko'paytir -->
 - 2026-12-20: Tashqi teksturalar (Solar System Scope, CC BY 4.0) uchun kredit har YouTube tavsifida bo'lishi shart — util.TEXTURE_CREDIT, publish.py eski md'larga ham qo'shadi. Venera namunasi: teksturasiz, to'liq protsedurali shader (templates/planet/venus.html).
+- 2026-12-20: Egasi asteroid shablonini juda yoqtirdi va "xuddi shu tartibda" ko'p video so'radi → AI'siz shablon oqimi (tools/tpl.py): har kuni 05:00/22:30, uz (Koinot sari) + en (Veritas). Zanjir serveri (2 yadro, 1 GB) Chromium render uchun juda kuchsiz — render Actions'da, server faqat musiqa qo'shib nashr qiladi.
+- 2026-12-20: Ikki tilli shablonda 3D bir marta (mode=3d), matn har til uchun shaffof qatlam (mode=ui) — ffmpeg overlay; render vaqti ~2 baravar qisqaradi.
+- 2026-12-20: Protsedurali rangda OutputPass sRGB'ga o'giradi: yorqin to'q sariq uchun chiziqli rang (1, .2, .01) kabi bo'lishi kerak, aks holda bejga aylanadi. Jismdagi belgi (Katta Qizil Dog', Pluton yuragi) kamera tomoniga `face` uniformi bilan qo'yiladi.

@@ -11,6 +11,12 @@ GitHub Actions: produce.yml  (READY push qilinganda)
 Zanjir serveri cron'i (deploy/vps_publish.sh; GitHub cron soatlab kechikkani uchun)  (Toshkent: har kuni 21:00, yakshanba 00:00)
   └─ tools/publish.py: uzun video dush/pay 21:00 · short har kuni 21:00 · 8-short yak 00:00
      → @veritascosmica YouTube (publishAt bilan aniq vaqtda) + @YoutubeZanjirBot (video + meta.md + YouTube havola)
+GitHub Actions: templates.yml  (har 6 soatda; AI'siz shablon shortslar)
+  └─ tools/tpl.py: jadvaldagi keyingi 2 kun slotlaridan Release 'tpl' da yo'qlarini render (planet/index.html — 10 jism, to'liq protsedurali; asteroid/index.html — JPL CNEOS)
+Zanjir serveri cron'i (deploy/vps_tpl.sh)  (Toshkent: har kuni 05:00 va 22:30; zaxira 05:20/22:50)
+  └─ tools/tpl.py publish: CC0 musiqa qo'shadi → bot (uz: Koinot sari + en) → @veritascosmica YouTube (en; sinov davridan keyin)
+     Jadval: dushanba 22:30 — "Asteroid shu hafta", qolgani templates/bank/facts.json tartibida. Holat: ~/veritas_state/tpl_*.json
+     6 slot xatosiz → YouTube o'zi yoqiladi va eski Koinot→Veritas navbati (Zanjir veritas_youtube_enabled) o'chadi.
 ```
 
 ## Fayllar
@@ -22,6 +28,7 @@ Zanjir serveri cron'i (deploy/vps_publish.sh; GitHub cron soatlab kechikkani uch
 | `episodes/<seriya>/READY` | bo'sh fayl — ishlab chiqarishni boshlaydi |
 | `tools/narrate.py` · `render3d.py` · `assemble3d.py` · `series.py` · `publish.py` · `yt_auth.py` | ovoz · render · montaj · reja/navbat/tekshiruv · jadval bo'yicha nashr · YouTube token (bir marta) |
 | `engine/py/` | captions (ASS grafika), music (protsedurali musiqa + ducking), telegram, youtube |
+| `templates/planet/index.html` · `templates/asteroid/index.html` · `templates/bank/facts.json` · `tools/tpl.py` | shablon shortslar: dvigatel · asteroid · ssenariy banki (faqat oxiriga qo'shiladi) · reja/render/nashr |
 | `docs/STORY_BIBLE.md` · `docs/LESSONS.md` · `docs/topics.json` | ssenariy qoidalari · saboqlar · ishlatilgan mavzular |
 
 ## Lokal buyruqlar (VS Code terminali)
