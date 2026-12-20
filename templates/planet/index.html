@@ -1,0 +1,272 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Shablon: "Sayyora fakti" — 10 jism, TO'LIQ PROTSEDURALI (tekstura yo'q). Deterministik window.render(t), DUR=15.
+     ?data=<item.json>&lang=uz|en&mode=all|3d|ui   (3d — faqat sahna; ui — shaffof fonda faqat matn, ikki qatlam keyin ffmpeg'da qo'shiladi)
+     item.json: {body, seed, text:{uz:{...}, en:{...}}} — tools/tpl.py tayyorlaydi -->
+<script type="importmap">{"imports":{"three":"../../solar/assets/three.module.js","three/addons/":"../../solar/assets/jsm/"}}</script>
+<style>
+@font-face{font-family:Mont;src:url(../../solar/assets/fonts/montserrat-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:Mont;src:url(../../solar/assets/fonts/montserrat-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Mont;src:url(../../solar/assets/fonts/montserrat-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Anton;src:url(../../engine/fonts/Anton-Regular.ttf)}
+html,body{margin:0;background:#000;overflow:hidden;font-family:Mont,sans-serif;color:#fff}
+body.ui{background:transparent}
+#ui{position:fixed;inset:0;pointer-events:none;--u:calc(100vw/1080)}
+.brand{position:absolute;left:calc(60*var(--u));top:calc(70*var(--u));font:600 calc(30*var(--u))/1 Mont;letter-spacing:.32em;opacity:.85;text-shadow:0 0 12px #000}
+.brand i{display:block;font:300 calc(24*var(--u))/1.6 Mont;letter-spacing:.12em;font-style:normal;opacity:.7}
+.bar{position:absolute;left:calc(60*var(--u));top:calc(52*var(--u));height:calc(3*var(--u));background:#ffd35a;width:0}
+.blk{position:absolute;left:calc(60*var(--u));right:calc(130*var(--u));top:calc(290*var(--u));opacity:0}
+.kick{font:600 calc(30*var(--u))/1.25 Mont;letter-spacing:.22em;text-transform:uppercase;color:#9fd8ff;text-shadow:0 0 14px #000}
+.name{font:400 calc(170*var(--u))/1 Anton;text-transform:uppercase;letter-spacing:.015em;margin-top:calc(6*var(--u));text-shadow:0 0 calc(40*var(--u)) rgba(0,0,0,.7)}
+.sub{font:300 calc(44*var(--u))/1.3 Mont;margin-top:calc(14*var(--u));text-shadow:0 0 calc(24*var(--u)) #000,0 0 6px #000}
+.num{font:400 calc(170*var(--u))/1 Anton;letter-spacing:.01em;text-shadow:0 0 calc(40*var(--u)) rgba(0,0,0,.7)}
+.unit{font:600 calc(46*var(--u))/1.15 Mont;margin-top:calc(8*var(--u));text-shadow:0 0 16px #000}
+.mid{font:800 calc(70*var(--u))/1.1 Mont;text-transform:uppercase;text-shadow:0 0 calc(30*var(--u)) rgba(0,0,0,.8)}
+.y{color:#ffd35a}
+.chip{display:inline-block;margin-top:calc(26*var(--u));padding:calc(16*var(--u)) calc(28*var(--u));border:1px solid rgba(255,255,255,.55);border-radius:calc(40*var(--u));
+ font:600 calc(34*var(--u))/1.25 Mont;background:rgba(5,10,25,.45)}
+.cta{position:absolute;left:calc(60*var(--u));top:calc(610*var(--u));opacity:0}
+.cta b{display:inline-block;padding:calc(14*var(--u)) calc(34*var(--u));border:1px solid rgba(255,255,255,.7);border-radius:calc(40*var(--u));font:300 calc(34*var(--u))/1 Mont;letter-spacing:.06em;background:rgba(0,0,0,.35)}
+.src{position:absolute;left:calc(60*var(--u));top:calc(700*var(--u));font:300 calc(24*var(--u))/1.4 Mont;opacity:0;letter-spacing:.05em;text-shadow:0 0 8px #000}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.5) 100%)}
+</style></head><body><div id="vig"></div><div id="ui">
+ <div class="bar" id="bar"></div><div class="brand" id="brand"></div>
+ <div class="blk" id="b1"></div><div class="blk" id="b2"></div><div class="blk" id="b3"></div>
+ <div class="cta" id="cta"></div><div class="src" id="src"></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const Q=new URLSearchParams(location.search),MODE=Q.get('mode')||'all',LANG=Q.get('lang')||'uz';
+const D=await (await fetch(Q.get('data'))).json();
+const L=D.text[LANG];
+const $=id=>document.getElementById(id);
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const fmt=(n,dec)=>{const [i,f]=Math.abs(n).toFixed(dec).split('.');const s=L.raw?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,L.sep);return (n<0?'−':'')+s+(f?L.dec+f:'');};
+const DUR=15,SEG=[[0,4.9],[4.9,10.2],[10.2,15.2]];
+window.DUR=DUR;
+
+// ================= MATN (UI qatlami)
+if(MODE==='3d') $('ui').style.display='none';
+if(MODE==='ui'){document.body.classList.add('ui');document.documentElement.style.background='transparent';$('vig').style.display='none';}
+$('brand').innerHTML=`${L.brand}<i>${L.handle}</i>`;
+$('b1').innerHTML=`<div class="kick">${L.k1}</div><div class="name">${L.name}</div><div class="sub">${L.s1}</div>`;
+$('b2').innerHTML=`<div class="kick">${L.k2}</div><div class="num" id="n2">0</div><div class="unit">${L.u2}</div><div class="chip">${L.c2}</div>`;
+$('b3').innerHTML=`<div class="mid">${L.h3}</div><div class="chip">${L.c3}</div>`;
+$('cta').innerHTML=`<b>${L.cta}</b>`;$('src').innerHTML=L.src;
+const show=(id,t,a,b)=>{const k=sm(a,a+.45,t)*(1-sm(b-.4,b,t));const e=$(id);e.style.opacity=k;e.style.transform=`translateY(calc(${(1-sm(a,a+.5,t))*30}*var(--u)))`;};
+const ui=t=>{SEG.forEach(([a,b],i)=>show('b'+(i+1),t,a,b));
+ $('bar').style.width=`calc(${t/DUR*960}*var(--u))`;
+ $('n2').textContent=fmt(D.n2*sm(5.3,7.6,t),D.d2||0);
+ $('src').style.opacity=sm(11.2,11.8,t)*.75;$('cta').style.opacity=sm(11.6,12.2,t);};
+
+if(MODE==='ui'){window.render=ui;ui(0);await document.fonts.ready;window.ready=true;}
+else{
+// ================= 3D SAHNA
+const W=innerWidth,H=innerHeight;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setPixelRatio(1);
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;document.body.prepend(R.domElement);
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,W/H,.01,800);
+const SUN=new THREE.Vector3(1,.18,.35).normalize();
+let seed=7+(D.seed||0)*13;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+{let sd=3+(D.seed||0);const r=()=>(sd=(sd*16807)%2147483647)/2147483647;const n=4500,p=new Float32Array(n*3),c=new Float32Array(n*3);
+ for(let i=0;i<n;i++){const v=new THREE.Vector3(r()*2-1,r()*2-1,r()*2-1).normalize().multiplyScalar(400);p.set([v.x,v.y,v.z],i*3);const b=.35+r()*.65*r();c.set([b,b*.96,b*.9],i*3);}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));
+ S.add(new THREE.Points(g,new THREE.PointsMaterial({size:1.5,sizeAttenuation:false,vertexColors:true,depthWrite:false})));}
+
+const LIB=`
+vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 m289(vec4 x){return x-floor(x*(1./289.))*289.;}
+vec4 perm(vec4 x){return m289(((x*34.)+1.)*x);}vec4 tis(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);
+ vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);
+ vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;i=m289(i);
+ vec4 p=perm(perm(perm(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+ float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
+ vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+ vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+ vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+ vec4 nm=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=nm.x;p1*=nm.y;p2*=nm.z;p3*=nm.w;
+ vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
+ return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}
+float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*snoise(p);p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}return s;}
+float fbm3(vec3 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*snoise(p);p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}return s;}
+uniform float face,tref;
+float dlon(float a,float c){return mod(a-c+3.14159265,6.2831853)-3.14159265;}
+vec3 rotY(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);}
+vec3 hash3(vec3 p){p=vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6)));return fract(sin(p)*43758.5453);}
+float crat(vec3 p,float sc,float dens){p*=sc;vec3 i=floor(p),f=fract(p);float h=0.;
+ for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){vec3 g=vec3(x,y,z);vec3 r=hash3(i+g);
+  if(r.z<dens){vec3 c=g+.15+.7*r-f;float rad=.16+.34*r.x*r.y;float k=length(c)/rad;
+   if(k<1.7)h+=(-1.1*exp(-k*k*2.2)+.32*exp(-pow((k-1.05)/.22,2.)))*rad;}}
+ return h/sc;}
+float cell(vec3 p){vec3 i=floor(p),f=fract(p);float d=9.;
+ for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){vec3 g=vec3(x,y,z);d=min(d,length(g+hash3(i+g)-f));}return d;}
+float ringSat(float r){if(r<1.24||r>2.27)return 0.;
+ float d=r<1.53?.16+.07*sin(r*90.):r<1.95?.78+.16*sin(r*140.)+.08*sin(r*37.):r<2.03?.035:(r>2.2&&r<2.215)?0.:.5+.14*sin(r*110.);return clamp(d,0.,1.);}
+float ringUra(float r){float d=0.;d+=exp(-pow((r-1.64)/.004,2.))*.5;d+=exp(-pow((r-1.71)/.004,2.))*.5;d+=exp(-pow((r-1.79)/.005,2.))*.6;d+=exp(-pow((r-2.0)/.012,2.));return d;}`;
+
+// har jism: surf(p (aylantirilgan birlik vektor), h — balandlik (relyef), em — o'z nuri)
+const BODY={
+venus:{atm:[1,.78,.45,1.,2.6],soft:.18,rim:.35,limbA:.55,limbP:.35,spin:.55,rimC:'1.,.72,.38',glsl:`
+vec3 surf(vec3 p0,float t,out float h,out float em){h=0.;em=0.;float lat=asin(p0.y);
+ vec3 q=rotY(p0,t*.55*cos(lat)*cos(lat));
+ vec3 warp=vec3(fbm(q*2.2+t*.03),fbm(q*2.2+7.3),fbm(q*2.2-4.1));
+ float bands=sin(lat*9.+fbm(q*1.5+warp*1.2)*2.6);float lon=atan(q.z,q.x);
+ float Y=exp(-pow((abs(lat)-.35*(1.-smoothstep(.2,1.1,abs(lon+.4))))/.16,2.))*smoothstep(1.6,.2,abs(lon+.4));
+ float n=fbm(q*3.+warp*1.6);float fine=fbm3(q*14.+warp*3.);
+ vec3 c=mix(vec3(.98,.88,.66),vec3(.82,.62,.36),smoothstep(-.4,.7,bands*.5+n*.7));
+ c=mix(c,vec3(.58,.40,.22),clamp(Y*.55+smoothstep(.35,.9,n)*.25,0.,.7));c*=.92+.16*fine;
+ return mix(c,vec3(1.,.92,.7),smoothstep(.9,1.35,abs(lat))*.6);}`},
+mars:{atm:[1,.62,.42,.5,3.2],soft:.03,rim:.2,limbA:.8,limbP:.5,bump:.45,rimC:'1.,.55,.35',glsl:`
+vec3 surf(vec3 p0,float t,out float h,out float em){em=0.;vec3 q=rotY(p0,t*.05);float lat=asin(q.y),lon=atan(q.z,q.x);
+ vec3 w=vec3(fbm3(q*1.4+2.),fbm3(q*1.4+8.),0.);
+ float dk=smoothstep(-.08,.3,fbm(q*1.5+w*1.3+3.));
+ float hi=fbm(q*4.+w);
+ vec3 c=mix(vec3(.84,.47,.25),vec3(.40,.21,.13),dk*.9);c*=.82+.36*hi;
+ float can=exp(-pow((lat+.14+.03*sin(lon*9.)+.02*fbm3(q*12.))/.035,2.))*smoothstep(1.3,.4,abs(dlon(lon,face-.05*tref)));
+ h=crat(q,6.,.22)*.5+crat(q,16.,.3)*.25+hi*.012-can*.012;
+ c*=1.-can*.3;
+ float cap=smoothstep(1.16,1.23,abs(lat)+fbm3(q*7.)*.05);c=mix(c,vec3(.96,.95,.97),cap);h+=cap*.004;
+ return c;}`},
+jupiter:{atm:[.95,.85,.72,.55,3.],soft:.12,rim:.15,limbA:.5,limbP:.45,spin:1,rimC:'1.,.85,.7',glsl:`
+vec3 surf(vec3 p0,float t,out float h,out float em){h=0.;em=0.;float lat0=asin(p0.y);
+ float jet=sin(lat0*15.)*.5+cos(lat0*7.)*.3;vec3 q=rotY(p0,t*(.09+.05*jet));
+ float lat=asin(q.y),lon=atan(q.z,q.x);
+ vec3 w=vec3(fbm(q*vec3(3.,11.,3.)+t*.02),fbm(q*vec3(3.,11.,3.)+5.2),0.);
+ float y=lat+.03*fbm(q*vec3(4.,12.,4.)+w*2.)+.012*fbm3(q*vec3(14.,30.,14.)+w*3.);
+ float b=sin(y*23.)*.5+.5,b2=sin(y*9.+1.)*.5+.5;
+ vec3 c=mix(vec3(.95,.90,.80),vec3(.66,.44,.28),pow(b*.6+b2*.4,1.4));
+ c=mix(c,vec3(.56,.40,.30),smoothstep(.55,1.,b2)*smoothstep(.25,.05,abs(abs(lat)-.17))*.6);
+ c*=.93+.14*fbm3(q*vec3(10.,26.,10.)+w*2.5);
+ vec2 d=vec2(dlon(lon,face-(.09+.05*(sin(-5.7)*.5+cos(-2.66)*.3))*tref+.25)/.30,(lat+.38)/.12);float r=length(d);
+ float a=atan(d.y,d.x)+(1.-r)*3.2+t*.25;vec2 sw=vec2(cos(a),sin(a))*r;
+ float spot=smoothstep(1.,.75,r);float swn=fbm3(vec3(sw*2.5,1.7));
+ vec3 grs=mix(vec3(.80,.40,.24),vec3(.92,.62,.42),smoothstep(-.3,.5,swn));
+ c=mix(c,vec3(.97,.93,.86),smoothstep(1.25,1.05,r)*(1.-spot)*.6);c=mix(c,grs,spot);
+ return mix(c,vec3(.50,.47,.45),smoothstep(.95,1.4,abs(lat))*.7);}`},
+saturn:{atm:[.98,.88,.66,.5,3.],soft:.12,rim:.12,limbA:.55,limbP:.4,rings:'ringSat',ringCol:'.86,.76,.60',tilt:[.38,.47],f:1.75,spin:1,rimC:'1.,.9,.7',glsl:`
+vec3 surf(vec3 p0,float t,out float h,out float em){h=0.;em=0.;vec3 q=rotY(p0,t*.1);float lat=asin(q.y);
+ float y=lat+.018*fbm(q*vec3(3.,14.,3.)+t*.02);
+ float b=sin(y*30.)*.5+.5,b2=sin(y*8.+.5)*.5+.5;
+ vec3 c=mix(vec3(.95,.87,.68),vec3(.80,.68,.48),b*.4+b2*.4);c*=.95+.08*fbm3(q*vec3(8.,30.,8.));
+ vec2 xz=q.xz/max(.05,q.y);float hx=max(max(abs(xz.x),abs(dot(xz,vec2(.5,.866)))),abs(dot(xz,vec2(-.5,.866))));
+ float hexb=smoothstep(.05,.0,abs(hx-.36))*step(0.,q.y)*smoothstep(1.05,1.25,lat);
+ c=mix(c,vec3(.55,.58,.62),smoothstep(1.3,1.5,lat)*.6);c=mix(c,vec3(.62,.60,.56),hexb*.7);
+ return c;}`},
+uranus:{atm:[.6,.9,.95,.9,2.6],soft:.1,rim:.3,limbA:.45,limbP:.5,rings:'ringUra',ringCol:'.32,.34,.36',ringA:.35,tilt:[.2,1.71],f:1.15,rimC:'.7,.95,1.',glsl:`
+vec3 surf(vec3 p0,float t,out float h,out float em){h=0.;em=0.;vec3 q=rotY(p0,t*.08);float lat=asin(q.y);
+ vec3 c=vec3(.62,.85,.87)*(.97+.04*sin(lat*11.+fbm3(q*3.)*.6));
+ c=mix(c,vec3(.78,.93,.93),smoothstep(.8,1.3,lat)*.6);
+ c+=vec3(.12)*smoothstep(.6,.85,fbm3(q*vec3(3.,9.,3.)+2.))*exp(-pow((lat-.55)/.06,2.));
+ return c;}`},
+neptune:{atm:[.45,.65,1.,1.,2.6],soft:.1,rim:.35,limbA:.4,limbP:.5,spin:1,rimC:'.5,.7,1.',glsl:`
+vec3 surf(vec3 p0,float t,out float h,out float em){h=0.;em=0.;vec3 q=rotY(p0,t*.12);float lat=asin(q.y),lon=atan(q.z,q.x);
+ vec3 c=vec3(.20,.38,.82)*(.86+.2*sin(lat*8.+fbm(q*vec3(2.,7.,2.))*1.5));
+ c=mix(c,vec3(.15,.28,.68),smoothstep(.9,1.4,abs(lat))*.5);
+ vec2 d=vec2(dlon(lon,face-.12*tref+.2)/.34,(lat+.36)/.13);float r=length(d);
+ c=mix(c,vec3(.08,.15,.42),smoothstep(1.,.6,r));
+ float st=smoothstep(.45,.8,fbm(q*vec3(2.,16.,2.)+t*.03));
+ c+=vec3(.75,.82,.95)*st*(exp(-pow((lat+.5)/.05,2.))+exp(-pow((lat-.42)/.04,2.))*.8+smoothstep(1.4,1.,length(d-vec2(.2,-1.3)))*.8);
+ return c;}`},
+mercury:{atm:null,soft:.0,rim:0,limbA:.85,limbP:.4,bump:1.1,glsl:`
+vec3 surf(vec3 p0,float t,out float h,out float em){em=0.;vec3 q=rotY(p0,t*.03);
+ float n=fbm(q*3.);h=crat(q,5.,.55)+crat(q,12.,.6)*.6+crat(q,27.,.6)*.35+fbm3(q*20.)*.004;
+ vec3 c=vec3(.56,.53,.50)*(.8+.3*n);
+ float ray=smoothstep(.55,.9,fbm3(q*8.+4.))*.25;c+=vec3(ray);
+ return c;}`},
+moon:{atm:null,soft:.0,rim:0,limbA:.9,limbP:.3,bump:1.,glsl:`
+vec3 surf(vec3 p0,float t,out float h,out float em){em=0.;vec3 q=rotY(p0,t*.03);
+ float m=smoothstep(.0,.3,fbm(q*1.3+vec3(2.,.5,1.)));
+ h=(crat(q,6.,.55)+crat(q,14.,.6)*.6)*(1.-m*.7)+crat(q,30.,.5)*.3+fbm3(q*24.)*.003-m*.006;
+ vec3 c=mix(vec3(.70,.68,.64),vec3(.32,.32,.34),m)*(.88+.2*fbm3(q*9.));
+ return c;}`},
+pluto:{atm:[.6,.7,.9,.16,3.5],soft:.02,rim:.12,limbA:.8,limbP:.45,bump:.5,rimC:'.6,.7,1.',glsl:`
+vec3 surf(vec3 p0,float t,out float h,out float em){em=0.;vec3 q=rotY(p0,t*.06);float lat=asin(q.y),lon=atan(q.z,q.x);
+ float n=fbm(q*3.);vec3 c=vec3(.70,.57,.45)*(.85+.25*n);
+ float x=(dlon(lon,face-.06*tref)+.1*n)/.3,y=(lat-.12+.07*n)/.26;float hv=pow(x*x+y*y-1.,3.)-x*x*y*y*y;float heart=smoothstep(.05,-.05,hv);
+ float cth=smoothstep(.12,.0,abs(lat+.2)-.18+.08*n)*smoothstep(.35,.0,abs(dlon(lon,face-.06*tref-1.4))-.75);
+ c=mix(c,vec3(.33,.17,.11),cth*.9);c=mix(c,vec3(.88,.84,.78),heart);
+ h=crat(q,11.,.25)*(1.-heart)*.4+n*.01;return c;}`},
+sun:{atm:null,sun:true,f:1.05,glsl:`
+vec3 surf(vec3 p0,float t,out float h,out float em){h=0.;vec3 q=rotY(p0,t*.04);
+ float g=cell(q*75.+vec3(0.,t*.15,0.));float n=fbm(q*5.+t*.04);
+ vec3 c=vec3(1.,.2,.012)*(1.+.18*n)*(.86+.24*smoothstep(.05,.6,g));
+ float spn=snoise(q*3.2+1.3);float sp=smoothstep(.70,.76,spn)*smoothstep(.6,.15,abs(q.y));float pen=smoothstep(.64,.70,spn)*smoothstep(.6,.15,abs(q.y));
+ c*=1.-.35*pen-.55*sp;
+ em=1.;return c;}`}};
+const B=BODY[D.body];if(!B)throw new Error('body yo‘q: '+D.body);
+const F=B.f||1;
+const G=new THREE.Group();S.add(G);
+if(B.tilt){G.rotation.x=B.tilt[0];G.rotation.z=B.tilt[1];}
+const U={face:{value:0},tref:{value:0},t:{value:0},sunO:{value:new THREE.Vector3()},camO:{value:new THREE.Vector3()}};
+const DEF=`#define SOFT ${(B.soft||0).toFixed(3)}\n#define LIMBA ${(B.limbA||.6).toFixed(3)}\n#define LIMBP ${(B.limbP||.5).toFixed(3)}\n#define RIM ${(B.rim||0).toFixed(3)}\n#define RIMC vec3(${B.rimC||'1.,1.,1.'})\n`+
+ (B.bump?`#define BUMP ${B.bump.toFixed(3)}\n`:'')+(B.rings?`#define RINGF ${B.rings}\n`:'')+(B.sun?'#define SUNBODY\n':'');
+const planet=new THREE.Mesh(new THREE.SphereGeometry(1,256,192),new THREE.ShaderMaterial({uniforms:U,
+ vertexShader:`varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:DEF+`uniform float t;uniform vec3 sunO,camO;varying vec3 vP;${LIB}${B.glsl}
+ vec3 bumpN(vec3 N,vec3 pos,float h,float k){vec3 dx=dFdx(pos),dy=dFdy(pos);float hx=dFdx(h),hy=dFdy(h);
+  vec3 r1=cross(dy,N),r2=cross(N,dx);float det=dot(dx,r1);vec3 g=sign(det)*(hx*r1+hy*r2);return normalize(abs(det)*N-k*g);}
+ void main(){vec3 p=normalize(vP);float h,em;vec3 alb=surf(p,t,h,em);
+  vec3 V=normalize(camO-vP);float mu=max(dot(p,V),0.);
+ #ifdef SUNBODY
+  gl_FragColor=vec4(alb*mix(vec3(.55,.12,.02),vec3(1.,1.15,1.3),pow(mu,.55))*1.05,1.);return;
+ #endif
+  vec3 N=p;
+ #ifdef BUMP
+  N=bumpN(p,vP,h,BUMP*4.);
+ #endif
+  float l=dot(N,sunO);float lit=SOFT>0.?smoothstep(-SOFT,.55+SOFT,l):max(l,0.)*1.08;
+ #ifdef RINGF
+  if(sunO.y*p.y<0.){float s=-p.y/sunO.y;vec3 hp=p+sunO*s;lit*=1.-.82*RINGF(length(hp.xz));}
+ #endif
+  vec3 col=alb*lit*(LIMBA+(1.-LIMBA)*pow(mu,LIMBP))+alb*.012;
+  col+=RIMC*pow(1.-mu,3.)*smoothstep(-.3,.6,dot(p,sunO))*RIM;
+  gl_FragColor=vec4(col,1.);}`}));
+G.add(planet);
+if(B.atm){const a=B.atm;const atm=new THREE.Mesh(new THREE.SphereGeometry(B.sun?1.18:1.06,128,96),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.BackSide,blending:THREE.AdditiveBlending,
+ uniforms:{sun:{value:SUN},c:{value:new THREE.Vector3(a[0],a[1],a[2])},k:{value:a[3]},pw:{value:a[4]},full:{value:B.sun?1:0}},
+ vertexShader:`varying vec3 vNv,vN;void main(){vNv=normalize(normalMatrix*normal);vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform vec3 sun,c;uniform float k,pw,full;varying vec3 vNv,vN;void main(){float f=pow(clamp(.75-dot(vNv,vec3(0,0,1.)),0.,1.),pw);
+  float l=full>.5?1.:.12+.88*smoothstep(-.5,.5,dot(vN,sun));gl_FragColor=vec4(c*f*l*k*2.,f*l);}`}));G.add(atm);}
+if(B.rings){const rg=new THREE.RingGeometry(B.rings==='ringSat'?1.22:1.6,B.rings==='ringSat'?2.3:2.05,512,1);
+ const ring=new THREE.Mesh(rg,new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:U,
+  vertexShader:`varying vec3 vO;void main(){vO=vec3(position.x,0.,-position.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform float t;uniform vec3 sunO,camO;varying vec3 vO;${LIB}
+  void main(){float r=length(vO);float d=${B.rings}(r);float n=.85+.3*fract(sin(floor(r*900.)*12.9898)*43758.5);
+   float sh=1.;float t0=-dot(vO,sunO);if(t0>0.&&length(vO+sunO*t0)<1.)sh=.06;
+   float lit=.35+.65*abs(sunO.y)*3.;lit=min(lit,1.1);
+   vec3 col=vec3(${B.ringCol})*n*lit*sh;gl_FragColor=vec4(col,d*${(B.ringA||.92).toFixed(2)});}`}));
+ ring.rotation.x=-Math.PI/2;G.add(ring);}
+
+const gc=document.createElement('canvas');gc.width=gc.height=128;{const g=gc.getContext('2d');const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(.15,'rgba(255,230,180,.9)');gr.addColorStop(1,'rgba(255,190,120,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);}
+const glowTex=new THREE.CanvasTexture(gc);
+if(!B.sun){const fl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));fl.position.copy(SUN.clone().multiplyScalar(90));fl.scale.setScalar(16);S.add(fl);}
+else{const co=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xff7a20,transparent:true,opacity:.45,depthWrite:false,blending:THREE.AdditiveBlending}));co.scale.setScalar(3.4);S.add(co);}
+
+const comp=new EffectComposer(R);comp.addPass(new RenderPass(S,cam));
+comp.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),B.sun?.45:.4,B.sun?.6:.7,B.sun?.82:.86));comp.addPass(new OutputPass());
+
+// kamera: 3 kadr — umumiy → yaqin (terminator bo'ylab) → orqaga, sayyora pastki qismda (matn tepada)
+const sunAz=Math.atan2(SUN.x,SUN.z),PH=[1.0,1.25,1.45,.85][(D.seed||0)%4],DIR=(D.seed||0)%2?1:-1;
+const minv=new THREE.Matrix4(),tmp=new THREE.Vector3();
+window.render=t=>{
+ if(MODE==='all')ui(t);
+ U.t.value=2.+t*(B.spin?.55:.35)+(D.seed||0)*1.7;
+ const k1=sm(4.3,6.,t),k2=sm(9.6,11.4,t);
+ const d=lerp(lerp(5.3-t*.06,2.55-(t-5)*.05,k1),4.5+(t-10)*.07,k2)*F;
+ const ly=lerp(lerp(.72*F,1.12*Math.sqrt(F),k1),.66*F,k2);
+ const el=lerp(lerp(.16,.06,k1),.3,k2);
+ const az=sunAz-PH*DIR+DIR*(t*.035+k1*.25-k2*.15);
+ cam.position.set(Math.sin(az)*d*Math.cos(el),Math.sin(el)*d,Math.cos(az)*d*Math.cos(el));
+ cam.lookAt(0,ly,0);cam.updateMatrixWorld();
+ G.updateMatrixWorld();minv.copy(G.matrixWorld).invert();
+ U.sunO.value.copy(SUN).transformDirection(minv);U.camO.value.copy(cam.position).applyMatrix4(minv);
+ comp.render();};
+window.render(7.5);U.face.value=Math.atan2(U.camO.value.z,U.camO.value.x)+.35;U.tref.value=U.t.value;
+window.render(0);await document.fonts.ready;window.ready=true;
+}
+</script></body></html>

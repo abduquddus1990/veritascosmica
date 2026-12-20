@@ -16,9 +16,11 @@ REF = {"uz": [("avtobus", 12), ("9 qavatli uy", 30), ("Ozodlik haykali", 93), ("
        "en": [("a bus", 12), ("a 10-storey building", 30), ("the Statue of Liberty", 93), ("a football field", 105), ("the Eiffel Tower", 330)]}
 
 
-def fetch(days):
+def fetch(days, start=None):
+    """start — 'YYYY-MM-DD' (shu kundan boshlab days kun) yoki None (hozirdan)."""
+    dmax = (dt.date.fromisoformat(start) + dt.timedelta(days=days)).isoformat() if start else f"+{days}"
     r = requests.get("https://ssd-api.jpl.nasa.gov/cad.api", timeout=60, params={
-        "date-min": "now", "date-max": f"+{days}", "dist-max": "0.05", "sort": "dist", "fullname": "true", "diameter": "true"})
+        "date-min": start or "now", "date-max": dmax, "dist-max": "0.05", "sort": "dist", "fullname": "true", "diameter": "true"})
     r.raise_for_status()
     j = r.json()
     return [dict(zip(j["fields"], row)) for row in j.get("data", [])]

@@ -86,3 +86,11 @@ def set_thumbnail(tok, video_id, jpg):
         r = requests.post(f"{UPLOAD}/thumbnails/set", params={"videoId": video_id}, data=f, timeout=300,
                           headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"})
     return None if r.status_code == 200 else f"{r.status_code}: {r.text[:200]}"
+
+
+def comment(tok, video_id, text):
+    """Kanal nomidan izoh (API izohni qadab qo'ya olmaydi — qadash qo'lda)."""
+    r = requests.post(f"{API}/commentThreads", params={"part": "snippet"}, timeout=60,
+                      headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+                      data=json.dumps({"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": text}}}}))
+    return None if r.status_code < 300 else f"{r.status_code}: {r.text[:200]}"

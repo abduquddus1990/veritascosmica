@@ -1,0 +1,52 @@
+name: Template shorts (planet facts + weekly asteroid → Release tpl)
+# AI'siz shablon videolar: tools/tpl.py jadvali bo'yicha keyingi 2 kunlik slotlardan Release 'tpl' da yo'qlarini render qiladi.
+# Nashrni Zanjir serveri cron'i qiladi (05:00 / 22:30 Toshkent: deploy/vps_tpl.sh). Cron kechiksa ham zarar yo'q — oldindan tayyorlanadi.
+on:
+  schedule: [{ cron: "17 */6 * * *" }]
+  workflow_dispatch:
+    inputs:
+      ahead: { description: "Necha kun oldinga", default: "2" }
+      only: { description: "Faqat shu id (ixtiyoriy, mavjud bo'lsa ham qayta render)", default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: templates
+  cancel-in-progress: false
+env:
+  PYTHONUNBUFFERED: "1"
+  GH_TOKEN: ${{ github.token }}
+  GITHUB_TOKEN: ${{ github.token }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install requests
+      - run: gh release view tpl -R ${{ github.repository }} >/dev/null 2>&1 || gh release create tpl -R ${{ github.repository }} --title "Shablon videolar (tpl)" --notes "tools/tpl.py render qilgan ovozsiz videolar. Musiqani nashr paytida server qo'shadi."
+      - id: p
+        run: |
+          if [ -n "${{ inputs.only }}" ]; then M='{"id":["${{ inputs.only }}"]}'; else M=$(python tools/tpl.py todo --ahead "${{ inputs.ahead || '2' }}" --max 6); fi
+          echo "matrix=$M" >> $GITHUB_OUTPUT; echo "$M"
+  render:
+    needs: plan
+    if: ${{ !contains(needs.plan.outputs.matrix, '"none"') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install requests playwright && python -m playwright install --with-deps chromium
+      - name: Render ${{ matrix.id }} (uz + en)
+        run: python tools/tpl.py render ${{ matrix.id }} --out build/tpl
+      - name: Upload to Release tpl (json oxirida — "tayyor" belgisi)
+        run: |
+          gh release upload tpl --clobber -R ${{ github.repository }} build/tpl/${{ matrix.id }}_uz.mp4 build/tpl/${{ matrix.id }}_en.mp4
+          gh release upload tpl --clobber -R ${{ github.repository }} build/tpl/${{ matrix.id }}.json
