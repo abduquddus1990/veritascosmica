@@ -16,7 +16,7 @@ GitHub Actions: templates.yml  (har 6 soatda; AI'siz shablon shortslar)
 Zanjir serveri cron'i (deploy/vps_tpl.sh)  (Toshkent: har kuni 05:00 va 22:30; zaxira 05:20/22:50)
   └─ tools/tpl.py publish: CC0 musiqa qo'shadi → bot (uz: Koinot sari + en) → @veritascosmica YouTube (en; sinov davridan keyin)
      Jadval: dushanba 22:30 — "Asteroid shu hafta", qolgani templates/bank/facts.json tartibida. Holat: ~/veritas_state/tpl_*.json
-     6 slot xatosiz → YouTube o'zi yoqiladi va eski Koinot→Veritas navbati (Zanjir veritas_youtube_enabled) o'chadi.
+     6 slot xatosiz → YouTube o'zi yoqiladi. Eski Koinot→Veritas navbati butunlay o'chiq (vps_tpl.sh har safar veritas_youtube_enabled=false qo'yadi).
 ```
 
 ## Fayllar

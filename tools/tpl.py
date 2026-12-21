@@ -10,8 +10,8 @@
 Jadval: har kuni 05:00 va 22:30 (Toshkent). Dushanba 22:30 — "Asteroid shu hafta" (JPL CNEOS), qolgan slotlar —
 templates/bank/facts.json dan tartib bilan (bankka faqat OXIRIGA qo'shiladi — tartib o'zgarsa jadval siljiydi).
 Ikki til: uz → Koinot sari (botga, Instagram uchun qo'lda), en → @veritascosmica YouTube.
-YouTube avval o'chiq: bot 6 slot ketma-ket xatosiz olgach o'zi yoqiladi va eski Koinot→Veritas navbati
-(Zanjir bot_controls.veritas_youtube_enabled) o'chiriladi.
+YouTube avval o'chiq: bot 6 slot ketma-ket xatosiz olgach o'zi yoqiladi.
+Eski Koinot→Veritas qayta joylash navbati butunlay o'chiq: deploy/vps_tpl.sh har safar shuni majburlaydi.
 """
 import argparse, datetime as dt, hashlib, json, os, re, subprocess, sys, threading, time
 from pathlib import Path
@@ -281,13 +281,6 @@ def jsave(p, obj):
     tmp.replace(p)
 
 
-def disable_old_veritas():
-    p = Path(os.path.expanduser("~/Zanjir-loyiha/data/bot_controls.json"))
-    c = jload(p, {})
-    c["veritas_youtube_enabled"] = False
-    jsave(p, c)
-
-
 def cmd_publish(a):
     import requests
     import telegram as tg
@@ -340,10 +333,8 @@ def cmd_publish(a):
         cfg["streak"] = cfg.get("streak", 0) + 1 if not yt_err else 0
         if not cfg.get("youtube") and cfg["streak"] >= PROMOTE_AFTER and not cfg.get("no_auto"):
             cfg["youtube"] = True
-            disable_old_veritas()
             tg.message(f"✅ Shablon videolar {PROMOTE_AFTER} slot ketma-ket xatosiz keldi.\n"
-                       "Endi inglizcha versiyalar @veritascosmica YouTube'ga ham yuklanadi (05:00 / 22:30),\n"
-                       "eski Koinot→Veritas qayta joylash navbati o'chirildi (veritas_youtube_enabled=false).")
+                       "Endi inglizcha versiyalar @veritascosmica YouTube'ga ham yuklanadi (05:00 / 22:30).")
         for name in list(files) + [final["uz"].name, final["en"].name]:
             (cache / name).unlink(missing_ok=True)
     except Exception as ex:
