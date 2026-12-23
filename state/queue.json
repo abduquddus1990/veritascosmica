@@ -84,5 +84,50 @@
   "tag": "ep-2026-12-21-voyager1",
   "title": "Voyager 1 Talks to Us With a Fridge Bulb",
   "sent": false
+ },
+ {
+  "stem": "2026-12-24-saturn-rings__long",
+  "series": "2026-12-24-saturn-rings",
+  "format": "long",
+  "send_on": "2026-12-24",
+  "tag": "ep-2026-12-24-saturn-rings",
+  "title": "Saturn's Rings Are Raining Away — And We Arrived Just in Time",
+  "sent": false
+ },
+ {
+  "stem": "2026-12-24-saturn-rings__s1",
+  "series": "2026-12-24-saturn-rings",
+  "format": "short",
+  "send_on": "2026-12-24",
+  "tag": "ep-2026-12-24-saturn-rings",
+  "title": "Saturn's Rings Are Only About 10 Metres Thick",
+  "sent": false
+ },
+ {
+  "stem": "2026-12-24-saturn-rings__s2",
+  "series": "2026-12-24-saturn-rings",
+  "format": "short",
+  "send_on": "2026-12-24",
+  "tag": "ep-2026-12-24-saturn-rings",
+  "title": "Saturn's Rings Are Raining Into Saturn",
+  "sent": false
+ },
+ {
+  "stem": "2026-12-24-saturn-rings__s3",
+  "series": "2026-12-24-saturn-rings",
+  "format": "short",
+  "send_on": "2026-12-24",
+  "tag": "ep-2026-12-24-saturn-rings",
+  "title": "Dinosaurs May Have Seen Saturn Without Rings",
+  "sent": false
+ },
+ {
+  "stem": "2026-12-24-saturn-rings__s4",
+  "series": "2026-12-24-saturn-rings",
+  "format": "short",
+  "send_on": "2026-12-24",
+  "tag": "ep-2026-12-24-saturn-rings",
+  "title": "Cassini Flew Between Saturn and Its Rings 22 Times",
+  "sent": false
  }
 ]
