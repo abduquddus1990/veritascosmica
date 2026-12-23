@@ -1,0 +1,87 @@
+{
+ "series": "2026-12-24-saturn-rings",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "part": "s2",
+ "format": "short",
+ "hook_text": "1 POOL EVERY 30 MIN",
+ "mood": "tension",
+ "rate": "+6%",
+ "pause": 0.32,
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "ring_rain",
+   "text": "Saturn's rings are raining into Saturn.",
+   "label": "Illustration"
+  },
+  {
+   "id": "m1",
+   "scene": "ring_rain",
+   "text": "Ice grains get charged by sunlight, and the planet's magnetic field pulls them down into the atmosphere."
+  },
+  {
+   "id": "m2",
+   "scene": "ring_rain",
+   "text": "The flow is about one Olympic swimming pool of water every half hour.",
+   "callouts": [
+    {
+     "text": "30 minutes",
+     "word": "Olympic",
+     "sub": "per Olympic pool",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "scene": "ring_fade",
+   "text": "Cassini found even more falling into the equator. The rings may have less than 100 million years left.",
+   "callouts": [
+    {
+     "text": "< 100 million yrs",
+     "word": "100",
+     "sub": "left for the rings",
+     "dur": 2.4
+    }
+   ],
+   "label": "Simulation"
+  },
+  {
+   "id": "end",
+   "scene": "sat_hero",
+   "text": "So the rings you can see tonight are already raining away."
+  }
+ ],
+ "meta": {
+  "titles": [
+   "Saturn's Rings Are Raining Into Saturn",
+   "Saturn Is Losing Its Rings Right Now",
+   "Ring Rain: Saturn Is Eating Its Own Rings"
+  ],
+  "tags": [
+   "ring rain",
+   "saturn rings disappearing",
+   "cassini",
+   "saturn",
+   "space",
+   "shorts"
+  ],
+  "description": "Ring rain: icy ring particles fall into Saturn along its magnetic field, about an Olympic pool of water every 30 minutes. 3D visualizations are illustrations, not to scale.",
+  "sources": [
+   "https://science.nasa.gov/saturn/facts",
+   "https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate",
+   "https://svs.gsfc.nasa.gov/12672/",
+   "https://science.nasa.gov/missions/cassini/nasas-cassini-data-show-saturns-rings-relatively-new/",
+   "https://news.berkeley.edu/2019/01/17/saturn-hasnt-always-had-rings",
+   "https://www.jpl.nasa.gov/news/nasa-spacecraft-dives-between-saturn-and-its-rings/",
+   "https://science.nasa.gov/resource/cassini-by-the-numbers-the-grand-finale/",
+   "https://www.pbs.org/newshour/world/study-suggests-saturns-rings-could-be-4-5-billion-years-old-just-like-the-planet",
+   "https://www.ipgp.fr/en/news-and-agenda/news/a-new-perspective-on-the-age-of-saturns-rings",
+   "https://www.space.com/stargazing/saturns-iconic-rings-will-disappear-this-weekend-heres-why",
+   "https://earthsky.org/space/saturns-rings-are-disappearing-march-2025/",
+   "https://coolcosmos.ipac.caltech.edu/ask/108-How-large-are-Saturn-s-rings"
+  ],
+  "pinned_comment": "Saturn without rings: would it still be your favourite planet?"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "series": "2026-12-24-saturn-rings",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "part": "s1",
+ "format": "short",
+ "hook_text": "270,000 KM WIDE",
+ "mood": "wonder",
+ "rate": "+6%",
+ "pause": 0.32,
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "ring_edge",
+   "text": "Saturn's rings are about ten metres thick."
+  },
+  {
+   "id": "m1",
+   "scene": "sat_hero",
+   "text": "Edge to edge, the main rings stretch about 270,000 kilometres, most of the way to our Moon.",
+   "callouts": [
+    {
+     "text": "270,000 km",
+     "word": "270,000",
+     "sub": "edge to edge",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "scene": "ring_edge",
+   "text": "But in most places they're only as thick as a three-storey building.",
+   "callouts": [
+    {
+     "text": "~10 m",
+     "word": "building",
+     "sub": "typical thickness",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "scene": "ring_edge",
+   "text": "Shrink them to a football field, and they'd be over twenty times thinner than paper.",
+   "label": "Not to scale"
+  },
+  {
+   "id": "end",
+   "scene": "ring_edge",
+   "text": "That's why, in March 2025, they almost vanished when Earth saw them edge-on. Ten metres thick, and wider than worlds."
+  }
+ ],
+ "meta": {
+  "titles": [
+   "Saturn's Rings Are Only About 10 Metres Thick",
+   "Saturn's Rings Are Thinner Than Paper (Scaled)",
+   "270,000 km Wide, 10 m Thick: Saturn's Rings"
+  ],
+  "tags": [
+   "saturn rings",
+   "ring thickness",
+   "edge-on",
+   "saturn",
+   "space",
+   "shorts"
+  ],
+  "description": "Saturn's main rings are about 270,000 km across but typically only about 10 metres thick. 3D visualizations are illustrations, not to scale.",
+  "sources": [
+   "https://science.nasa.gov/saturn/facts",
+   "https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate",
+   "https://svs.gsfc.nasa.gov/12672/",
+   "https://science.nasa.gov/missions/cassini/nasas-cassini-data-show-saturns-rings-relatively-new/",
+   "https://news.berkeley.edu/2019/01/17/saturn-hasnt-always-had-rings",
+   "https://www.jpl.nasa.gov/news/nasa-spacecraft-dives-between-saturn-and-its-rings/",
+   "https://science.nasa.gov/resource/cassini-by-the-numbers-the-grand-finale/",
+   "https://www.pbs.org/newshour/world/study-suggests-saturns-rings-could-be-4-5-billion-years-old-just-like-the-planet",
+   "https://www.ipgp.fr/en/news-and-agenda/news/a-new-perspective-on-the-age-of-saturns-rings",
+   "https://www.space.com/stargazing/saturns-iconic-rings-will-disappear-this-weekend-heres-why",
+   "https://earthsky.org/space/saturns-rings-are-disappearing-march-2025/",
+   "https://coolcosmos.ipac.caltech.edu/ask/108-How-large-are-Saturn-s-rings"
+  ],
+  "pinned_comment": "Would you rather fly over Saturn's rings or through them?"
+ }
+}

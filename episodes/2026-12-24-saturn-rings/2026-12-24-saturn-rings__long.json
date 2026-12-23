@@ -1,0 +1,383 @@
+{
+ "series": "2026-12-24-saturn-rings",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "part": "long",
+ "format": "long",
+ "hook_text": "They're raining away",
+ "mood": "awe",
+ "rate": "+2%",
+ "pause": 0.45,
+ "sections": [
+  {
+   "id": "c0a",
+   "scene": "ring_skim",
+   "text": "Saturn's rings are falling into Saturn. Right now, as you watch.",
+   "label": "Illustration"
+  },
+  {
+   "id": "c0b",
+   "scene": "ring_rain",
+   "text": "Every half hour, enough ice to fill an Olympic swimming pool rains out of them.",
+   "callouts": [
+    {
+     "text": "1 Olympic pool",
+     "word": "Olympic",
+     "sub": "of water, every 30 minutes",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration"
+  },
+  {
+   "id": "c0c",
+   "scene": "ring_fade",
+   "text": "And one day, the most famous rings in the Solar System will be gone.",
+   "label": "Simulation"
+  },
+  {
+   "id": "c0d",
+   "scene": "sat_hero",
+   "text": "By the end, you'll know why we may be living in the brief moment when Saturn wears a crown, and how a spacecraft gave its life to show us.",
+   "pause": 1.2
+  },
+  {
+   "id": "c1a",
+   "scene": "sat_hero",
+   "text": "From edge to edge, Saturn's main rings stretch about 270,000 kilometres.",
+   "callouts": [
+    {
+     "text": "270,000 km",
+     "word": "270,000",
+     "sub": "edge to edge",
+     "dur": 2.4
+    }
+   ],
+   "chapter": "Thinner than paper"
+  },
+  {
+   "id": "c1b",
+   "scene": "sat_hero",
+   "text": "That's around seventy percent of the way from Earth to the Moon.",
+   "callouts": [
+    {
+     "text": "~70%",
+     "word": "seventy",
+     "sub": "of the Earth–Moon distance",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c1c",
+   "scene": "ring_edge",
+   "text": "Now turn sideways. In most places, the main rings are only about ten metres thick.",
+   "callouts": [
+    {
+     "text": "~10 m",
+     "word": "ten",
+     "sub": "typical thickness",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c1d",
+   "scene": "ring_edge",
+   "text": "Shrink them to the length of a football field, and they would be over twenty times thinner than a sheet of paper.",
+   "label": "Not to scale"
+  },
+  {
+   "id": "c1e",
+   "scene": "ring_edge",
+   "text": "That's why, every thirteen to fifteen years, they almost vanish from Earth's view. It last happened in March 2025, when we saw them perfectly edge-on.",
+   "callouts": [
+    {
+     "text": "March 2025",
+     "word": "2025",
+     "sub": "rings edge-on from Earth",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c1f",
+   "scene": "sat_hero",
+   "text": "But thin is not the strange part. What they're made of is.",
+   "pause": 0.8
+  },
+  {
+   "id": "c2a",
+   "scene": "ring_skim",
+   "text": "Fly inside, and the rings stop looking solid.",
+   "chapter": "Billions of ice chunks",
+   "label": "Illustration"
+  },
+  {
+   "id": "c2b",
+   "scene": "ring_skim",
+   "text": "They are billions of separate pieces, mostly water ice, all orbiting Saturn together."
+  },
+  {
+   "id": "c2c",
+   "scene": "ring_skim",
+   "text": "Some are grains of dust. Others are chunks as big as a house.",
+   "callouts": [
+    {
+     "text": "dust → house",
+     "word": "house",
+     "sub": "particle sizes",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c2d",
+   "scene": "sat_hero",
+   "text": "And they are bright. Strangely bright."
+  },
+  {
+   "id": "c2e",
+   "scene": "sat_hero",
+   "text": "Space is full of dark dust that should slowly dirty any ice it touches. Yet Saturn's rings look almost freshly made."
+  },
+  {
+   "id": "c2f",
+   "scene": "ring_form",
+   "text": "That clean look raised a question nobody expected. What if the rings are new?",
+   "label": "Simulation",
+   "pause": 0.8
+  },
+  {
+   "id": "c3a",
+   "scene": "cassini_dive",
+   "text": "In 2017, NASA's Cassini spacecraft flew between Saturn and its rings, and weighed them using its own motion.",
+   "chapter": "Younger than the dinosaurs?",
+   "label": "Illustration"
+  },
+  {
+   "id": "c3b",
+   "scene": "ring_form",
+   "text": "The rings turned out to be surprisingly light. Together with how clean they look, that points to an age of just 10 to 100 million years.",
+   "callouts": [
+    {
+     "text": "10–100 million yrs",
+     "word": "100",
+     "sub": "estimated ring age (2019)",
+     "dur": 2.4
+    }
+   ],
+   "label": "Simulation"
+  },
+  {
+   "id": "c3c",
+   "scene": "ring_form",
+   "text": "Saturn itself is about 4.5 billion years old.",
+   "callouts": [
+    {
+     "text": "4.5 billion yrs",
+     "word": "4.5",
+     "sub": "age of Saturn",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c3d",
+   "scene": "ring_form",
+   "text": "If that's right, the first dinosaurs lived under a Saturn with no rings at all."
+  },
+  {
+   "id": "c3e",
+   "scene": "sat_hero",
+   "text": "But this is still debated. In 2024, a team led by Ryuki Hyodo argued that tiny meteoroid impacts may vaporise instead of darkening the ice. Old rings could simply look young."
+  },
+  {
+   "id": "c3f",
+   "scene": "sat_hero",
+   "text": "Either way, one thing is not in doubt. The rings are losing mass, and fast.",
+   "pause": 1.0
+  },
+  {
+   "id": "c4a",
+   "scene": "ring_rain",
+   "text": "In the early 1980s, the Voyager probes spotted strange dark bands on Saturn that nobody could explain.",
+   "chapter": "Ring rain"
+  },
+  {
+   "id": "c4b",
+   "scene": "ring_rain",
+   "text": "The answer was ring rain. Tiny ice grains pick up an electric charge from sunlight and meteoroid hits."
+  },
+  {
+   "id": "c4c",
+   "scene": "ring_rain",
+   "text": "Then Saturn's magnetic field grabs them, and pulls them down along invisible lines, far from the equator.",
+   "label": "Illustration"
+  },
+  {
+   "id": "c4d",
+   "scene": "cloud_dive",
+   "text": "There, they fall into the upper atmosphere, and the water disappears into the planet.",
+   "label": "Illustration"
+  },
+  {
+   "id": "c4e",
+   "scene": "ring_rain",
+   "text": "Seen from the Keck telescope in Hawaii, the flow is enough to fill an Olympic swimming pool every half hour.",
+   "callouts": [
+    {
+     "text": "30 minutes",
+     "word": "half",
+     "sub": "per Olympic pool of water",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c4f",
+   "scene": "ring_fade",
+   "text": "At that rate alone, the rings would be gone in about 300 million years.",
+   "callouts": [
+    {
+     "text": "300 million yrs",
+     "word": "300",
+     "sub": "from ring rain alone",
+     "dur": 2.4
+    }
+   ],
+   "label": "Simulation"
+  },
+  {
+   "id": "c5a",
+   "scene": "cassini_dive",
+   "text": "Then Cassini went where nothing had gone before.",
+   "chapter": "Cassini's last dives",
+   "label": "Illustration"
+  },
+  {
+   "id": "c5b",
+   "scene": "cassini_dive",
+   "text": "Starting April 26th, 2017, it made 22 dives through the gap between Saturn and its rings.",
+   "callouts": [
+    {
+     "text": "22 dives",
+     "word": "22",
+     "sub": "April–September 2017",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c5c",
+   "scene": "cassini_dive",
+   "text": "That gap is only about 2,000 kilometres wide, and Cassini crossed it at roughly 124,000 kilometres per hour.",
+   "callouts": [
+    {
+     "text": "124,000 km/h",
+     "word": "124,000",
+     "sub": "speed through the gap",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "c5d",
+   "scene": "cassini_dive",
+   "text": "Inside, it found even more ring material falling straight into Saturn's equator."
+  },
+  {
+   "id": "c5e",
+   "scene": "ring_fade",
+   "text": "Add that to the ring rain, and the rings may have less than 100 million years left.",
+   "callouts": [
+    {
+     "text": "< 100 million yrs",
+     "word": "less",
+     "sub": "left for the rings",
+     "dur": 2.4
+    }
+   ],
+   "label": "Simulation"
+  },
+  {
+   "id": "c5f",
+   "scene": "sat_hero",
+   "text": "On September 15th, 2017, Cassini plunged into Saturn on purpose, so it could never crash into a moon that might hold life.",
+   "pause": 1.0
+  },
+  {
+   "id": "c6a",
+   "scene": "ring_fade",
+   "text": "So picture Saturn's long story. For most of it, it may have been a plain, ringless ball of gas.",
+   "chapter": "We arrived just in time",
+   "label": "Simulation"
+  },
+  {
+   "id": "c6b",
+   "scene": "ring_form",
+   "text": "Then, perhaps recently, the rings appeared. And they're already draining away.",
+   "label": "Simulation"
+  },
+  {
+   "id": "c6c",
+   "scene": "sat_hero",
+   "text": "Humans showed up during the window when Saturn wears its crown, and we built a machine to fly through it."
+  },
+  {
+   "id": "c6d",
+   "scene": "ring_skim",
+   "text": "Every chunk of ice out there is slowly falling home.",
+   "label": "Illustration"
+  },
+  {
+   "id": "c6e",
+   "scene": "sat_hero",
+   "text": "So enjoy the rings while they last.",
+   "pause": 1.2
+  },
+  {
+   "id": "c6f",
+   "scene": "ring_edge",
+   "text": "Next time: a moon that orbits backwards, and is slowly spiralling toward Neptune."
+  }
+ ],
+ "meta": {
+  "titles": [
+   "Saturn's Rings Are Raining Away — And We Arrived Just in Time",
+   "Saturn's Rings Are Disappearing. Here's the Evidence",
+   "Saturn Wasn't Always Ringed — and Won't Be Forever"
+  ],
+  "cover_text": "THEY'RE VANISHING",
+  "description": "Saturn's rings are falling into Saturn: ring rain drains about an Olympic pool of water every half hour. Measurements from NASA's Cassini mission suggest the rings may be young, and may not last. We fly through the rings, turn edge-on, follow the ring rain, and ride along on Cassini's 22 final dives. 3D visualizations are illustrations, not to scale. The young-rings idea is still debated: a 2024 study argues the rings could be as old as Saturn.",
+  "tags": [
+   "saturn",
+   "saturn rings",
+   "ring rain",
+   "cassini",
+   "cassini grand finale",
+   "saturn rings disappearing",
+   "rings age",
+   "solar system",
+   "nasa",
+   "space",
+   "astronomy",
+   "planets"
+  ],
+  "pinned_comment": "If Saturn's rings really are only 10–100 million years old, what do you think made them: a shattered moon, or a comet that got too close?",
+  "sources": [
+   "https://science.nasa.gov/saturn/facts",
+   "https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate",
+   "https://svs.gsfc.nasa.gov/12672/",
+   "https://science.nasa.gov/missions/cassini/nasas-cassini-data-show-saturns-rings-relatively-new/",
+   "https://news.berkeley.edu/2019/01/17/saturn-hasnt-always-had-rings",
+   "https://www.jpl.nasa.gov/news/nasa-spacecraft-dives-between-saturn-and-its-rings/",
+   "https://science.nasa.gov/resource/cassini-by-the-numbers-the-grand-finale/",
+   "https://www.pbs.org/newshour/world/study-suggests-saturns-rings-could-be-4-5-billion-years-old-just-like-the-planet",
+   "https://www.ipgp.fr/en/news-and-agenda/news/a-new-perspective-on-the-age-of-saturns-rings",
+   "https://www.space.com/stargazing/saturns-iconic-rings-will-disappear-this-weekend-heres-why",
+   "https://earthsky.org/space/saturns-rings-are-disappearing-march-2025/",
+   "https://coolcosmos.ipac.caltech.edu/ask/108-How-large-are-Saturn-s-rings"
+  ]
+ }
+}

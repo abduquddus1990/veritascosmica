@@ -1,0 +1,86 @@
+{
+ "series": "2026-12-24-saturn-rings",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "part": "s4",
+ "format": "short",
+ "hook_text": "22 DIVES · 124,000 KM/H",
+ "mood": "tension",
+ "rate": "+6%",
+ "pause": 0.32,
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "cassini_dive",
+   "text": "A spacecraft flew between Saturn and its rings.",
+   "label": "Illustration"
+  },
+  {
+   "id": "m1",
+   "scene": "cassini_dive",
+   "text": "In 2017, Cassini threaded a gap only about 2,000 kilometres wide, 22 times.",
+   "callouts": [
+    {
+     "text": "22 dives",
+     "word": "22",
+     "sub": "April–September 2017",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "scene": "cassini_dive",
+   "text": "It crossed at roughly 124,000 kilometres per hour, and used its own motion to weigh the rings.",
+   "callouts": [
+    {
+     "text": "124,000 km/h",
+     "word": "124,000",
+     "sub": "through the gap",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "scene": "ring_rain",
+   "text": "It also caught ring material falling straight into Saturn."
+  },
+  {
+   "id": "end",
+   "scene": "sat_hero",
+   "text": "Then, on September 15th, 2017, it dived into Saturn on purpose, to protect moons that might hold life."
+  }
+ ],
+ "meta": {
+  "titles": [
+   "Cassini Flew Between Saturn and Its Rings 22 Times",
+   "NASA's Cassini Dived Through Saturn's Ring Gap",
+   "The Spacecraft That Dived Into Saturn on Purpose"
+  ],
+  "tags": [
+   "cassini grand finale",
+   "cassini",
+   "nasa",
+   "saturn",
+   "space",
+   "shorts"
+  ],
+  "description": "Cassini's Grand Finale: 22 dives between Saturn and its rings in 2017, then a final plunge on September 15, 2017. 3D visualizations are illustrations, not to scale.",
+  "sources": [
+   "https://science.nasa.gov/saturn/facts",
+   "https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate",
+   "https://svs.gsfc.nasa.gov/12672/",
+   "https://science.nasa.gov/missions/cassini/nasas-cassini-data-show-saturns-rings-relatively-new/",
+   "https://news.berkeley.edu/2019/01/17/saturn-hasnt-always-had-rings",
+   "https://www.jpl.nasa.gov/news/nasa-spacecraft-dives-between-saturn-and-its-rings/",
+   "https://science.nasa.gov/resource/cassini-by-the-numbers-the-grand-finale/",
+   "https://www.pbs.org/newshour/world/study-suggests-saturns-rings-could-be-4-5-billion-years-old-just-like-the-planet",
+   "https://www.ipgp.fr/en/news-and-agenda/news/a-new-perspective-on-the-age-of-saturns-rings",
+   "https://www.space.com/stargazing/saturns-iconic-rings-will-disappear-this-weekend-heres-why",
+   "https://earthsky.org/space/saturns-rings-are-disappearing-march-2025/",
+   "https://coolcosmos.ipac.caltech.edu/ask/108-How-large-are-Saturn-s-rings"
+  ],
+  "pinned_comment": "Was crashing Cassini into Saturn the right call, or should it have kept flying?"
+ }
+}

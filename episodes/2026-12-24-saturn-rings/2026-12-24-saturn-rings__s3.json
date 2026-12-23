@@ -1,0 +1,90 @@
+{
+ "series": "2026-12-24-saturn-rings",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "part": "s3",
+ "format": "short",
+ "hook_text": "RINGS: 10–100 MYR OLD?",
+ "mood": "wonder",
+ "rate": "+6%",
+ "pause": 0.32,
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "ring_form",
+   "text": "Dinosaurs may have seen Saturn without rings.",
+   "label": "Simulation"
+  },
+  {
+   "id": "m1",
+   "scene": "cassini_dive",
+   "text": "In 2017, NASA's Cassini flew inside the rings and measured their mass.",
+   "label": "Illustration"
+  },
+  {
+   "id": "m2",
+   "scene": "ring_form",
+   "text": "They were light and clean, pointing to an age of just 10 to 100 million years.",
+   "callouts": [
+    {
+     "text": "10–100 million yrs",
+     "word": "100",
+     "sub": "estimated ring age",
+     "dur": 2.4
+    }
+   ],
+   "label": "Simulation"
+  },
+  {
+   "id": "m3",
+   "scene": "ring_form",
+   "text": "Dinosaurs appeared about 230 million years ago. If the rings are that young, the first dinosaurs lived under a bare Saturn.",
+   "callouts": [
+    {
+     "text": "230 million yrs",
+     "word": "230",
+     "sub": "first dinosaurs",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "scene": "sat_hero",
+   "text": "But a 2024 study argues old rings could just look young. So, did the dinosaurs' sky have a ringed Saturn?"
+  }
+ ],
+ "meta": {
+  "titles": [
+   "Dinosaurs May Have Seen Saturn Without Rings",
+   "Saturn's Rings May Be Younger Than Dinosaurs",
+   "Are Saturn's Rings Younger Than T. Rex?"
+  ],
+  "tags": [
+   "saturn rings age",
+   "dinosaurs",
+   "cassini",
+   "saturn",
+   "space",
+   "shorts"
+  ],
+  "description": "Cassini data suggest Saturn's rings may be only 10–100 million years old, though a 2024 study argues they could be ancient. 3D visualizations are illustrations, not to scale.",
+  "sources": [
+   "https://science.nasa.gov/saturn/facts",
+   "https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate",
+   "https://svs.gsfc.nasa.gov/12672/",
+   "https://science.nasa.gov/missions/cassini/nasas-cassini-data-show-saturns-rings-relatively-new/",
+   "https://news.berkeley.edu/2019/01/17/saturn-hasnt-always-had-rings",
+   "https://www.jpl.nasa.gov/news/nasa-spacecraft-dives-between-saturn-and-its-rings/",
+   "https://science.nasa.gov/resource/cassini-by-the-numbers-the-grand-finale/",
+   "https://www.pbs.org/newshour/world/study-suggests-saturns-rings-could-be-4-5-billion-years-old-just-like-the-planet",
+   "https://www.ipgp.fr/en/news-and-agenda/news/a-new-perspective-on-the-age-of-saturns-rings",
+   "https://www.space.com/stargazing/saturns-iconic-rings-will-disappear-this-weekend-heres-why",
+   "https://earthsky.org/space/saturns-rings-are-disappearing-march-2025/",
+   "https://coolcosmos.ipac.caltech.edu/ask/108-How-large-are-Saturn-s-rings",
+   "https://www.nhm.ac.uk/discover/where-did-dinosaurs-come-from.html",
+   "https://pubs.usgs.gov/gip/dinosaurs/when.html"
+  ],
+  "pinned_comment": "Young rings or ancient rings: which side are you on?"
+ }
+}
