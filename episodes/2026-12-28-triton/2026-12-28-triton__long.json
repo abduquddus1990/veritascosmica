@@ -1,0 +1,308 @@
+{
+ "series": "2026-12-28-triton",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "part": "long",
+ "format": "long",
+ "hook_text": "THE WRONG-WAY MOON",
+ "mood": "tension",
+ "rate": "+2%",
+ "pause": 0.45,
+ "sections": [
+  {
+   "id": "c0a",
+   "scene": "nep_orbits",
+   "text": "Every large moon in our Solar System circles its planet in the same direction that planet spins. Except one.",
+   "label": "Not to scale"
+  },
+  {
+   "id": "c0b",
+   "scene": "nep_orbits",
+   "text": "It goes the wrong way around. And that one mistake is slowly killing it.",
+   "label": "Not to scale"
+  },
+  {
+   "id": "c0c",
+   "scene": "triton_spiral",
+   "text": "One day it will be torn apart, and its pieces may become a ring.",
+   "label": "Simulation"
+  },
+  {
+   "id": "c0d",
+   "scene": "nep_hero",
+   "text": "By the end, you'll know where this moon came from, and exactly how it dies.",
+   "pause": 1.0
+  },
+  {
+   "id": "n1",
+   "scene": "nep_hero",
+   "text": "Neptune is the last planet. It sits about four and a half billion kilometers from the Sun, thirty times farther out than Earth.",
+   "chapter": "The Last Planet",
+   "callouts": [
+    {
+     "text": "4.5 billion km",
+     "word": "billion",
+     "sub": "from the Sun",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "scene": "nep_hero",
+   "text": "Even light needs about four hours to get there. Out here, winds tear across the clouds at more than two thousand kilometers per hour.",
+   "callouts": [
+    {
+     "text": "2,000+ km/h",
+     "word": "thousand",
+     "sub": "fastest winds in the Solar System",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "scene": "nep_hero",
+   "text": "Only one spacecraft has ever visited. Voyager 2 flew past in August 1989. And circling Neptune, it found something strange."
+  },
+  {
+   "id": "o1",
+   "scene": "nep_orbits",
+   "text": "Neptune's largest moon is Triton. It holds more than ninety-nine and a half percent of all the mass orbiting the planet.",
+   "chapter": "The Wrong Way Moon",
+   "callouts": [
+    {
+     "text": "99.5%",
+     "word": "percent",
+     "sub": "of all mass orbiting Neptune",
+     "dur": 2.4
+    }
+   ],
+   "label": "Not to scale"
+  },
+  {
+   "id": "o2",
+   "scene": "nep_orbits",
+   "text": "Neptune spins one way. Its small inner moons follow along. Triton goes around the other way, on a tilted path, once every six days.",
+   "label": "Not to scale",
+   "emph": [
+    "other"
+   ]
+  },
+  {
+   "id": "o3",
+   "scene": "nep_orbits",
+   "text": "Astronomers call this a retrograde orbit. No other big moon in the Solar System does it. So what is Triton doing here?"
+  },
+  {
+   "id": "t1",
+   "scene": "triton_close",
+   "text": "Voyager 2 passed about forty thousand kilometers from Triton. It saw a world about twenty-seven hundred kilometers wide, a little bigger than Pluto.",
+   "chapter": "A Frozen World",
+   "callouts": [
+    {
+     "text": "2,700 km",
+     "word": "wide",
+     "sub": "a little bigger than Pluto",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration"
+  },
+  {
+   "id": "t2",
+   "scene": "triton_close",
+   "text": "Its surface was around minus two hundred thirty-five degrees Celsius. One of the coldest surfaces ever measured.",
+   "callouts": [
+    {
+     "text": "−235 °C",
+     "word": "minus",
+     "sub": "surface temperature",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration"
+  },
+  {
+   "id": "t3",
+   "scene": "triton_close",
+   "text": "Near the equator, the ice is wrinkled into a strange texture that scientists call cantaloupe terrain.",
+   "label": "Illustration",
+   "emph": [
+    "cantaloupe"
+   ]
+  },
+  {
+   "id": "t4",
+   "scene": "triton_close",
+   "text": "And the surface is young. Maybe less than ten million years old. Something keeps repaving it.",
+   "label": "Illustration"
+  },
+  {
+   "id": "g1",
+   "scene": "triton_geyser",
+   "text": "Then Voyager saw something nobody expected on a world this cold. Dark plumes, rising from the polar ice.",
+   "chapter": "Geysers in the Deep Freeze",
+   "label": "Illustration · not to scale"
+  },
+  {
+   "id": "g2",
+   "scene": "triton_geyser",
+   "text": "One column climbed about eight kilometers straight up. Then the thin wind caught it and stretched it a hundred and forty kilometers sideways.",
+   "callouts": [
+    {
+     "text": "8 km high",
+     "word": "eight",
+     "sub": "plume height",
+     "dur": 2.4
+    },
+    {
+     "text": "140 km",
+     "word": "forty",
+     "sub": "dragged downwind",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration · not to scale"
+  },
+  {
+   "id": "g3",
+   "scene": "triton_geyser",
+   "text": "Voyager counted more than a hundred dark streaks across the cap. Each one may be a stain left by an old plume.",
+   "label": "Illustration"
+  },
+  {
+   "id": "g4",
+   "scene": "triton_geyser",
+   "text": "One leading idea: weak sunlight shines through clear nitrogen ice and warms darker material below, until the gas bursts out. It's still a hypothesis.",
+   "label": "Illustration",
+   "emph": [
+    "hypothesis"
+   ]
+  },
+  {
+   "id": "k1",
+   "scene": "triton_capture",
+   "text": "But the biggest mystery is still that backwards orbit. And the best explanation is that Triton was never born here.",
+   "chapter": "A Stolen World"
+  },
+  {
+   "id": "k2",
+   "scene": "triton_capture",
+   "text": "It probably formed far out in the Kuiper Belt, an icy dwarf planet much like Pluto.",
+   "label": "Simulation"
+  },
+  {
+   "id": "k3",
+   "scene": "triton_capture",
+   "text": "One popular hypothesis: Triton had a partner. The pair drifted too close to Neptune. Gravity kept one and flung the other away.",
+   "label": "Simulation",
+   "emph": [
+    "partner"
+   ]
+  },
+  {
+   "id": "k4",
+   "scene": "triton_capture",
+   "text": "A capture like that would have thrown Neptune's original moons into chaos. Its moon Nereid still swings on a wildly stretched orbit.",
+   "label": "Simulation"
+  },
+  {
+   "id": "s1",
+   "scene": "triton_spiral",
+   "text": "Now here's the part that seals Triton's fate. Going against Neptune's spin, its tides act like a brake.",
+   "chapter": "The Death Spiral",
+   "label": "Simulation · time sped up"
+  },
+  {
+   "id": "s2",
+   "scene": "triton_spiral",
+   "text": "Triton loses energy and spirals slowly inward, toward a line called the Roche limit, where Neptune's gravity wins.",
+   "label": "Simulation · time sped up",
+   "emph": [
+    "Roche"
+   ]
+  },
+  {
+   "id": "s3",
+   "scene": "triton_spiral",
+   "text": "Calculations put that moment roughly one and a half to three and a half billion years from now.",
+   "callouts": [
+    {
+     "text": "1.4–3.6 billion yrs",
+     "word": "billion",
+     "sub": "until Triton is torn apart",
+     "dur": 2.4
+    }
+   ],
+   "label": "Simulation"
+  },
+  {
+   "id": "s4",
+   "scene": "triton_spiral",
+   "text": "Then Triton gets stretched, cracked, and shredded into a band of ice and rock around the planet.",
+   "label": "Simulation"
+  },
+  {
+   "id": "f1",
+   "scene": "nep_ring",
+   "text": "Some of that debris will fall into Neptune. But for a while, Neptune could wear rings that rival Saturn's.",
+   "chapter": "A Crown for Neptune",
+   "label": "Illustration"
+  },
+  {
+   "id": "f2",
+   "scene": "nep_ring",
+   "text": "A captured stranger, orbiting the wrong way, counting down to its own destruction.",
+   "label": "Illustration"
+  },
+  {
+   "id": "f3",
+   "scene": "nep_ring",
+   "text": "One moon's death may give Neptune a crown.",
+   "label": "Illustration",
+   "pause": 1.2
+  },
+  {
+   "id": "f4",
+   "scene": "nep_hero",
+   "text": "Next time: the spacecraft that flew through the Sun's atmosphere, and lived."
+  }
+ ],
+ "meta": {
+  "titles": [
+   "This Moon Orbits Backwards — And It's Doomed",
+   "Neptune Stole a Moon. Now It's Destroying It",
+   "Triton: The Moon Spiraling Into Neptune"
+  ],
+  "cover_text": "WRONG WAY",
+  "description": "Triton is the only large moon in the Solar System that orbits backwards, against its planet's spin. It was probably captured from the Kuiper Belt, it has nitrogen geysers at −235 °C, and it is spiraling toward Neptune. We fly through Neptune's moon system, land at Triton's geysers, replay its capture and simulate how it ends: torn apart into a ring. 3D visualizations are illustrations and simulations, not to scale. The capture story and the geyser mechanism are leading hypotheses, not settled facts.",
+  "tags": [
+   "triton",
+   "neptune",
+   "triton moon",
+   "retrograde orbit",
+   "neptune moons",
+   "voyager 2",
+   "kuiper belt",
+   "cryovolcano",
+   "roche limit",
+   "solar system",
+   "space",
+   "astronomy",
+   "planets"
+  ],
+  "pinned_comment": "Triton has a few billion years left before Neptune tears it apart. If we could send one more spacecraft to Neptune, what would you want it to find on Triton?",
+  "sources": [
+   "https://science.nasa.gov/triton/",
+   "https://solarsystem.nasa.gov/moons/neptune-moons/in-depth/",
+   "https://www.planetary.org/worlds/triton",
+   "https://science.nasa.gov/neptune/facts/",
+   "https://coolcosmos.ipac.caltech.edu/ask/202-Which-planet-has-the-strongest-winds",
+   "https://ntrs.nasa.gov/citations/19890064536",
+   "https://www.universetoday.com/articles/triton",
+   "https://www.nature.com/articles/nature04792",
+   "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "series": "2026-12-28-triton",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "format": "short",
+ "rate": "+6%",
+ "pause": 0.32,
+ "part": "s3",
+ "hook_text": "NEPTUNE WILL GET RINGS",
+ "mood": "awe",
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "triton_spiral",
+   "text": "Neptune is slowly destroying its biggest moon.",
+   "label": "Simulation · time sped up"
+  },
+  {
+   "id": "m1",
+   "scene": "triton_spiral",
+   "text": "Triton orbits backwards, against Neptune's spin. So its tides act like a brake, and it spirals inward.",
+   "label": "Simulation · time sped up"
+  },
+  {
+   "id": "m2",
+   "scene": "triton_spiral",
+   "text": "One day it crosses the Roche limit, and Neptune's gravity pulls it apart.",
+   "callouts": [
+    {
+     "text": "1.4–3.6 billion yrs",
+     "word": "day",
+     "sub": "estimated time left",
+     "dur": 2.4
+    }
+   ],
+   "label": "Simulation",
+   "emph": [
+    "Roche"
+   ]
+  },
+  {
+   "id": "m3",
+   "scene": "nep_ring",
+   "text": "The debris could form rings that rival Saturn's.",
+   "label": "Illustration"
+  },
+  {
+   "id": "end",
+   "scene": "nep_ring",
+   "text": "One moon's death may give Neptune a crown.",
+   "label": "Illustration"
+  }
+ ],
+ "meta": {
+  "titles": [
+   "Neptune Is Destroying Its Biggest Moon",
+   "Triton Will Become Neptune's Rings",
+   "This Moon Is Falling Into Neptune"
+  ],
+  "tags": [
+   "triton",
+   "neptune",
+   "roche limit",
+   "planetary rings",
+   "tidal decay",
+   "space",
+   "shorts"
+  ],
+  "description": "Triton's retrograde orbit is decaying. Estimates put its tidal break-up 1.4 to 3.6 billion years away, possibly leaving a ring around Neptune. Simulation, not to scale.",
+  "pinned_comment": "Would Neptune with Saturn-like rings be the most beautiful planet in the Solar System?",
+  "sources": [
+   "https://science.nasa.gov/triton/",
+   "https://solarsystem.nasa.gov/moons/neptune-moons/in-depth/",
+   "https://www.planetary.org/worlds/triton",
+   "https://ntrs.nasa.gov/citations/19890064536",
+   "https://www.universetoday.com/articles/triton"
+  ]
+ }
+}

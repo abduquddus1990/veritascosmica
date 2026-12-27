@@ -1,0 +1,84 @@
+{
+ "series": "2026-12-28-triton",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "format": "short",
+ "rate": "+6%",
+ "pause": 0.32,
+ "part": "s2",
+ "hook_text": "8 KM TALL PLUMES",
+ "mood": "wonder",
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "triton_geyser",
+   "text": "Geysers erupt here at minus 235 degrees.",
+   "callouts": [
+    {
+     "text": "−235 °C",
+     "word": "235",
+     "sub": "surface temperature",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration · not to scale"
+  },
+  {
+   "id": "m1",
+   "scene": "triton_close",
+   "text": "This is Triton, Neptune's largest moon, one of the coldest surfaces ever measured.",
+   "label": "Illustration"
+  },
+  {
+   "id": "m2",
+   "scene": "triton_geyser",
+   "text": "In 1989, Voyager 2 saw dark plumes shoot about eight kilometers up, then trail a hundred and forty kilometers downwind.",
+   "callouts": [
+    {
+     "text": "140 km",
+     "word": "forty",
+     "sub": "dragged by the wind",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration · not to scale"
+  },
+  {
+   "id": "m3",
+   "scene": "triton_geyser",
+   "text": "One idea: faint sunlight warms dark material under clear nitrogen ice until the gas bursts out. Still a hypothesis.",
+   "emph": [
+    "hypothesis"
+   ]
+  },
+  {
+   "id": "end",
+   "scene": "triton_close",
+   "text": "A world this cold should be dead. Triton isn't.",
+   "label": "Illustration"
+  }
+ ],
+ "meta": {
+  "titles": [
+   "Geysers at Minus 235 Degrees",
+   "This Frozen Moon Still Erupts",
+   "Voyager 2 Saw Geysers on Triton"
+  ],
+  "tags": [
+   "triton",
+   "geysers",
+   "cryovolcano",
+   "voyager 2",
+   "neptune",
+   "space",
+   "shorts"
+  ],
+  "description": "Voyager 2 saw dark plumes about 8 km tall on Neptune's moon Triton, at around −235 °C. 3D visualizations are illustrations, not to scale.",
+  "pinned_comment": "Sunlight or internal heat: what do you think powers Triton's geysers?",
+  "sources": [
+   "https://science.nasa.gov/triton/",
+   "https://solarsystem.nasa.gov/moons/neptune-moons/in-depth/",
+   "https://www.planetary.org/worlds/triton"
+  ]
+ }
+}

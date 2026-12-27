@@ -1,0 +1,77 @@
+{
+ "series": "2026-12-28-triton",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "pitch": "-2Hz",
+ "format": "short",
+ "rate": "+6%",
+ "pause": 0.32,
+ "part": "s1",
+ "hook_text": "EVERY OTHER MOON: →",
+ "mood": "tension",
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "nep_orbits",
+   "text": "This moon is orbiting backwards.",
+   "label": "Not to scale"
+  },
+  {
+   "id": "m1",
+   "scene": "nep_orbits",
+   "text": "Every other large moon in the Solar System circles in the same direction its planet spins. Triton, Neptune's biggest moon, goes the opposite way.",
+   "emph": [
+    "opposite"
+   ]
+  },
+  {
+   "id": "m2",
+   "scene": "triton_capture",
+   "text": "The best explanation: it was stolen. Triton probably formed in the Kuiper Belt, like Pluto, and Neptune's gravity captured it.",
+   "label": "Simulation"
+  },
+  {
+   "id": "m3",
+   "scene": "triton_capture",
+   "text": "One hypothesis says it had a partner, and Neptune flung that one away.",
+   "label": "Simulation"
+  },
+  {
+   "id": "end",
+   "scene": "triton_spiral",
+   "text": "Going the wrong way has a price. Triton is slowly spiraling in.",
+   "callouts": [
+    {
+     "text": "Retrograde",
+     "word": "wrong",
+     "sub": "the only large moon",
+     "dur": 2.4
+    }
+   ],
+   "label": "Simulation"
+  }
+ ],
+ "meta": {
+  "titles": [
+   "This Moon Orbits Backwards",
+   "The Only Big Moon That Goes the Wrong Way",
+   "Neptune Stole This Moon"
+  ],
+  "tags": [
+   "triton",
+   "neptune",
+   "retrograde orbit",
+   "kuiper belt",
+   "moons",
+   "space",
+   "shorts"
+  ],
+  "description": "Triton is the only large moon in the Solar System with a retrograde orbit. It was probably captured from the Kuiper Belt (leading hypothesis). 3D visualizations are illustrations, not to scale.",
+  "pinned_comment": "Captured from the Kuiper Belt: should Triton count as Neptune's moon or a dwarf planet in disguise?",
+  "sources": [
+   "https://science.nasa.gov/triton/",
+   "https://solarsystem.nasa.gov/moons/neptune-moons/in-depth/",
+   "https://www.planetary.org/worlds/triton",
+   "https://www.nature.com/articles/nature04792"
+  ]
+ }
+}
