@@ -1,0 +1,77 @@
+{
+ "series": "2026-12-31-parker",
+ "part": "s3",
+ "format": "short",
+ "hook_text": "5,500° → 1,000,000°",
+ "mood": "wonder",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+6%",
+ "pitch": "-2Hz",
+ "pause": 0.32,
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "psp_corona",
+   "text": "The Sun's atmosphere is hotter than its surface.",
+   "label": "Illustration"
+  },
+  {
+   "id": "m1",
+   "scene": "psp_hero",
+   "text": "The visible surface is about 5,500 degrees Celsius. The corona above it is more than a million.",
+   "callouts": [
+    {
+     "text": "1,000,000+ °C",
+     "word": "million",
+     "sub": "the corona",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration"
+  },
+  {
+   "id": "m2",
+   "scene": "psp_hero",
+   "text": "It's like stepping away from a campfire and feeling the air get hotter.",
+   "label": "Illustration",
+   "emph": [
+    "hotter"
+   ]
+  },
+  {
+   "id": "m3",
+   "scene": "psp_corona",
+   "text": "In 2021, Parker Solar Probe became the first spacecraft to fly into the corona, to find what is heating it.",
+   "label": "Illustration"
+  },
+  {
+   "id": "end",
+   "scene": "psp_corona",
+   "text": "We still don't have the full answer. But we finally have a witness inside.",
+   "label": "Illustration"
+  }
+ ],
+ "meta": {
+  "titles": [
+   "The Sun's Atmosphere Is Hotter Than Its Surface",
+   "Why Is the Sun's Corona a Million Degrees?",
+   "A Spacecraft Flew Into the Sun's Corona"
+  ],
+  "description": "The Sun's surface is about 5,500 °C, but its corona exceeds a million degrees, one of astronomy's open questions. Parker Solar Probe first entered the corona on April 28, 2021. 3D visualizations are illustrations.",
+  "tags": [
+   "corona",
+   "coronal heating",
+   "solar physics",
+   "parker solar probe",
+   "sun",
+   "space",
+   "shorts"
+  ],
+  "pinned_comment": "Waves, tiny flares, or magnetic snapping: which do you think heats the corona?",
+  "sources": [
+   "https://www.nasa.gov/missions/parker-solar-probe/nasa-enters-the-solar-atmosphere-for-the-first-time-bringing-new-discoveries/",
+   "https://hub.jhu.edu/2021/12/15/parker-solar-probe-touches-the-sun/",
+   "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+  ]
+ }
+}

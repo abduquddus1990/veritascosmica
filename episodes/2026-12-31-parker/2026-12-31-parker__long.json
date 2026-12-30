@@ -1,0 +1,385 @@
+{
+ "series": "2026-12-31-parker",
+ "part": "long",
+ "format": "long",
+ "hook_text": "INSIDE THE SUN'S ATMOSPHERE",
+ "mood": "awe",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+2%",
+ "pitch": "-2Hz",
+ "pause": 0.45,
+ "sections": [
+  {
+   "id": "c0a",
+   "scene": "psp_hero",
+   "text": "This spacecraft could fly from New York to Tokyo in under a minute.",
+   "label": "Illustration"
+  },
+  {
+   "id": "c0b",
+   "scene": "psp_hero",
+   "text": "And right now, it is doing that kind of speed inside the atmosphere of the Sun.",
+   "label": "Illustration"
+  },
+  {
+   "id": "c0c",
+   "scene": "psp_shield",
+   "text": "Its front glows at around a thousand degrees. Just behind it, the electronics sit at room temperature.",
+   "label": "Illustration"
+  },
+  {
+   "id": "c0d",
+   "scene": "psp_hero",
+   "text": "By the end, you'll know how we got there, why it doesn't melt, and what it found.",
+   "label": "Illustration",
+   "pause": 1.0
+  },
+  {
+   "id": "a1",
+   "scene": "psp_orbits",
+   "text": "Parker Solar Probe launched in August 2018. Its first problem sounds backwards: the Sun is surprisingly hard to reach.",
+   "chapter": "Harder Than Leaving",
+   "label": "Not to scale"
+  },
+  {
+   "id": "a2",
+   "scene": "psp_orbits",
+   "text": "Earth races around the Sun at about 107,000 kilometers per hour, almost entirely sideways. Anything we launch carries that sideways speed with it.",
+   "callouts": [
+    {
+     "text": "107,000 km/h",
+     "word": "107,000",
+     "sub": "Earth's sideways speed",
+     "dur": 2.4
+    }
+   ],
+   "label": "Not to scale"
+  },
+  {
+   "id": "a3",
+   "scene": "psp_orbits",
+   "text": "To fall toward the Sun, you have to cancel most of it. Parker had to shed about 85,000 kilometers per hour.",
+   "callouts": [
+    {
+     "text": "−85,000 km/h",
+     "word": "85,000",
+     "sub": "speed Parker had to lose",
+     "dur": 2.4
+    }
+   ],
+   "label": "Not to scale"
+  },
+  {
+   "id": "a4",
+   "scene": "psp_orbits",
+   "text": "NASA estimates it takes 55 times more energy to reach the Sun than to reach Mars.",
+   "label": "Not to scale",
+   "emph": [
+    "55"
+   ]
+  },
+  {
+   "id": "a5",
+   "scene": "psp_venus",
+   "text": "No rocket could do that alone. So Parker used Venus as a brake.",
+   "label": "Illustration"
+  },
+  {
+   "id": "a6",
+   "scene": "psp_venus",
+   "text": "Every flyby stole a little of its orbital energy and dropped it closer to the Sun. It did this seven times.",
+   "callouts": [
+    {
+     "text": "7 Venus flybys",
+     "word": "seven",
+     "sub": "2018–2024",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration"
+  },
+  {
+   "id": "a7",
+   "scene": "psp_orbits",
+   "text": "But reaching the Sun was only half the challenge. The real question was what it would find there.",
+   "label": "Not to scale"
+  },
+  {
+   "id": "b1",
+   "scene": "psp_corona",
+   "text": "On April 28th, 2021, Parker crossed a boundary no spacecraft had ever crossed.",
+   "chapter": "Into the Corona",
+   "label": "Illustration"
+  },
+  {
+   "id": "b2",
+   "scene": "psp_corona",
+   "text": "About 13 million kilometers above the surface, it entered the corona, the Sun's outer atmosphere. For the first time, a human-made object touched the Sun.",
+   "callouts": [
+    {
+     "text": "13 million km",
+     "word": "million",
+     "sub": "first entry into the corona",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration",
+   "emph": [
+    "touched"
+   ]
+  },
+  {
+   "id": "b3",
+   "scene": "psp_corona",
+   "text": "And the corona hides one of the biggest puzzles in astronomy.",
+   "label": "Illustration"
+  },
+  {
+   "id": "b4",
+   "scene": "psp_hero",
+   "text": "The Sun's visible surface is about 5,500 degrees Celsius. The corona above it is more than a million degrees.",
+   "callouts": [
+    {
+     "text": "5,500 °C",
+     "word": "5,500",
+     "sub": "the surface",
+     "dur": 2.4
+    },
+    {
+     "text": "1,000,000+ °C",
+     "word": "million",
+     "sub": "the corona above it",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration"
+  },
+  {
+   "id": "b5",
+   "scene": "psp_hero",
+   "text": "Imagine walking away from a campfire and the air getting hotter with every step. Something is heating the corona, and Parker went to catch it in the act.",
+   "label": "Illustration"
+  },
+  {
+   "id": "c1",
+   "scene": "psp_shield",
+   "text": "So how do you survive a place like that? With a shield just 11.5 centimeters thick.",
+   "chapter": "The Shield",
+   "callouts": [
+    {
+     "text": "11.5 cm",
+     "word": "centimeters",
+     "sub": "heat shield thickness",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration"
+  },
+  {
+   "id": "c2",
+   "scene": "psp_shield",
+   "text": "It's 2.4 meters wide: two carbon plates around a core of carbon foam, with a white ceramic coat facing the Sun.",
+   "label": "Illustration"
+  },
+  {
+   "id": "c3",
+   "scene": "psp_shield",
+   "text": "At closest approach, its front reaches around 1,000 degrees Celsius. It was built to take far more.",
+   "callouts": [
+    {
+     "text": "≈1,000 °C",
+     "word": "1,000",
+     "sub": "sun-facing side",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration"
+  },
+  {
+   "id": "c4",
+   "scene": "psp_shield",
+   "text": "Behind it, the spacecraft stays near 30 degrees. Warm room temperature, in the shadow of a star.",
+   "callouts": [
+    {
+     "text": "≈30 °C",
+     "word": "30",
+     "sub": "behind the shield",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration"
+  },
+  {
+   "id": "c5",
+   "scene": "psp_shield",
+   "text": "Small sensors line the edge of that shadow. If sunlight touches one, the probe turns itself back, with no help from Earth.",
+   "label": "Illustration"
+  },
+  {
+   "id": "c6",
+   "scene": "psp_hero",
+   "text": "It has to. A signal takes about eight minutes to reach home, and near the Sun the probe flies on its own for days.",
+   "label": "Illustration"
+  },
+  {
+   "id": "d1",
+   "scene": "psp_orbits",
+   "text": "On December 24th, 2024, Parker made its closest pass yet.",
+   "chapter": "The Record",
+   "label": "Not to scale"
+  },
+  {
+   "id": "d2",
+   "scene": "psp_corona",
+   "text": "It flew just 6.1 million kilometers from the Sun's surface, at about 692,000 kilometers per hour.",
+   "callouts": [
+    {
+     "text": "6.1 million km",
+     "word": "6.1",
+     "sub": "from the surface",
+     "dur": 2.4
+    },
+    {
+     "text": "692,000 km/h",
+     "word": "692,000",
+     "sub": "fastest human-made object",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration"
+  },
+  {
+   "id": "d3",
+   "scene": "psp_corona",
+   "text": "That's about 192 kilometers every second. New York to Tokyo in under a minute.",
+   "callouts": [
+    {
+     "text": "192 km/s",
+     "word": "192",
+     "sub": "",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration"
+  },
+  {
+   "id": "d4",
+   "scene": "psp_orbits",
+   "text": "For scale: if the distance from Earth to the Sun were a football field, Parker would pass just four meters from the Sun.",
+   "callouts": [
+    {
+     "text": "4 m",
+     "word": "four",
+     "sub": "on a 100 m field",
+     "dur": 2.4
+    }
+   ],
+   "label": "Not to scale"
+  },
+  {
+   "id": "d5",
+   "scene": "psp_hero",
+   "text": "But speed was never the goal. The goal was data, and the data was strange.",
+   "label": "Illustration"
+  },
+  {
+   "id": "e1",
+   "scene": "psp_switch",
+   "text": "Parker found that the Sun's magnetic field, carried out by the solar wind, keeps snapping into sudden S-shaped kinks.",
+   "chapter": "What It Found",
+   "label": "Illustration"
+  },
+  {
+   "id": "e2",
+   "scene": "psp_switch",
+   "text": "Scientists call them switchbacks. Before Parker, they were thought to be rare. Close to the Sun, they are everywhere.",
+   "label": "Illustration",
+   "emph": [
+    "switchbacks"
+   ]
+  },
+  {
+   "id": "e3",
+   "scene": "psp_switch",
+   "text": "Parker traced patches of them back to magnetic funnels near the surface, between giant convection cells. How exactly they form is still an open question.",
+   "label": "Illustration"
+  },
+  {
+   "id": "e4",
+   "scene": "psp_earth",
+   "text": "This matters here. The solar wind reaches Earth, lights up auroras, and in big storms it can damage satellites and power grids.",
+   "label": "Illustration"
+  },
+  {
+   "id": "e5",
+   "scene": "psp_corona",
+   "text": "In 2025, Parker's camera also returned the closest images ever taken of the Sun's atmosphere, from inside it.",
+   "label": "Illustration"
+  },
+  {
+   "id": "f1",
+   "scene": "psp_orbits",
+   "text": "And Parker is still diving. On December 1st, 2026, it completed its 30th close approach to the Sun.",
+   "chapter": "Still Diving",
+   "label": "Not to scale"
+  },
+  {
+   "id": "f2",
+   "scene": "psp_hero",
+   "text": "Its mission is now extended through 2029, to watch the Sun calm down after its peak.",
+   "label": "Illustration"
+  },
+  {
+   "id": "f3",
+   "scene": "psp_hero",
+   "text": "For all of human history, we looked at our star from far away. Now we have touched it.",
+   "label": "Illustration",
+   "pause": 1.2
+  },
+  {
+   "id": "f4",
+   "scene": "psp_orbits",
+   "text": "Next time: a moon with a wall. A ridge taller than Everest, running around its equator, and nobody knows why.",
+   "label": "Not to scale"
+  }
+ ],
+ "meta": {
+  "titles": [
+   "The Fastest Object Ever Built Is Flying Through the Sun's Atmosphere",
+   "We Touched the Sun. Here's What Parker Found",
+   "How a Spacecraft Survives Inside the Sun's Atmosphere"
+  ],
+  "cover_text": "692,000 KM/H",
+  "description": "NASA's Parker Solar Probe is the first spacecraft to fly through the Sun's corona and the fastest object humans have ever built: about 692,000 km/h, just 6.1 million km from the Sun's surface. We follow its seven Venus flybys, fly through the corona, look at the 11.5 cm heat shield that keeps its electronics near room temperature, and explore what it found: magnetic switchbacks in the solar wind. Updated with its 30th close approach on Dec 1, 2026. 3D visualizations are illustrations, not to scale; the probe is enlarged. How switchbacks form and what heats the corona are still open questions.",
+  "tags": [
+   "parker solar probe",
+   "sun",
+   "corona",
+   "solar wind",
+   "switchbacks",
+   "fastest spacecraft",
+   "heat shield",
+   "nasa",
+   "solar system",
+   "space",
+   "astronomy",
+   "space exploration",
+   "venus flyby"
+  ],
+  "pinned_comment": "The Sun's surface is about 5,500 °C, but the corona above it is over a million degrees. What do you think heats it: waves, tiny explosions, or something we haven't imagined yet?",
+  "sources": [
+   "https://hub.jhu.edu/2025/01/02/parker-solar-probe-makes-closest-pass-to-sun",
+   "https://www.jhuapl.edu/news/news-releases/241227-parker-closest-approach",
+   "https://www.nasa.gov/solar-system/its-surprisingly-hard-to-go-to-the-sun/",
+   "https://svs.gsfc.nasa.gov/13017",
+   "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/",
+   "https://svs.gsfc.nasa.gov/12992",
+   "https://www.nasa.gov/missions/parker-solar-probe/nasa-enters-the-solar-atmosphere-for-the-first-time-bringing-new-discoveries/",
+   "https://hub.jhu.edu/2021/12/15/parker-solar-probe-touches-the-sun/",
+   "https://par.nsf.gov/biblio/10323896",
+   "https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-snaps-closest-ever-images-to-sun/",
+   "https://science.nasa.gov/blogs/parker-solar-probe/2026/12/09/nasas-parker-solar-probe-marks-30th-solar-encounter/",
+   "https://science.nasa.gov/blogs/parker-solar-probe/2025/12/18/nasas-parker-solar-probe-completes-26th-closest-approach-to-sun/"
+  ]
+ }
+}

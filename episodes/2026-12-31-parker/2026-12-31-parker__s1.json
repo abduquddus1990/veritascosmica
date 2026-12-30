@@ -1,0 +1,77 @@
+{
+ "series": "2026-12-31-parker",
+ "part": "s1",
+ "format": "short",
+ "hook_text": "55× MARS",
+ "mood": "tension",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+6%",
+ "pitch": "-2Hz",
+ "pause": 0.32,
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "psp_orbits",
+   "text": "Reaching the Sun is harder than reaching Mars.",
+   "label": "Not to scale"
+  },
+  {
+   "id": "m1",
+   "scene": "psp_orbits",
+   "text": "Earth flies sideways around the Sun at about 107,000 kilometers per hour. Every rocket we launch inherits that speed.",
+   "label": "Not to scale"
+  },
+  {
+   "id": "m2",
+   "scene": "psp_orbits",
+   "text": "To fall inward, Parker Solar Probe had to throw away about 85,000 kilometers per hour of it.",
+   "callouts": [
+    {
+     "text": "−85,000 km/h",
+     "word": "85,000",
+     "sub": "sideways speed to lose",
+     "dur": 2.4
+    }
+   ],
+   "label": "Not to scale"
+  },
+  {
+   "id": "m3",
+   "scene": "psp_venus",
+   "text": "So it used Venus as a brake. Seven flybys, each one pulling it closer to the Sun.",
+   "label": "Illustration",
+   "emph": [
+    "brake"
+   ]
+  },
+  {
+   "id": "end",
+   "scene": "psp_hero",
+   "text": "The hardest part of going to the Sun is learning how to fall.",
+   "label": "Illustration"
+  }
+ ],
+ "meta": {
+  "titles": [
+   "Why It's So Hard to Fly Into the Sun",
+   "Reaching the Sun Takes 55× More Energy Than Mars",
+   "Parker Used Venus as a Brake"
+  ],
+  "description": "It takes about 55 times more energy to reach the Sun than Mars (NASA). Parker Solar Probe shed its sideways speed with seven Venus gravity assists. 3D visualizations are illustrations, not to scale.",
+  "tags": [
+   "gravity assist",
+   "venus",
+   "orbital mechanics",
+   "parker solar probe",
+   "sun",
+   "space",
+   "shorts"
+  ],
+  "pinned_comment": "If falling into the Sun is this hard, how would you get rid of nuclear waste in space: aim for the Sun, or out of the Solar System?",
+  "sources": [
+   "https://www.nasa.gov/solar-system/its-surprisingly-hard-to-go-to-the-sun/",
+   "https://svs.gsfc.nasa.gov/13017",
+   "https://hub.jhu.edu/2025/01/02/parker-solar-probe-makes-closest-pass-to-sun"
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "series": "2026-12-31-parker",
+ "part": "s4",
+ "format": "short",
+ "hook_text": "MAGNETIC U-TURNS",
+ "mood": "tension",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+6%",
+ "pitch": "-2Hz",
+ "pause": 0.32,
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "psp_switch",
+   "text": "The Sun's magnetic field keeps making U-turns.",
+   "label": "Illustration"
+  },
+  {
+   "id": "m1",
+   "scene": "psp_switch",
+   "text": "The solar wind drags magnetic field lines out into space. Near the Sun, Parker Solar Probe found them snapping into sudden S-shaped kinks.",
+   "label": "Illustration"
+  },
+  {
+   "id": "m2",
+   "scene": "psp_switch",
+   "text": "They're called switchbacks. Scientists thought they were rare. Close to the Sun, they are everywhere.",
+   "callouts": [
+    {
+     "text": "Switchbacks",
+     "word": "switchbacks",
+     "sub": "found in 2019",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration",
+   "emph": [
+    "everywhere"
+   ]
+  },
+  {
+   "id": "m3",
+   "scene": "psp_corona",
+   "text": "Parker traced them to magnetic funnels near the Sun's surface. How they form is still unknown.",
+   "label": "Illustration"
+  },
+  {
+   "id": "end",
+   "scene": "psp_earth",
+   "text": "And this same wind is what lights up our auroras.",
+   "label": "Illustration"
+  }
+ ],
+ "meta": {
+  "titles": [
+   "The Sun's Magnetic Field Makes U-Turns",
+   "Parker Solar Probe Found 'Switchbacks'",
+   "The Strange Zig-Zags in the Solar Wind"
+  ],
+  "description": "Parker Solar Probe discovered that magnetic 'switchbacks', sudden reversals in the Sun's magnetic field, are common near the Sun, and traced patches of them to magnetic funnels at the surface. How they form is still debated. 3D visualizations are illustrations.",
+  "tags": [
+   "solar wind",
+   "switchbacks",
+   "magnetic field",
+   "aurora",
+   "parker solar probe",
+   "sun",
+   "space",
+   "shorts"
+  ],
+  "pinned_comment": "Switchbacks might be made by waves or by magnetic reconnection. Which explanation sounds more likely to you, and why?",
+  "sources": [
+   "https://www.nasa.gov/missions/parker-solar-probe/nasa-enters-the-solar-atmosphere-for-the-first-time-bringing-new-discoveries/",
+   "https://par.nsf.gov/biblio/10323896",
+   "https://svs.gsfc.nasa.gov/20354"
+  ]
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "series": "2026-12-31-parker",
+ "part": "s2",
+ "format": "short",
+ "hook_text": "1,000 °C vs 30 °C",
+ "mood": "awe",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+6%",
+ "pitch": "-2Hz",
+ "pause": 0.32,
+ "sections": [
+  {
+   "id": "hook",
+   "scene": "psp_hero",
+   "text": "One side glows. The other stays room temperature.",
+   "label": "Illustration"
+  },
+  {
+   "id": "m1",
+   "scene": "psp_shield",
+   "text": "Parker Solar Probe flies through the Sun's atmosphere behind a shield just 11.5 centimeters thick.",
+   "callouts": [
+    {
+     "text": "11.5 cm",
+     "word": "centimeters",
+     "sub": "carbon foam shield",
+     "dur": 2.4
+    }
+   ],
+   "label": "Illustration"
+  },
+  {
+   "id": "m2",
+   "scene": "psp_shield",
+   "text": "Its front reaches around 1,000 degrees Celsius. A step behind it, the electronics stay near 30 degrees.",
+   "label": "Illustration",
+   "emph": [
+    "thirty"
+   ]
+  },
+  {
+   "id": "m3",
+   "scene": "psp_shield",
+   "text": "Sensors watch the shadow's edge. If sunlight slips past, the probe turns itself back. Earth is eight light-minutes away, too far to help.",
+   "label": "Illustration"
+  },
+  {
+   "id": "end",
+   "scene": "psp_hero",
+   "text": "A sheet of foam, holding back a star.",
+   "label": "Illustration"
+  }
+ ],
+ "meta": {
+  "titles": [
+   "This Shield Holds Back the Sun",
+   "1,000 °C in Front, Room Temperature Behind",
+   "How Parker Solar Probe Doesn't Melt"
+  ],
+  "description": "Parker Solar Probe's 2.4 m carbon heat shield is 11.5 cm thick. Its Sun-facing side reaches about 1,000 °C at closest approach while the spacecraft behind stays near 30 °C. 3D visualizations are illustrations.",
+  "tags": [
+   "heat shield",
+   "engineering",
+   "spacecraft",
+   "parker solar probe",
+   "sun",
+   "space",
+   "shorts"
+  ],
+  "pinned_comment": "Would you trust 11.5 cm of carbon foam between you and the Sun? What material would you have used?",
+  "sources": [
+   "https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/",
+   "https://svs.gsfc.nasa.gov/12992",
+   "https://hub.jhu.edu/2025/01/02/parker-solar-probe-makes-closest-pass-to-sun"
+  ]
+ }
+}

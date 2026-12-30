@@ -55,6 +55,11 @@
    "date": "2026-12-28",
    "topic": "Triton — The Moon Falling Into Neptune (retrograde orbit, 99.5% of Neptune's orbiting mass, −235 °C, cantaloupe terrain, 8 km geysers / 140 km trails, Kuiper Belt binary-capture hypothesis, Nereid, tidal decay to Roche limit in 1.4–3.6 Gyr, future ring)",
    "format": "long+3"
+  },
+  {
+   "date": "2026-12-31",
+   "topic": "Parker Solar Probe — Touching the Sun (55× Mars energy, 85,000 km/h to shed, 7 Venus flybys, corona entry 2021-04-28 at 13M km, 5,500 °C vs 1M+ °C, 11.5 cm shield ~1,000 °C vs ~30 °C, autonomous shadow sensors, Dec 24 2024: 6.1M km / 692,000 km/h, switchbacks + magnetic funnels, 2025 closest images, 30th perihelion 2026-12-01, extended to 2029)",
+   "format": "long+4"
   }
  ],
  "backlog": [
